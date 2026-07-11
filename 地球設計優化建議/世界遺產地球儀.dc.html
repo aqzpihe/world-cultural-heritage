@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
+    a { color: #ffcc33; }
+    a:hover { color: #ffe28a; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(159,176,216,.35); border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+  <script src="countries.js"></script>
+  <script src="unesco.js"></script>
+  <script src="descriptions.js"></script>
+  <script src="//unpkg.com/globe.gl"></script>
+</helmet>
+<div style="position:relative;width:100vw;height:100vh;overflow:hidden;background:#000" data-screen-label="世界遺產地球儀">
+  <div ref="{{ globeRef }}" style="position:absolute;inset:0"></div>
+
+  <!-- 左側資訊面板 -->
+  <div style="position:fixed;top:20px;left:20px;width:300px;max-height:calc(100vh - 76px);overflow-y:auto;background:rgba(10,14,30,.85);color:#eaeefb;padding:16px 18px;border-radius:12px;backdrop-filter:blur(6px);line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.5);box-sizing:border-box">
+    <sc-if value="{{ hasSelected }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:20px;font-weight:700;margin:0 0 4px">{{ selName }}</div>
+      <div>📍 {{ countryLabel }}: {{ selCountry }}</div>
+      <div style="font-size:12px;opacity:.55;margin-top:2px">#{{ selId }} · {{ selCoord }}</div>
+      <sc-if value="{{ hasImg }}" hint-placeholder-val="{{ false }}">
+        <img src="{{ imgSrc }}" alt="" style="width:100%;margin-top:12px;border-radius:8px;display:block;box-sizing:border-box;max-height:180px;object-fit:cover">
+      </sc-if>
+      <sc-if value="{{ noImg }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;margin-top:12px;border-radius:8px;box-sizing:border-box;height:110px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(159,176,216,.5);color:#9fb0d8;font-size:13px;opacity:.7">{{ noImgText }}</div>
+      </sc-if>
+      <div style="margin-top:12px;padding:10px 12px;min-height:70px;border:1px dashed rgba(255,204,51,.5);border-radius:8px;box-sizing:border-box">
+        <div style="font-size:13px;font-weight:700;color:#ffcc33;margin-bottom:4px">{{ descTitle }}</div>
+        <div style="font-size:13px;opacity:.5">{{ descBody }}</div>
+      </div>
+      <sc-if value="{{ hasYt }}" hint-placeholder-val="{{ false }}">
+        <iframe src="{{ ytSrc }}" allowfullscreen="allowfullscreen" loading="lazy" style="width:100%;height:158px;border:0;border-radius:8px;margin-top:12px;display:block"></iframe>
+      </sc-if>
+      <a href="{{ ytHref }}" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:8px 10px;text-align:center;background:#ff0033;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700">▶ {{ ytLabel }}</a>
+    </sc-if>
+    <sc-if value="{{ noSelected }}" hint-placeholder-val="{{ true }}">
+      <h1 style="font-size:18px;margin:0 0 6px">{{ uiTitle }}</h1>
+      <div style="font-size:13px;opacity:.7">{{ uiHint }}</div>
+    </sc-if>
+  </div>
+
+  <!-- 右側遺產清單 -->
+  <div style="position:fixed;top:20px;right:20px;bottom:20px;width:320px;display:flex;flex-direction:column;background:rgba(10,14,30,.85);color:#eaeefb;border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.5);box-sizing:border-box;overflow:hidden">
+    <!-- 上方：語言 + 顏色 -->
+    <div style="display:flex;align-items:stretch;border-bottom:1px solid rgba(234,238,251,.9);background:rgba(5,8,18,.6)">
+      <button onClick="{{ setZh }}" style="{{ zhBtnStyle }}">中文</button>
+      <div style="width:1px;background:rgba(159,176,216,.35);margin:10px 0"></div>
+      <button onClick="{{ setEn }}" style="{{ enBtnStyle }}">英文</button>
+      <div style="display:flex;align-items:center;gap:6px;padding:0 12px">
+        <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="4">
+          <div onClick="{{ c.pick }}" style="{{ c.style }}"></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="padding:14px 16px 10px;border-bottom:1px solid rgba(159,176,216,.18);display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <div style="font-size:15px;font-weight:700">{{ listTitle }}</div>
+        <div style="font-size:12px;color:#9fb0d8">{{ totalText }}</div>
+      </div>
+      <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ searchPh }}" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(159,176,216,.3);border-radius:8px;color:#eaeefb;font-size:13px;padding:7px 10px;outline:none">
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:6px 8px 10px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+        <div style="margin:2px 0">
+          <div onClick="{{ g.toggle }}" onMouseEnter="{{ g.hoverOn }}" onMouseLeave="{{ hoverOff }}" style="{{ g.headStyle }}">
+            <span style="display:inline-block;width:14px;font-size:11px;color:#9fb0d8">{{ g.chevron }}</span>
+            <span style="flex:1;font-size:13px;font-weight:600">{{ g.name }}</span>
+            <span style="font-size:11px;color:#9fb0d8">{{ g.count }}</span>
+          </div>
+          <sc-if value="{{ g.expanded }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;padding:2px 0 4px 20px">
+              <sc-for list="{{ g.sites }}" as="s" hint-placeholder-count="2">
+                <div onClick="{{ s.select }}" style="{{ s.style }}">{{ s.label }}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position:fixed;bottom:16px;left:20px;color:#9fb0d8;font-size:12px;opacity:.8">{{ totalText }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;highlightColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#ffcc33&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#ffcc33&quot;, &quot;#ff7a4d&quot;, &quot;#6fe3a5&quot;, &quot;#7fd1ff&quot;], &quot;section&quot;: &quot;地球儀&quot; },
+  &quot;dimOpacity&quot;: { &quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 0.3, &quot;min&quot;: 0.05, &quot;max&quot;: 0.8, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;地球儀&quot; },
+  &quot;autoRotate&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;地球儀&quot; }
+}">
+class Component extends DCLogic {
+  state = { lang: 'zh', ready: false, selectedId: null, query: '', expanded: {}, hoverKey: null, listHoverKey: null, color: null };
+
+  UI = {
+    zh: { title: '🌍 世界文化遺產導覽', hint: '拖曳旋轉 · 滾輪縮放 · 指向國家點亮該國遺產 · 點擊遺產查看資訊',
+          country: '國家', descTitle: '簡介', descTodo: '（內容待補充）', videos: '在 YouTube 看實地探訪 ↗',
+          noimg: '（尚無圖片）', ytKw: ' 世界遺產 旅遊', listTitle: '🗺 世界遺產清單', searchPh: '搜尋遺產或國家…',
+          total: n => `共 ${n} 處世界遺產` },
+    en: { title: '🌍 UNESCO World Heritage', hint: 'Drag · scroll · hover a country to light up its sites · click a site',
+          country: 'Country', descTitle: 'About', descTodo: '(content coming soon)', videos: 'Watch site visits on YouTube ↗',
+          noimg: '(no image yet)', ytKw: ' UNESCO travel', listTitle: '🗺 Heritage List', searchPh: 'Search sites or countries…',
+          total: n => `${n} World Heritage sites` },
+  };
+
+  siteName(d) { return this.state.lang === 'zh' ? (d.zh || d.en) : (d.en || d.zh); }
+  siteCountry(d) { return this.state.lang === 'zh' ? (d.cZh || d.cEn) : (d.cEn || d.cZh); }
+  keyOf(d) { return d.cEn || d.cZh; }
+
+  componentDidMount() {
+    const wait = () => {
+      if (window.COUNTRIES && window.UNESCO && window.Globe && this.globeEl) this.initGlobe();
+      else setTimeout(wait, 100);
+    };
+    wait();
+  }
+
+  // point-in-polygon (ray casting) for [lng,lat]
+  pip(lng, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  featureContains(f, lng, lat) {
+    const b = f.bbox;
+    if (b && (lng < b[0] - 0.5 || lng > b[2] + 0.5 || lat < b[1] - 0.5 || lat > b[3] + 0.5)) return false;
+    const g = f.geometry;
+    const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    for (const poly of polys) {
+      if (this.pip(lng, lat, poly[0])) {
+        let inHole = false;
+        for (let h = 1; h < poly.length; h++) if (this.pip(lng, lat, poly[h])) { inHole = true; break; }
+        if (!inHole) return true;
+      }
+    }
+    return false;
+  }
+
+  buildMapping() {
+    // group sites by country key
+    this.groupsByKey = new Map();
+    for (const s of window.UNESCO) {
+      const k = this.keyOf(s);
+      if (!this.groupsByKey.has(k)) this.groupsByKey.set(k, []);
+      this.groupsByKey.get(k).push(s);
+    }
+    // name sets per feature
+    const feats = window.COUNTRIES.features;
+    const nameSet = f => {
+      const p = f.properties;
+      return [p.NAME_EN, p.NAME, p.NAME_LONG, p.ADMIN, p.SUBUNIT, p.SOVEREIGNT, p.BRK_NAME, p.NAME_CIAWF, p.NAME_ZHT, p.NAME_ZH]
+        .filter(Boolean).map(x => String(x).toLowerCase());
+    };
+    const featNames = feats.map(nameSet);
+    this.keyToFeature = new Map();
+    this.featureToKeys = new Map();
+    for (const [k, sites] of this.groupsByKey) {
+      const cEn = (sites[0].cEn || '').toLowerCase();
+      const cZh = (sites[0].cZh || '').toLowerCase();
+      let feat = null;
+      for (let i = 0; i < feats.length; i++) {
+        if (featNames[i].includes(cEn) || (cZh && featNames[i].includes(cZh))) { feat = feats[i]; break; }
+      }
+      if (!feat) {
+        // fallback: point-in-polygon with up to 3 representative sites
+        for (const s of sites.slice(0, 3)) {
+          feat = feats.find(f => this.featureContains(f, s.lng, s.lat)) || null;
+          if (feat) break;
+        }
+      }
+      if (feat) {
+        this.keyToFeature.set(k, feat);
+        if (!this.featureToKeys.has(feat)) this.featureToKeys.set(feat, []);
+        this.featureToKeys.get(feat).push(k);
+      }
+    }
+  }
+
+  activeKeys() {
+    const set = new Set(Object.keys(this.state.expanded).filter(k => this.state.expanded[k]));
+    if (this.state.hoverKey) for (const k of this.state.hoverKey) set.add(k);
+    if (this.state.listHoverKey) set.add(this.state.listHoverKey);
+    return set;
+  }
+  isHot(d) {
+    if (this.state.selectedId === d.id) return true;
+    return this.activeKeys().has(this.keyOf(d));
+  }
+  pointColorFor(d) {
+    const hi = this.state.color || (this.props.highlightColor ?? '#ffcc33');
+    if (this.state.selectedId === d.id) return hi;
+    if (this.isHot(d)) return hi;
+    const dim = this.props.dimOpacity ?? 0.3;
+    return `rgba(170,180,200,${dim})`;
+  }
+
+  refreshGlobe() {
+    if (!this.world) return;
+    this.world.pointColor(d => this.pointColorFor(d));
+    this.world.pointRadius(d => this.isHot(d) ? 0.32 : 0.16);
+    this.world.pointAltitude(d => this.isHot(d) ? 0.03 : 0.012);
+    const active = this.activeKeys();
+    this.world.polygonCapColor(f => {
+      if (f === this.hoverFeature) return 'rgba(255,204,51,0.35)';
+      const keys = this.featureToKeys.get(f);
+      if (keys && keys.some(k => active.has(k))) return 'rgba(255,204,51,0.18)';
+      return 'rgba(200,200,200,0.04)';
+    });
+  }
+
+  initGlobe() {
+    this.buildMapping();
+    const world = Globe()
+      .globeImageUrl('textures/8k_earth_daymap.jpg')
+      .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+      .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
+      .polygonsData(window.COUNTRIES.features)
+      .polygonAltitude(0.005)
+      .polygonSideColor(() => 'rgba(0,0,0,0)')
+      .polygonStrokeColor(() => '#7fd1ff')
+      .polygonLabel(d => `<b style="color:#ffcc33">${this.countryName(d)}</b>`)
+      .polygonsTransitionDuration(200)
+      .onPolygonHover(f => {
+        this.hoverFeature = f || null;
+        const keys = f ? (this.featureToKeys.get(f) || []) : null;
+        this.setState({ hoverKey: keys && keys.length ? keys : null }, () => this.refreshGlobe());
+      })
+      .pointsData(window.UNESCO)
+      .pointLat('lat').pointLng('lng')
+      .pointLabel(d => this.siteName(d))
+      .onPointClick(d => this.selectSite(d))
+      (this.globeEl);
+    this.world = world;
+    this.refreshGlobe();
+    world.controls().autoRotate = this.props.autoRotate ?? true;
+    world.controls().autoRotateSpeed = 0.5;
+    this.globeEl.addEventListener('pointerdown', () => { world.controls().autoRotate = false; }, { once: true });
+    this._onResize = () => world.width(innerWidth).height(innerHeight);
+    addEventListener('resize', this._onResize);
+    this.setState({ ready: true });
+  }
+  componentWillUnmount() { if (this._onResize) removeEventListener('resize', this._onResize); }
+  componentDidUpdate() {
+    if (this.world) {
+      const rot = this.props.autoRotate ?? true;
+      if (!this._userGrabbed) this.world.controls().autoRotate = rot;
+    }
+  }
+
+  countryName(f) {
+    const p = f.properties;
+    return (this.state.lang === 'zh' ? (p.NAME_ZHT || p.NAME_ZH) : p.NAME_EN) || p.NAME_EN;
+  }
+
+  selectSite(d) {
+    const k = this.keyOf(d);
+    this.setState(s => ({ selectedId: d.id, expanded: { ...s.expanded, [k]: true } }), () => this.refreshGlobe());
+    if (this.world) {
+      this.world.controls().autoRotate = false;
+      this.world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.2 }, 1000);
+    }
+  }
+
+  renderVals() {
+    const u = this.UI[this.state.lang];
+    const data = window.UNESCO || [];
+    const sel = this.state.selectedId != null ? data.find(d => d.id === this.state.selectedId) : null;
+    const info = sel ? (window.DESC || {})[sel.id] : null;
+
+    // build list groups
+    const q = this.state.query.trim().toLowerCase();
+    const groupMap = new Map();
+    for (const s of data) {
+      const k = this.keyOf(s);
+      if (q) {
+        const hay = `${s.en || ''} ${s.zh || ''} ${s.cEn || ''} ${s.cZh || ''}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      if (!groupMap.has(k)) groupMap.set(k, []);
+      groupMap.get(k).push(s);
+    }
+    const active = this.activeKeys();
+    const groups = [...groupMap.entries()].map(([k, sites]) => {
+      const expanded = q ? true : !!this.state.expanded[k];
+      const isActive = active.has(k);
+      const hiC = this.state.color || (this.props.highlightColor ?? '#ffcc33');
+      return {
+        key: k,
+        name: this.state.lang === 'zh' ? (sites[0].cZh || sites[0].cEn) : (sites[0].cEn || sites[0].cZh),
+        count: sites.length,
+        expanded,
+        chevron: expanded ? '▾' : '▸',
+        headStyle: `display:flex;align-items:center;gap:4px;padding:7px 8px;border-radius:8px;cursor:pointer;user-select:none;background:${isActive ? 'rgba(255,255,255,.08)' : 'transparent'};color:${isActive ? hiC : '#eaeefb'}`,
+        toggle: () => this.setState(s => ({ expanded: { ...s.expanded, [k]: !expanded } })),
+        hoverOn: () => this.setState({ listHoverKey: k }, () => this.refreshGlobe()),
+        sites: sites.map(s => ({
+          id: s.id,
+          label: this.siteName(s) || `#${s.id}`,
+          select: () => this.selectSite(s),
+          style: `padding:5px 8px;border-radius:6px;font-size:12.5px;line-height:1.35;cursor:pointer;color:${this.state.selectedId === s.id ? '#1a1a1a' : '#c9d4ee'};background:${this.state.selectedId === s.id ? hiC : 'transparent'};font-weight:${this.state.selectedId === s.id ? '700' : '400'}`,
+        })),
+      };
+    });
+    groups.sort((a, b) => a.name.localeCompare(b.name, this.state.lang === 'zh' ? 'zh-Hant' : 'en'));
+
+    const btn = on => `flex:1;border:0;background:transparent;color:${on ? '#ffffff' : '#9fb0d8'};cursor:pointer;padding:14px 0;font-size:16px;font-weight:700;letter-spacing:2px;border-bottom:3px solid ${on ? (this.state.color || (this.props.highlightColor ?? '#ffcc33')) : 'transparent'}`;
+    const palette = ['#b39ddb', '#29b6d8', '#eec643', '#ef5350'];
+    const curColor = this.state.color || (this.props.highlightColor ?? '#ffcc33');
+    const swatches = palette.map(c => ({
+      pick: () => this.setState({ color: c }, () => this.refreshGlobe()),
+      style: `width:26px;height:26px;border-radius:50%;cursor:pointer;background:${c};box-shadow:${curColor === c ? '0 0 0 2px #0a0e1e, 0 0 0 4px #ffffff' : 'none'};transition:box-shadow .15s`,
+    }));
+
+    return {
+      globeRef: el => { this.globeEl = el; },
+      hasSelected: !!sel,
+      noSelected: !sel,
+      uiTitle: u.title,
+      uiHint: u.hint,
+      countryLabel: u.country,
+      selName: sel ? this.siteName(sel) : '',
+      selCountry: sel ? this.siteCountry(sel) : '',
+      selId: sel ? sel.id : '',
+      selCoord: sel ? `${sel.lat}, ${sel.lng}` : '',
+      hasImg: !!(info && info.img),
+      noImg: !(info && info.img),
+      imgSrc: info && info.img ? info.img : '',
+      noImgText: u.noimg,
+      descTitle: u.descTitle,
+      descBody: info && info.intro ? info.intro : u.descTodo,
+      hasYt: !!(info && info.yt),
+      ytSrc: info && info.yt ? `https://www.youtube.com/embed/${info.yt}` : '',
+      ytHref: sel ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(this.siteName(sel) + u.ytKw) : '#',
+      ytLabel: u.videos,
+      setZh: () => this.setState({ lang: 'zh' }, () => this.refreshGlobe()),
+      setEn: () => this.setState({ lang: 'en' }, () => this.refreshGlobe()),
+      zhBtnStyle: btn(this.state.lang === 'zh'),
+      enBtnStyle: btn(this.state.lang === 'en'),
+      listTitle: u.listTitle,
+      totalText: u.total(data.length),
+      query: this.state.query,
+      onQuery: e => this.setState({ query: e.target.value }),
+      searchPh: u.searchPh,
+      hoverOff: () => this.setState({ listHoverKey: null }, () => this.refreshGlobe()),
+      groups,
+      swatches,
+    };
+  }
+}
+</script>
+</body>
+</html>

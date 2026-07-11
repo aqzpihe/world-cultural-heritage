@@ -6,13 +6,20 @@
 <title>世界文化遺產導覽</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
+  a { color: #ffcc33; }
+  a:hover { color: #ffe28a; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(159,176,216,.35); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
   #globe { width: 100vw; height: 100vh; }
+
+  /* ── Left info panel ── */
   #panel {
     position: fixed; top: 20px; left: 20px; width: 300px;
-    max-height: calc(100vh - 40px); overflow-y: auto;
+    max-height: calc(100vh - 76px); overflow-y: auto;
     background: rgba(10,14,30,.85); color: #eaeefb; padding: 16px 18px;
     border-radius: 12px; backdrop-filter: blur(6px); line-height: 1.5;
-    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    box-shadow: 0 8px 30px rgba(0,0,0,.5); box-sizing: border-box;
   }
   #panel .site-img { width: 100%; margin-top: 12px; border-radius: 8px; display: block; box-sizing: border-box; }
   img.site-img { max-height: 180px; object-fit: cover; }
@@ -22,34 +29,96 @@
   #panel .hint { font-size: 13px; opacity: .7; }
   #panel .name { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
   #panel .coord { font-size: 12px; opacity: .55; margin-top: 2px; }
-  /* reserved description slot — content intentionally left blank for now */
+  /* reserved description slot */
   #panel .desc { margin-top: 12px; padding: 10px 12px; min-height: 70px;
-    border: 1px dashed rgba(255,204,51,.5); border-radius: 8px; }
+    border: 1px dashed rgba(255,204,51,.5); border-radius: 8px; box-sizing: border-box; }
   #panel .desc-t { font-size: 13px; font-weight: 700; color: #ffcc33; margin-bottom: 4px; }
   #panel .desc-b { font-size: 13px; opacity: .5; }
   #panel .yt { width: 100%; height: 158px; border: 0; border-radius: 8px; margin-top: 12px; display: block; }
   #panel .ytlink { display: block; margin-top: 10px; padding: 8px 10px; text-align: center;
     background: #ff0033; color: #fff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 700; }
-  #lang {
-    position: fixed; top: 20px; right: 20px; display: flex; gap: 4px;
-    background: rgba(10,14,30,.85); padding: 4px; border-radius: 10px;
-    backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(0,0,0,.5);
+
+  /* ── Right heritage list panel ── */
+  #list-panel {
+    position: fixed; top: 20px; right: 20px; bottom: 20px; width: 320px;
+    display: flex; flex-direction: column;
+    background: rgba(10,14,30,.85); color: #eaeefb;
+    border-radius: 12px; backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.5); box-sizing: border-box; overflow: hidden;
   }
-  #lang button {
-    border: 0; background: transparent; color: #eaeefb; cursor: pointer;
-    padding: 6px 12px; border-radius: 7px; font-size: 14px;
+  #list-header {
+    display: flex; align-items: stretch;
+    border-bottom: 1px solid rgba(234,238,251,.9);
+    background: rgba(5,8,18,.6);
   }
-  #lang button.active { background: #ffcc33; color: #1a1a1a; font-weight: 700; }
+  #list-header .lang-btn {
+    flex: 1; border: 0; background: transparent; color: #9fb0d8; cursor: pointer;
+    padding: 14px 0; font-size: 16px; font-weight: 700; letter-spacing: 2px;
+    border-bottom: 3px solid transparent;
+  }
+  #list-header .lang-btn.active {
+    color: #ffffff; border-bottom-color: var(--hi-color, #ffcc33);
+  }
+  #list-header .divider { width: 1px; background: rgba(159,176,216,.35); margin: 10px 0; }
+  #swatches { display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  #swatches .swatch {
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer; transition: box-shadow .15s;
+  }
+  #list-toolbar {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid rgba(159,176,216,.18);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  #list-toolbar .toolbar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  #list-toolbar .list-title { font-size: 15px; font-weight: 700; }
+  #list-toolbar .list-total { font-size: 12px; color: #9fb0d8; }
+  #search-input {
+    width: 100%; box-sizing: border-box;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(159,176,216,.3);
+    border-radius: 8px; color: #eaeefb; font-size: 13px; padding: 7px 10px; outline: none;
+  }
+  #list-body { flex: 1; overflow-y: auto; padding: 6px 8px 10px; }
+  .group-head {
+    display: flex; align-items: center; gap: 4px; padding: 7px 8px;
+    border-radius: 8px; cursor: pointer; user-select: none; background: transparent; color: #eaeefb;
+  }
+  .group-head:hover { background: rgba(255,255,255,.06); }
+  .group-head .chevron { display: inline-block; width: 14px; font-size: 11px; color: #9fb0d8; }
+  .group-head .g-name { flex: 1; font-size: 13px; font-weight: 600; }
+  .group-head .g-count { font-size: 11px; color: #9fb0d8; }
+  .group-sites { display: flex; flex-direction: column; padding: 2px 0 4px 20px; }
+  .site-item {
+    padding: 5px 8px; border-radius: 6px; font-size: 12.5px; line-height: 1.35;
+    cursor: pointer; color: #c9d4ee; background: transparent; font-weight: 400;
+  }
+  .site-item:hover { background: rgba(255,255,255,.06); }
+  .site-item.active { font-weight: 700; }
+
   #count { position: fixed; bottom: 16px; left: 20px; color: #9fb0d8; font-size: 12px; opacity: .8; }
 </style>
 </head>
 <body>
 <div id="globe"></div>
 <div id="panel"></div>
-<div id="lang">
-  <button data-lang="zh" class="active">中文</button>
-  <button data-lang="en">EN</button>
+
+<!-- Right-side heritage list panel -->
+<div id="list-panel">
+  <div id="list-header">
+    <button class="lang-btn active" data-lang="zh">中文</button>
+    <div class="divider"></div>
+    <button class="lang-btn" data-lang="en">英文</button>
+    <div id="swatches"></div>
+  </div>
+  <div id="list-toolbar">
+    <div class="toolbar-row">
+      <div class="list-title"></div>
+      <div class="list-total"></div>
+    </div>
+    <input id="search-input" type="text">
+  </div>
+  <div id="list-body"></div>
 </div>
+
 <div id="count"></div>
 
 <script src="countries.js"></script>
@@ -57,24 +126,140 @@
 <script src="descriptions.js"></script>
 <script src="//unpkg.com/globe.gl"></script>
 <script>
+/* ═══════════════════ State ═══════════════════ */
 let lang = 'zh';
+let selected = null;
+let highlightColor = '#ffcc33';
+let query = '';
+const expanded = {};          // { countryKey: true/false }
+let hoverKeys = null;         // keys[] from polygon hover
+let listHoverKey = null;      // key from list hover
+let hoverFeature = null;      // currently hovered polygon feature
+let world = null;
+const dimOpacity = 0.3;
+const palette = ['#b39ddb', '#29b6d8', '#eec643', '#ef5350'];
 
+/* ═══════════════════ i18n ═══════════════════ */
 const UI = {
-  zh: { title: '🌍 世界文化遺產導覽', hint: '拖曳旋轉 · 滾輪縮放 · 點擊遺產查看資訊',
+  zh: { title: '🌍 世界文化遺產導覽', hint: '拖曳旋轉 · 滾輪縮放 · 指向國家點亮該國遺產 · 點擊遺產查看資訊',
         country: '國家', descTitle: '簡介', descTodo: '（內容待補充）', videos: '在 YouTube 看實地探訪 ↗',
-        noimg: '（尚無圖片）', ytKw: ' 世界遺產 旅遊', total: n => `共 ${n} 處世界遺產` },
-  en: { title: '🌍 UNESCO World Heritage', hint: 'Drag · scroll · click a site',
+        noimg: '（尚無圖片）', ytKw: ' 世界遺產 旅遊', listTitle: '🗺 世界遺產清單', searchPh: '搜尋遺產或國家…',
+        total: n => `共 ${n} 處世界遺產` },
+  en: { title: '🌍 UNESCO World Heritage', hint: 'Drag · scroll · hover a country to light up its sites · click a site',
         country: 'Country', descTitle: 'About', descTodo: '(content coming soon)', videos: 'Watch site visits on YouTube ↗',
-        noimg: '(no image yet)', ytKw: ' UNESCO travel', total: n => `${n} World Heritage sites` },
+        noimg: '(no image yet)', ytKw: ' UNESCO travel', listTitle: '🗺 Heritage List', searchPh: 'Search sites or countries…',
+        total: n => `${n} World Heritage sites` },
 };
 
+/* ═══════════════════ Helpers ═══════════════════ */
 const siteName    = d => lang === 'zh' ? (d.zh || d.en) : (d.en || d.zh);
 const siteCountry = d => lang === 'zh' ? (d.cZh || d.cEn) : (d.cEn || d.cZh);
-const countryName = d => (lang === 'zh' ? d.properties.NAME_ZHT || d.properties.NAME_ZH : d.properties.NAME_EN) || d.properties.NAME_EN;
+const countryName = f => {
+  const p = f.properties;
+  return (lang === 'zh' ? (p.NAME_ZHT || p.NAME_ZH) : p.NAME_EN) || p.NAME_EN;
+};
+const keyOf = d => d.cEn || d.cZh;
 
+/* ═══════════════════ Country↔Site Mapping ═══════════════════ */
+let groupsByKey = new Map();
+let keyToFeature = new Map();
+let featureToKeys = new Map();
+
+function pip(lng, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function featureContains(f, lng, lat) {
+  const b = f.bbox;
+  if (b && (lng < b[0] - 0.5 || lng > b[2] + 0.5 || lat < b[1] - 0.5 || lat > b[3] + 0.5)) return false;
+  const g = f.geometry;
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  for (const poly of polys) {
+    if (pip(lng, lat, poly[0])) {
+      let inHole = false;
+      for (let h = 1; h < poly.length; h++) if (pip(lng, lat, poly[h])) { inHole = true; break; }
+      if (!inHole) return true;
+    }
+  }
+  return false;
+}
+
+function buildMapping() {
+  groupsByKey = new Map();
+  for (const s of window.UNESCO) {
+    const k = keyOf(s);
+    if (!groupsByKey.has(k)) groupsByKey.set(k, []);
+    groupsByKey.get(k).push(s);
+  }
+  const feats = window.COUNTRIES.features;
+  const nameSet = f => {
+    const p = f.properties;
+    return [p.NAME_EN, p.NAME, p.NAME_LONG, p.ADMIN, p.SUBUNIT, p.SOVEREIGNT, p.BRK_NAME, p.NAME_CIAWF, p.NAME_ZHT, p.NAME_ZH]
+      .filter(Boolean).map(x => String(x).toLowerCase());
+  };
+  const featNames = feats.map(nameSet);
+  keyToFeature = new Map();
+  featureToKeys = new Map();
+  for (const [k, sites] of groupsByKey) {
+    const cEn = (sites[0].cEn || '').toLowerCase();
+    const cZh = (sites[0].cZh || '').toLowerCase();
+    let feat = null;
+    for (let i = 0; i < feats.length; i++) {
+      if (featNames[i].includes(cEn) || (cZh && featNames[i].includes(cZh))) { feat = feats[i]; break; }
+    }
+    if (!feat) {
+      for (const s of sites.slice(0, 3)) {
+        feat = feats.find(f => featureContains(f, s.lng, s.lat)) || null;
+        if (feat) break;
+      }
+    }
+    if (feat) {
+      keyToFeature.set(k, feat);
+      if (!featureToKeys.has(feat)) featureToKeys.set(feat, []);
+      featureToKeys.get(feat).push(k);
+    }
+  }
+}
+
+/* ═══════════════════ Active-key logic ═══════════════════ */
+function activeKeys() {
+  const set = new Set(Object.keys(expanded).filter(k => expanded[k]));
+  if (hoverKeys) for (const k of hoverKeys) set.add(k);
+  if (listHoverKey) set.add(listHoverKey);
+  return set;
+}
+function isHot(d) {
+  if (selected && selected.id === d.id) return true;
+  return activeKeys().has(keyOf(d));
+}
+function pointColorFor(d) {
+  if (selected && selected.id === d.id) return highlightColor;
+  if (isHot(d)) return highlightColor;
+  return `rgba(170,180,200,${dimOpacity})`;
+}
+
+/* ═══════════════════ Globe refresh ═══════════════════ */
+function refreshGlobe() {
+  if (!world) return;
+  world.pointColor(d => pointColorFor(d));
+  world.pointRadius(d => isHot(d) ? 0.32 : 0.16);
+  world.pointAltitude(d => isHot(d) ? 0.03 : 0.012);
+  const active = activeKeys();
+  world.polygonCapColor(f => {
+    if (f === hoverFeature) return 'rgba(255,204,51,0.35)';
+    const keys = featureToKeys.get(f);
+    if (keys && keys.some(k => active.has(k))) return 'rgba(255,204,51,0.18)';
+    return 'rgba(200,200,200,0.04)';
+  });
+}
+
+/* ═══════════════════ Left panel render ═══════════════════ */
 const panel = document.getElementById('panel');
 const countEl = document.getElementById('count');
-let selected = null;
 
 function renderPanel() {
   const u = UI[lang];
@@ -83,7 +268,7 @@ function renderPanel() {
     const body = info && info.intro ? info.intro : u.descTodo;
     const img = info && info.img
       ? `<img class="site-img" src="${info.img}" alt="">`
-      : `<div class="site-img noimg">${u.noimg}</div>`;   // reserved image slot
+      : `<div class="site-img noimg">${u.noimg}</div>`;
     const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(siteName(selected) + u.ytKw);
     const embed = info && info.yt
       ? `<iframe class="yt" src="https://www.youtube.com/embed/${info.yt}" allowfullscreen loading="lazy"></iframe>` : '';
@@ -100,54 +285,197 @@ function renderPanel() {
   }
   countEl.textContent = u.total(UNESCO.length);
 }
-renderPanel();
 
-const CAP = 'rgba(200,200,200,0.04)', CAP_HI = 'rgba(255,204,51,0.45)';
+/* ═══════════════════ Right list render ═══════════════════ */
+function renderList() {
+  const u = UI[lang];
+  const data = window.UNESCO || [];
+  const q = query.trim().toLowerCase();
 
-const world = Globe()
-  .globeImageUrl('textures/8k_earth_daymap.jpg')
-  .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
-  .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
-  // country borders
-  .polygonsData(COUNTRIES.features)
-  .polygonAltitude(0.005)
-  .polygonCapColor(() => CAP)
-  .polygonSideColor(() => 'rgba(0,0,0,0)')
-  .polygonStrokeColor(() => '#7fd1ff')
-  .polygonLabel(d => `<b style="color:#ffcc33">${countryName(d)}</b>`)
-  .polygonsTransitionDuration(200)
-  // recolor on hover only — never raise, or the cap floats over the markers and eats clicks
-  .onPolygonHover(hoverD => world.polygonCapColor(d => d === hoverD ? CAP_HI : CAP))
-  // UNESCO World Heritage sites — sit well above the flat borders so they stay clickable
-  .pointsData(UNESCO)
-  .pointLat('lat').pointLng('lng')
-  .pointColor(() => '#ffcc33')
-  .pointAltitude(0.02)
-  .pointRadius(0.25)
-  .pointLabel(d => siteName(d))
-  .onPointClick(d => {
-    selected = d;
-    renderPanel();
+  // toolbar
+  document.querySelector('#list-toolbar .list-title').textContent = u.listTitle;
+  document.querySelector('#list-toolbar .list-total').textContent = u.total(data.length);
+  document.getElementById('search-input').placeholder = u.searchPh;
+
+  // group by country
+  const groupMap = new Map();
+  for (const s of data) {
+    const k = keyOf(s);
+    if (q) {
+      const hay = `${s.en || ''} ${s.zh || ''} ${s.cEn || ''} ${s.cZh || ''}`.toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    if (!groupMap.has(k)) groupMap.set(k, []);
+    groupMap.get(k).push(s);
+  }
+
+  const active = activeKeys();
+  const entries = [...groupMap.entries()].map(([k, sites]) => ({
+    key: k,
+    name: lang === 'zh' ? (sites[0].cZh || sites[0].cEn) : (sites[0].cEn || sites[0].cZh),
+    sites,
+    expanded: q ? true : !!expanded[k],
+    isActive: active.has(k),
+  }));
+  entries.sort((a, b) => a.name.localeCompare(b.name, lang === 'zh' ? 'zh-Hant' : 'en'));
+
+  const body = document.getElementById('list-body');
+  body.innerHTML = '';
+  for (const g of entries) {
+    const wrap = document.createElement('div');
+    wrap.style.margin = '2px 0';
+
+    // group header
+    const head = document.createElement('div');
+    head.className = 'group-head';
+    if (g.isActive) {
+      head.style.background = 'rgba(255,255,255,.08)';
+      head.style.color = highlightColor;
+    }
+    head.innerHTML =
+      `<span class="chevron">${g.expanded ? '▾' : '▸'}</span>` +
+      `<span class="g-name">${g.name}</span>` +
+      `<span class="g-count">${g.sites.length}</span>`;
+    head.addEventListener('click', () => {
+      expanded[g.key] = !g.expanded;
+      renderList();
+    });
+    head.addEventListener('mouseenter', () => {
+      listHoverKey = g.key;
+      refreshGlobe();
+      renderList();
+    });
+    head.addEventListener('mouseleave', () => {
+      listHoverKey = null;
+      refreshGlobe();
+      renderList();
+    });
+    wrap.appendChild(head);
+
+    // site items
+    if (g.expanded) {
+      const sitesDiv = document.createElement('div');
+      sitesDiv.className = 'group-sites';
+      for (const s of g.sites) {
+        const item = document.createElement('div');
+        item.className = 'site-item';
+        const isSel = selected && selected.id === s.id;
+        if (isSel) {
+          item.classList.add('active');
+          item.style.color = '#1a1a1a';
+          item.style.background = highlightColor;
+        }
+        item.textContent = siteName(s) || `#${s.id}`;
+        item.addEventListener('click', () => selectSite(s));
+        sitesDiv.appendChild(item);
+      }
+      wrap.appendChild(sitesDiv);
+    }
+    body.appendChild(wrap);
+  }
+}
+
+/* ═══════════════════ Select site ═══════════════════ */
+function selectSite(d) {
+  selected = d;
+  const k = keyOf(d);
+  expanded[k] = true;
+  renderPanel();
+  renderList();
+  refreshGlobe();
+  if (world) {
+    world.controls().autoRotate = false;
     world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.2 }, 1000);
-  })
-  (document.getElementById('globe'));
+  }
+}
 
-// language toggle
-document.querySelectorAll('#lang button').forEach(btn => btn.onclick = () => {
+/* ═══════════════════ Swatches ═══════════════════ */
+function renderSwatches() {
+  const container = document.getElementById('swatches');
+  container.innerHTML = '';
+  for (const c of palette) {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = c;
+    el.style.boxShadow = highlightColor === c
+      ? '0 0 0 2px #0a0e1e, 0 0 0 4px #ffffff' : 'none';
+    el.addEventListener('click', () => {
+      highlightColor = c;
+      document.documentElement.style.setProperty('--hi-color', c);
+      renderSwatches();
+      renderList();
+      refreshGlobe();
+      // update left panel desc-t color
+      const dt = panel.querySelector('.desc-t');
+      if (dt) dt.style.color = c;
+    });
+    container.appendChild(el);
+  }
+}
+
+/* ═══════════════════ Language toggle ═══════════════════ */
+document.querySelectorAll('#list-header .lang-btn').forEach(btn => btn.onclick = () => {
   lang = btn.dataset.lang;
-  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('#list-header .lang-btn').forEach(b => b.classList.toggle('active', b === btn));
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
   renderPanel();
+  renderList();
+  refreshGlobe();
 });
 
-// gentle auto-rotate until the user interacts
-world.controls().autoRotate = true;
-world.controls().autoRotateSpeed = 0.5;
-document.getElementById('globe').addEventListener('pointerdown', () => {
-  world.controls().autoRotate = false;
-}, { once: true });
+/* ═══════════════════ Search ═══════════════════ */
+document.getElementById('search-input').addEventListener('input', e => {
+  query = e.target.value;
+  renderList();
+});
 
-addEventListener('resize', () => world.width(innerWidth).height(innerHeight));
+/* ═══════════════════ Init Globe ═══════════════════ */
+function initGlobe() {
+  if (!(window.COUNTRIES && window.UNESCO && window.Globe && document.getElementById('globe'))) {
+    setTimeout(initGlobe, 100);
+    return;
+  }
+  buildMapping();
+
+  world = Globe()
+    .globeImageUrl('textures/8k_earth_daymap.jpg')
+    .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+    .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
+    .polygonsData(COUNTRIES.features)
+    .polygonAltitude(0.005)
+    .polygonSideColor(() => 'rgba(0,0,0,0)')
+    .polygonStrokeColor(() => '#7fd1ff')
+    .polygonLabel(f => `<b style="color:#ffcc33">${countryName(f)}</b>`)
+    .polygonsTransitionDuration(200)
+    .onPolygonHover(f => {
+      hoverFeature = f || null;
+      const keys = f ? (featureToKeys.get(f) || []) : null;
+      hoverKeys = keys && keys.length ? keys : null;
+      refreshGlobe();
+      renderList();
+    })
+    .pointsData(UNESCO)
+    .pointLat('lat').pointLng('lng')
+    .pointLabel(d => siteName(d))
+    .onPointClick(d => selectSite(d))
+    (document.getElementById('globe'));
+
+  refreshGlobe();
+
+  world.controls().autoRotate = true;
+  world.controls().autoRotateSpeed = 0.5;
+  document.getElementById('globe').addEventListener('pointerdown', () => {
+    world.controls().autoRotate = false;
+  }, { once: true });
+
+  addEventListener('resize', () => world.width(innerWidth).height(innerHeight));
+
+  renderPanel();
+  renderList();
+  renderSwatches();
+}
+
+initGlobe();
 </script>
 </body>
 </html>
