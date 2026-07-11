@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界文化遺產導覽</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
+  #globe { width: 100vw; height: 100vh; }
+  #panel {
+    position: fixed; top: 20px; left: 20px; width: 300px;
+    max-height: calc(100vh - 40px); overflow-y: auto;
+    background: rgba(10,14,30,.85); color: #eaeefb; padding: 16px 18px;
+    border-radius: 12px; backdrop-filter: blur(6px); line-height: 1.5;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  }
+  #panel .site-img { width: 100%; margin-top: 12px; border-radius: 8px; display: block; box-sizing: border-box; }
+  img.site-img { max-height: 180px; object-fit: cover; }
+  #panel .noimg { height: 110px; display: flex; align-items: center; justify-content: center;
+    border: 1px dashed rgba(159,176,216,.5); color: #9fb0d8; font-size: 13px; opacity: .7; }
+  #panel h1 { font-size: 18px; margin: 0 0 6px; }
+  #panel .hint { font-size: 13px; opacity: .7; }
+  #panel .name { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  #panel .coord { font-size: 12px; opacity: .55; margin-top: 2px; }
+  /* reserved description slot — content intentionally left blank for now */
+  #panel .desc { margin-top: 12px; padding: 10px 12px; min-height: 70px;
+    border: 1px dashed rgba(255,204,51,.5); border-radius: 8px; }
+  #panel .desc-t { font-size: 13px; font-weight: 700; color: #ffcc33; margin-bottom: 4px; }
+  #panel .desc-b { font-size: 13px; opacity: .5; }
+  #panel .yt { width: 100%; height: 158px; border: 0; border-radius: 8px; margin-top: 12px; display: block; }
+  #panel .ytlink { display: block; margin-top: 10px; padding: 8px 10px; text-align: center;
+    background: #ff0033; color: #fff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  #lang {
+    position: fixed; top: 20px; right: 20px; display: flex; gap: 4px;
+    background: rgba(10,14,30,.85); padding: 4px; border-radius: 10px;
+    backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  }
+  #lang button {
+    border: 0; background: transparent; color: #eaeefb; cursor: pointer;
+    padding: 6px 12px; border-radius: 7px; font-size: 14px;
+  }
+  #lang button.active { background: #ffcc33; color: #1a1a1a; font-weight: 700; }
+  #count { position: fixed; bottom: 16px; left: 20px; color: #9fb0d8; font-size: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="panel"></div>
+<div id="lang">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+<div id="count"></div>
+
+<script src="countries.js"></script>
+<script src="unesco.js"></script>
+<script src="descriptions.js"></script>
+<script src="//unpkg.com/globe.gl"></script>
+<script>
+let lang = 'zh';
+
+const UI = {
+  zh: { title: '🌍 世界文化遺產導覽', hint: '拖曳旋轉 · 滾輪縮放 · 點擊遺產查看資訊',
+        country: '國家', descTitle: '簡介', descTodo: '（內容待補充）', videos: '在 YouTube 看實地探訪 ↗',
+        noimg: '（尚無圖片）', ytKw: ' 世界遺產 旅遊', total: n => `共 ${n} 處世界遺產` },
+  en: { title: '🌍 UNESCO World Heritage', hint: 'Drag · scroll · click a site',
+        country: 'Country', descTitle: 'About', descTodo: '(content coming soon)', videos: 'Watch site visits on YouTube ↗',
+        noimg: '(no image yet)', ytKw: ' UNESCO travel', total: n => `${n} World Heritage sites` },
+};
+
+const siteName    = d => lang === 'zh' ? (d.zh || d.en) : (d.en || d.zh);
+const siteCountry = d => lang === 'zh' ? (d.cZh || d.cEn) : (d.cEn || d.cZh);
+const countryName = d => (lang === 'zh' ? d.properties.NAME_ZHT || d.properties.NAME_ZH : d.properties.NAME_EN) || d.properties.NAME_EN;
+
+const panel = document.getElementById('panel');
+const countEl = document.getElementById('count');
+let selected = null;
+
+function renderPanel() {
+  const u = UI[lang];
+  if (selected) {
+    const info = (window.DESC || {})[selected.id];
+    const body = info && info.intro ? info.intro : u.descTodo;
+    const img = info && info.img
+      ? `<img class="site-img" src="${info.img}" alt="">`
+      : `<div class="site-img noimg">${u.noimg}</div>`;   // reserved image slot
+    const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(siteName(selected) + u.ytKw);
+    const embed = info && info.yt
+      ? `<iframe class="yt" src="https://www.youtube.com/embed/${info.yt}" allowfullscreen loading="lazy"></iframe>` : '';
+    panel.innerHTML =
+      `<div class="name">${siteName(selected)}</div>` +
+      `<div>📍 ${u.country}: ${siteCountry(selected)}</div>` +
+      `<div class="coord">#${selected.id} · ${selected.lat}, ${selected.lng}</div>` +
+      img +
+      `<div class="desc"><div class="desc-t">${u.descTitle}</div><div class="desc-b">${body}</div></div>` +
+      embed +
+      `<a class="ytlink" href="${search}" target="_blank" rel="noopener">▶ ${u.videos}</a>`;
+  } else {
+    panel.innerHTML = `<h1>${u.title}</h1><div class="hint">${u.hint}</div>`;
+  }
+  countEl.textContent = u.total(UNESCO.length);
+}
+renderPanel();
+
+const CAP = 'rgba(200,200,200,0.04)', CAP_HI = 'rgba(255,204,51,0.45)';
+
+const world = Globe()
+  .globeImageUrl('textures/8k_earth_daymap.jpg')
+  .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+  .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
+  // country borders
+  .polygonsData(COUNTRIES.features)
+  .polygonAltitude(0.005)
+  .polygonCapColor(() => CAP)
+  .polygonSideColor(() => 'rgba(0,0,0,0)')
+  .polygonStrokeColor(() => '#7fd1ff')
+  .polygonLabel(d => `<b style="color:#ffcc33">${countryName(d)}</b>`)
+  .polygonsTransitionDuration(200)
+  // recolor on hover only — never raise, or the cap floats over the markers and eats clicks
+  .onPolygonHover(hoverD => world.polygonCapColor(d => d === hoverD ? CAP_HI : CAP))
+  // UNESCO World Heritage sites — sit well above the flat borders so they stay clickable
+  .pointsData(UNESCO)
+  .pointLat('lat').pointLng('lng')
+  .pointColor(() => '#ffcc33')
+  .pointAltitude(0.02)
+  .pointRadius(0.25)
+  .pointLabel(d => siteName(d))
+  .onPointClick(d => {
+    selected = d;
+    renderPanel();
+    world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.2 }, 1000);
+  })
+  (document.getElementById('globe'));
+
+// language toggle
+document.querySelectorAll('#lang button').forEach(btn => btn.onclick = () => {
+  lang = btn.dataset.lang;
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('active', b === btn));
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  renderPanel();
+});
+
+// gentle auto-rotate until the user interacts
+world.controls().autoRotate = true;
+world.controls().autoRotateSpeed = 0.5;
+document.getElementById('globe').addEventListener('pointerdown', () => {
+  world.controls().autoRotate = false;
+}, { once: true });
+
+addEventListener('resize', () => world.width(innerWidth).height(innerHeight));
+</script>
+</body>
+</html>

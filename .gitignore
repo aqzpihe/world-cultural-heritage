@@ -1,0 +1,4 @@
+# Claude/agent config
+.claude/
+.agents/
+.gemini/
