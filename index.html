@@ -3,110 +3,416 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>世界文化遺產導覽</title>
+<title>世界文化遺產 · World Cultural Heritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
-  a { color: #ffcc33; }
-  a:hover { color: #ffe28a; }
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-thumb { background: rgba(159,176,216,.35); border-radius: 4px; }
+  :root {
+    --hi-color: #d4af37;
+    --bg-panel: rgba(16, 15, 13, 0.84);
+    --bg-elevated: rgba(28, 26, 22, 0.78);
+    --border-gold: rgba(212, 175, 55, 0.34);
+    --border-subtle: rgba(245, 240, 230, 0.1);
+    --text-primary: #f5f0e6;
+    --text-secondary: #b5aa98;
+    --text-muted: #7f7668;
+    --font-serif: "Noto Serif TC", "Playfair Display", Georgia, serif;
+    --font-sans: "Noto Sans TC", system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; background: #050507; overflow: hidden;
+    font-family: var(--font-sans); color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--hi-color); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.25); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.45); }
   ::-webkit-scrollbar-track { background: transparent; }
+
   #globe { width: 100vw; height: 100vh; }
 
-  /* ── Left info panel ── */
-  #panel {
-    position: fixed; top: 20px; left: 20px; width: 300px;
-    max-height: calc(100vh - 76px); overflow-y: auto;
-    background: rgba(10,14,30,.85); color: #eaeefb; padding: 16px 18px;
-    border-radius: 12px; backdrop-filter: blur(6px); line-height: 1.5;
-    box-shadow: 0 8px 30px rgba(0,0,0,.5); box-sizing: border-box;
+  /* ── Top Centered Museum Masthead ── */
+  #masthead {
+    position: fixed; top: 22px; left: 50%; transform: translateX(-50%);
+    pointer-events: none; z-index: 10; text-align: center;
+    padding: 0 20px;
   }
-  #panel .site-img { width: 100%; margin-top: 12px; border-radius: 8px; display: block; box-sizing: border-box; }
-  img.site-img { max-height: 180px; object-fit: cover; }
-  #panel .noimg { height: 110px; display: flex; align-items: center; justify-content: center;
-    border: 1px dashed rgba(159,176,216,.5); color: #9fb0d8; font-size: 13px; opacity: .7; }
-  #panel h1 { font-size: 18px; margin: 0 0 6px; }
-  #panel .hint { font-size: 13px; opacity: .7; }
-  #panel .name { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
-  #panel .coord { font-size: 12px; opacity: .55; margin-top: 2px; }
-  /* reserved description slot */
-  #panel .desc { margin-top: 12px; padding: 10px 12px; min-height: 70px;
-    border: 1px dashed rgba(255,204,51,.5); border-radius: 8px; box-sizing: border-box; }
-  #panel .desc-t { font-size: 13px; font-weight: 700; color: #ffcc33; margin-bottom: 4px; }
-  #panel .desc-b { font-size: 13px; opacity: .5; }
-  #panel .yt { width: 100%; height: 158px; border: 0; border-radius: 8px; margin-top: 12px; display: block; }
-  #panel .ytlink { display: block; margin-top: 10px; padding: 8px 10px; text-align: center;
-    background: #ff0033; color: #fff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  #masthead h1 {
+    margin: 0; font-family: var(--font-serif); font-size: 26px; font-weight: 600;
+    letter-spacing: 0.14em; color: var(--text-primary);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.18);
+    white-space: nowrap;
+  }
+  #masthead .sub {
+    margin-top: 4px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(212, 175, 55, 0.8); text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
 
-  /* ── Right heritage list panel ── */
+  /* ── Shared Museum Panel Style ── */
+  .museum-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 248, 225, 0.08);
+    color: var(--text-primary);
+  }
+
+  /* ── Left Exhibition Detail Panel ── */
+  #panel {
+    position: fixed; top: 24px; left: 24px; width: 326px;
+    max-height: calc(100vh - 48px); overflow-y: auto;
+    padding: 22px 22px 20px; z-index: 20;
+    line-height: 1.65;
+  }
+  #panel .welcome-title {
+    font-family: var(--font-serif); font-size: 20px; font-weight: 600;
+    margin: 0 0 8px; letter-spacing: 0.06em; color: var(--text-primary);
+  }
+  #panel .gold-rule {
+    height: 1px; background: linear-gradient(90deg, var(--hi-color), transparent);
+    opacity: 0.45; margin: 12px 0 14px;
+  }
+  #panel .hint {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.7;
+  }
+  #panel .featured-label {
+    margin-top: 18px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--hi-color); font-weight: 600;
+  }
+  #panel .featured-chips {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  #panel .featured-chip {
+    background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.28);
+    color: var(--text-primary); border-radius: 999px; padding: 5px 12px;
+    font-size: 12px; cursor: pointer; transition: all 0.2s ease;
+    font-family: var(--font-sans);
+  }
+  #panel .featured-chip:hover {
+    background: rgba(212, 175, 55, 0.2); border-color: var(--hi-color);
+    transform: translateY(-1px);
+  }
+
+  /* Selected Site Card */
+  #panel .site-header { text-align: center; margin-bottom: 14px; }
+  #panel .name {
+    font-family: var(--font-serif); font-size: 23px; font-weight: 700;
+    line-height: 1.3; letter-spacing: 0.04em; color: var(--text-primary);
+    margin: 0;
+  }
+  #panel .subname {
+    font-family: var(--font-serif); font-size: 13px; color: var(--text-secondary);
+    margin-top: 4px; letter-spacing: 0.03em;
+  }
+  #panel .meta-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 12px; padding: 5px 14px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.36);
+    color: #ecd48a; font-size: 12px; letter-spacing: 0.03em;
+  }
+
+  #panel .media-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    border-radius: 10px; overflow: hidden; margin-top: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  #panel .site-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity 0.35s ease;
+  }
+  #panel .noimg {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+    color: var(--text-muted); font-size: 12px; letter-spacing: 0.05em;
+  }
+  #panel .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(212,175,55,0.09) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  #panel .desc {
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  #panel .desc-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  }
+  #panel .desc-t {
+    font-family: var(--font-serif); font-size: 14px; font-weight: 600;
+    color: var(--hi-color); letter-spacing: 0.08em;
+  }
+  #panel .wiki-src {
+    font-size: 11px; color: var(--text-muted); transition: color 0.15s;
+  }
+  #panel .wiki-src:hover { color: var(--hi-color); text-decoration: none; }
+  #panel .desc-b {
+    font-size: 13.5px; color: #ddd5c7; line-height: 1.75;
+    white-space: pre-line;
+  }
+  #panel .desc-loading {
+    color: var(--text-muted); font-style: italic; font-size: 13px;
+  }
+
+  #panel .yt {
+    width: 100%; height: 160px; border: 0; border-radius: 10px;
+    margin-top: 14px; display: block;
+    border: 1px solid var(--border-subtle);
+  }
+  #panel .ytlink {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 16px; padding: 10px 14px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #f3df9b; font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    transition: all 0.2s ease;
+  }
+  #panel .ytlink:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--hi-color);
+    color: #fff; text-decoration: none;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+  }
+
+  /* ── Right Heritage Directory Panel ── */
   #list-panel {
-    position: fixed; top: 20px; right: 20px; bottom: 20px; width: 320px;
-    display: flex; flex-direction: column;
-    background: rgba(10,14,30,.85); color: #eaeefb;
-    border-radius: 12px; backdrop-filter: blur(6px);
-    box-shadow: 0 8px 30px rgba(0,0,0,.5); box-sizing: border-box; overflow: hidden;
+    position: fixed; top: 24px; right: 24px; bottom: 24px; width: 332px;
+    display: flex; flex-direction: column; overflow: hidden; z-index: 20;
   }
   #list-header {
-    display: flex; align-items: stretch;
-    border-bottom: 1px solid rgba(234,238,251,.9);
-    background: rgba(5,8,18,.6);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(10, 9, 8, 0.45);
   }
-  #list-header .lang-btn {
-    flex: 1; border: 0; background: transparent; color: #9fb0d8; cursor: pointer;
-    padding: 14px 0; font-size: 16px; font-weight: 700; letter-spacing: 2px;
-    border-bottom: 3px solid transparent;
-  }
-  #list-header .lang-btn.active {
-    color: #ffffff; border-bottom-color: var(--hi-color, #ffcc33);
-  }
-  #list-header .divider { width: 1px; background: rgba(159,176,216,.35); margin: 10px 0; }
-  #swatches { display: flex; align-items: center; gap: 6px; padding: 0 12px; }
-  #swatches .swatch {
-    width: 26px; height: 26px; border-radius: 50%; cursor: pointer; transition: box-shadow .15s;
-  }
-  #list-toolbar {
-    padding: 14px 16px 10px;
-    border-bottom: 1px solid rgba(159,176,216,.18);
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  #list-toolbar .toolbar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  #list-toolbar .list-title { font-size: 15px; font-weight: 700; }
-  #list-toolbar .list-total { font-size: 12px; color: #9fb0d8; }
-  #search-input {
-    width: 100%; box-sizing: border-box;
-    background: rgba(255,255,255,.07); border: 1px solid rgba(159,176,216,.3);
-    border-radius: 8px; color: #eaeefb; font-size: 13px; padding: 7px 10px; outline: none;
-  }
-  #list-body { flex: 1; overflow-y: auto; padding: 6px 8px 10px; }
-  .group-head {
-    display: flex; align-items: center; gap: 4px; padding: 7px 8px;
-    border-radius: 8px; cursor: pointer; user-select: none; background: transparent; color: #eaeefb;
-  }
-  .group-head:hover { background: rgba(255,255,255,.06); }
-  .group-head .chevron { display: inline-block; width: 14px; font-size: 11px; color: #9fb0d8; }
-  .group-head .g-name { flex: 1; font-size: 13px; font-weight: 600; }
-  .group-head .g-count { font-size: 11px; color: #9fb0d8; }
-  .group-sites { display: flex; flex-direction: column; padding: 2px 0 4px 20px; }
-  .site-item {
-    padding: 5px 8px; border-radius: 6px; font-size: 12.5px; line-height: 1.35;
-    cursor: pointer; color: #c9d4ee; background: transparent; font-weight: 400;
-  }
-  .site-item:hover { background: rgba(255,255,255,.06); }
-  .site-item.active { font-weight: 700; }
 
-  #count { position: fixed; bottom: 16px; left: 20px; color: #9fb0d8; font-size: 12px; opacity: .8; }
+  /* Multi-language Selector */
+  .lang-select-wrap {
+    position: relative; display: flex; align-items: center;
+  }
+  #lang-select {
+    appearance: none; -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    border-radius: 999px;
+    color: var(--text-primary);
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+    padding: 6px 28px 6px 12px; cursor: pointer; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #lang-select:hover, #lang-select:focus {
+    border-color: var(--hi-color);
+    background: rgba(212, 175, 55, 0.12);
+  }
+  #lang-select option {
+    background: #171512; color: var(--text-primary);
+  }
+  .lang-select-wrap::after {
+    content: "▾"; position: absolute; right: 11px; pointer-events: none;
+    font-size: 10px; color: var(--hi-color);
+  }
+
+  #swatches { display: flex; align-items: center; gap: 8px; }
+  #swatches .swatch {
+    width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  #swatches .swatch:hover { transform: scale(1.14); }
+
+  #list-toolbar {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #list-toolbar .toolbar-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  #list-toolbar .list-title {
+    font-family: var(--font-serif); font-size: 15px; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--text-primary);
+  }
+  #list-toolbar .list-total {
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .search-wrap { position: relative; }
+  .search-icon {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; stroke: var(--text-muted); fill: none; pointer-events: none;
+  }
+  #search-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(245, 240, 230, 0.14);
+    border-radius: 10px; color: var(--text-primary);
+    font-family: var(--font-sans); font-size: 13px;
+    padding: 8px 12px 8px 34px; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #search-input::placeholder { color: var(--text-muted); }
+  #search-input:focus {
+    border-color: var(--hi-color);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  #list-body { flex: 1; overflow-y: auto; padding: 8px 10px 14px; }
+  .group-wrap {
+    border-bottom: 1px solid rgba(245, 240, 230, 0.05);
+    padding: 2px 0;
+  }
+  .group-head {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    border-radius: 8px; cursor: pointer; user-select: none;
+    color: var(--text-primary); transition: background 0.15s, color 0.15s;
+  }
+  .group-head:hover { background: rgba(255, 255, 255, 0.05); }
+  .group-head .chevron {
+    display: inline-block; width: 12px; font-size: 10px; color: var(--text-muted);
+    transition: transform 0.15s;
+  }
+  .group-head .g-name { flex: 1; font-size: 13.5px; font-weight: 500; }
+  .group-head .g-count {
+    font-size: 11px; color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.07);
+    padding: 2px 8px; border-radius: 999px; min-width: 24px; text-align: center;
+  }
+  .group-sites {
+    display: flex; flex-direction: column; gap: 2px;
+    margin: 2px 0 6px 16px; padding-left: 12px;
+    border-left: 1px solid rgba(212, 175, 55, 0.22);
+  }
+  .site-item {
+    padding: 6px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.4;
+    cursor: pointer; color: var(--text-secondary);
+    transition: all 0.15s ease; display: flex; align-items: center; gap: 7px;
+  }
+  .site-item:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
+  .site-item.active {
+    font-weight: 600; color: #fff;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.06));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .site-item .dot {
+    width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+    background: transparent;
+  }
+  .site-item.active .dot { background: var(--hi-color); box-shadow: 0 0 8px var(--hi-color); }
+
+  /* ── Continuous Golden Celestial Beacon Animation ── */
+  .beacon-wrap {
+    position: relative; width: 0; height: 0; pointer-events: none;
+  }
+  .beacon-core {
+    position: absolute; bottom: 0; left: -2.5px; width: 5px; height: 56px;
+    background: linear-gradient(to top, #ffffff 0%, #ff6b7a 35%, rgba(255, 34, 68, 0.78) 75%, transparent 100%);
+    border-radius: 99px;
+    box-shadow: 0 0 12px #ff8a96, 0 0 26px #ff2244;
+    transform-origin: bottom center;
+    animation: beaconIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards, beaconBreathe 2.8s ease-in-out 0.55s infinite;
+  }
+  .beacon-aura {
+    position: absolute; bottom: 0; left: -12px; width: 24px; height: 65px;
+    background: linear-gradient(to top, rgba(255, 56, 86, 0.65) 0%, rgba(255, 24, 58, 0.28) 55%, transparent 100%);
+    filter: blur(6px);
+    transform-origin: bottom center;
+    animation: beaconIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards, beaconBreathe 2.8s ease-in-out 0.55s infinite;
+  }
+  .beacon-base {
+    position: absolute; top: -14px; left: -14px; width: 28px; height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255, 77, 102, 0.9) 35%, rgba(255, 34, 68, 0) 72%);
+    box-shadow: 0 0 18px rgba(255, 46, 76, 0.95);
+    animation: beaconFlash 0.55s ease-out forwards, beaconBreathe 2.8s ease-in-out 0.55s infinite;
+  }
+  .beacon-spark {
+    position: absolute; bottom: 2px; width: 2.5px; height: 2.5px; border-radius: 50%;
+    background: #ffd6dc;
+    box-shadow: 0 0 5px #ff4d66, 0 0 9px #ff2244;
+    opacity: 0;
+    animation: beaconSpark 1.8s ease-out infinite;
+  }
+  @keyframes beaconIn {
+    0%   { opacity: 0; transform: scaleY(0.05) scaleX(0.5); }
+    100% { opacity: 1; transform: scaleY(1) scaleX(1); }
+  }
+  @keyframes beaconBreathe {
+    0%, 100% { opacity: 0.92; transform: scaleY(1) scaleX(1); }
+    50%      { opacity: 1; transform: scaleY(1.08) scaleX(1.1); }
+  }
+  @keyframes beaconFlash {
+    0%   { opacity: 0; transform: scale(0.2); }
+    100% { opacity: 0.95; transform: scale(1); }
+  }
+  @keyframes beaconSpark {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] #panel { text-align: right; }
+  [dir="rtl"] #panel .site-header { text-align: center; }
+  [dir="rtl"] #panel .gold-rule { background: linear-gradient(270deg, var(--hi-color), transparent); }
+  [dir="rtl"] .lang-select-wrap::after { right: auto; left: 11px; }
+  [dir="rtl"] #lang-select { padding: 6px 12px 6px 28px; }
+  [dir="rtl"] .search-icon { left: auto; right: 11px; }
+  [dir="rtl"] #search-input { padding: 8px 34px 8px 12px; }
+  [dir="rtl"] .group-sites { margin: 2px 16px 6px 0; padding-left: 0; padding-right: 12px; border-left: none; border-right: 1px solid rgba(212, 175, 55, 0.22); }
+  [dir="rtl"] .site-item.active { background: linear-gradient(270deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.06)); }
+
+  /* ── Responsive tweak for smaller screens ── */
+  @media (max-width: 900px) {
+    #masthead { display: none; }
+    #panel { width: 270px; left: 12px; top: 12px; }
+    #list-panel { width: 270px; right: 12px; top: 12px; bottom: 12px; }
+  }
 </style>
 </head>
 <body>
 <div id="globe"></div>
-<div id="panel"></div>
 
-<!-- Right-side heritage list panel -->
-<div id="list-panel">
+<header id="masthead">
+  <h1 id="masthead-title">世界文化遺產</h1>
+  <div class="sub" id="masthead-sub">WORLD CULTURAL HERITAGE</div>
+</header>
+
+<aside id="panel" class="museum-panel"></aside>
+
+<aside id="list-panel" class="museum-panel">
   <div id="list-header">
-    <button class="lang-btn active" data-lang="zh">中文</button>
-    <div class="divider"></div>
-    <button class="lang-btn" data-lang="en">英文</button>
+    <div class="lang-select-wrap">
+      <select id="lang-select" aria-label="Language">
+        <option value="zh">繁體中文</option>
+        <option value="zh-cn">简体中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
     <div id="swatches"></div>
   </div>
   <div id="list-toolbar">
@@ -114,51 +420,373 @@
       <div class="list-title"></div>
       <div class="list-total"></div>
     </div>
-    <input id="search-input" type="text">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="search-input" type="text">
+    </div>
   </div>
   <div id="list-body"></div>
-</div>
-
-<div id="count"></div>
+</aside>
 
 <script src="countries.js"></script>
 <script src="unesco.js"></script>
 <script src="descriptions.js"></script>
-<script src="//unpkg.com/globe.gl"></script>
+<script src="https://unpkg.com/globe.gl"></script>
 <script>
 /* ═══════════════════ State ═══════════════════ */
 let lang = 'zh';
 let selected = null;
-let highlightColor = '#ffcc33';
+let highlightColor = '#d4af37';
 let query = '';
-const expanded = {};          // { countryKey: true/false }
-let hoverKeys = null;         // keys[] from polygon hover
-let listHoverKey = null;      // key from list hover
-let hoverFeature = null;      // currently hovered polygon feature
+const expanded = {};
+let hoverKeys = null;
+let listHoverKey = null;
+let hoverFeature = null;
 let world = null;
-const dimOpacity = 0.3;
-const palette = ['#b39ddb', '#29b6d8', '#eec643', '#ef5350'];
+const dimOpacity = 0.38;
+const palette = ['#d4af37', '#b39ddb', '#29b6d8', '#e07a5f'];
 
-/* ═══════════════════ i18n ═══════════════════ */
+/* ═══════════════════ Multi-Language UI Dictionary (15 Languages) ═══════════════════ */
 const UI = {
-  zh: { title: '🌍 世界文化遺產導覽', hint: '拖曳旋轉 · 滾輪縮放 · 指向國家點亮該國遺產 · 點擊遺產查看資訊',
-        country: '國家', descTitle: '簡介', descTodo: '（內容待補充）', videos: '在 YouTube 看實地探訪 ↗',
-        noimg: '（尚無圖片）', ytKw: ' 世界遺產 旅遊', listTitle: '🗺 世界遺產清單', searchPh: '搜尋遺產或國家…',
-        total: n => `共 ${n} 處世界遺產` },
-  en: { title: '🌍 UNESCO World Heritage', hint: 'Drag · scroll · hover a country to light up its sites · click a site',
-        country: 'Country', descTitle: 'About', descTodo: '(content coming soon)', videos: 'Watch site visits on YouTube ↗',
-        noimg: '(no image yet)', ytKw: ' UNESCO travel', listTitle: '🗺 Heritage List', searchPh: 'Search sites or countries…',
-        total: n => `${n} World Heritage sites` },
+  zh: {
+    htmlLang: 'zh-Hant', wikiLang: 'zh', wikiVariant: 'zh-tw', countryProp: 'NAME_ZHT',
+    title: '世界文化遺產', sub: 'WORLD CULTURAL HERITAGE',
+    welcome: '探索人類文明瑰寶',
+    hint: '拖曳旋轉地球、滾輪縮放視角。將游標移至國家可點亮該國遺產，點擊任一金色座標或右側清單即可展開典藏介紹。',
+    featured: '精選典藏',
+    country: '國家', descTitle: '典藏簡介', loading: '正在載入典藏資料與影像…',
+    descFallback: (name, country) => `${name}位於${country}，為聯合國教科文組織（UNESCO）認定的世界遺產，具有傑出的普世文化或自然價值。`,
+    videos: '在 YouTube 看實地探訪 ↗', wikiLink: 'Wikipedia ↗',
+    noimg: '暫無典藏影像', ytKw: ' 世界文化遺產 旅遊',
+    listTitle: '世界遺產清單', searchPh: '搜尋遺產或國家…',
+    total: n => `共 ${n.toLocaleString()} 處`
+  },
+  'zh-cn': {
+    htmlLang: 'zh-Hans', wikiLang: 'zh', wikiVariant: 'zh-cn', countryProp: 'NAME_ZH',
+    title: '世界文化遗产', sub: 'WORLD CULTURAL HERITAGE',
+    welcome: '探索人类文明瑰宝',
+    hint: '拖拽旋转地球、滚轮缩放视角。将光标移至国家可点亮该国遗产，点击任一金色坐标或右侧清单即可展开典藏介绍。',
+    featured: '精选典藏',
+    country: '国家', descTitle: '典藏简介', loading: '正在加载典藏资料与影像…',
+    descFallback: (name, country) => `${name}位于${country}，为联合国教科文组织（UNESCO）认定的世界遗产，具有杰出的普世文化或自然价值。`,
+    videos: '在 YouTube 看实地探访 ↗', wikiLink: 'Wikipedia ↗',
+    noimg: '暂无典藏影像', ytKw: ' 世界文化遗产 旅游',
+    listTitle: '世界遗产清单', searchPh: '搜索遗产或国家…',
+    total: n => `共 ${n.toLocaleString()} 处`
+  },
+  en: {
+    htmlLang: 'en', wikiLang: 'en', countryProp: 'NAME_EN',
+    title: 'World Cultural Heritage', sub: 'UNESCO WORLD HERITAGE ARCHIVE',
+    welcome: 'Explore World Treasures',
+    hint: 'Drag to rotate and scroll to zoom. Hover over any country to illuminate its heritage sites, or select a pin to view its curated dossier.',
+    featured: 'Curated Highlights',
+    country: 'Country', descTitle: 'Curator’s Note', loading: 'Loading archival summary & imagery…',
+    descFallback: (name, country) => `${name} in ${country} is a UNESCO World Heritage Site recognized for its outstanding universal cultural or natural value.`,
+    videos: 'Watch Site Visits on YouTube ↗', wikiLink: 'Wikipedia ↗',
+    noimg: 'No archival image', ytKw: ' UNESCO World Heritage travel',
+    listTitle: 'Heritage Directory', searchPh: 'Search sites or countries…',
+    total: n => `${n.toLocaleString()} Sites`
+  },
+  ja: {
+    htmlLang: 'ja', wikiLang: 'ja', countryProp: 'NAME_JA',
+    title: '世界文化遺産', sub: 'WORLD CULTURAL HERITAGE',
+    welcome: '人類の至宝をめぐる旅',
+    hint: 'ドラッグで回転、スクロールで拡大縮小。国にカーソルを合わせると遺産が点灯し、ピンをクリックすると詳細が表示されます。',
+    featured: '注目の世界遺産',
+    country: '国・地域', descTitle: '概要', loading: '解説と画像を読み込み中…',
+    descFallback: (name, country) => `${country}に位置する「${name}」は、ユネスコ（UNESCO）に登録された顕著な普遍的価値を持つ世界遺産です。`,
+    videos: 'YouTubeで現地映像を見る ↗', wikiLink: 'Wikipedia ↗',
+    noimg: '画像はありません', ytKw: ' 世界遺産 旅行',
+    listTitle: '世界遺産リスト', searchPh: '遺産や国名を検索…',
+    total: n => `全 ${n.toLocaleString()} 件`
+  },
+  ko: {
+    htmlLang: 'ko', wikiLang: 'ko', countryProp: 'NAME_KO',
+    title: '세계문화유산', sub: 'WORLD CULTURAL HERITAGE',
+    welcome: '인류 문명의 보물을 탐험하세요',
+    hint: '드래그하여 지구본을 회전하고 스크롤로 확대/축소하세요. 국가에 마우스를 올리면 해당 유산이 빛나며, 클릭하면 상세 정보를 볼 수 있습니다.',
+    featured: '추천 세계유산',
+    country: '국가', descTitle: '유산 소개', loading: '해설과 이미지를 불러오는 중…',
+    descFallback: (name, country) => `${country}에 위치한 ${name}은(는) 탁월한 보편적 가치를 인정받아 유네스코(UNESCO) 세계유산으로 등재된 명소입니다.`,
+    videos: 'YouTube에서 현장 영상 보기 ↗', wikiLink: 'Wikipedia ↗',
+    noimg: '이미지 없음', ytKw: ' 유네스코 세계유산 여행',
+    listTitle: '세계유산 목록', searchPh: '유산 또는 국가 검색…',
+    total: n => `총 ${n.toLocaleString()}곳`
+  },
+  fr: {
+    htmlLang: 'fr', wikiLang: 'fr', countryProp: 'NAME_FR',
+    title: 'Patrimoine Culturel Mondial', sub: 'ARCHIVES DU PATRIMOINE MONDIAL',
+    welcome: 'Explorer les Trésors du Monde',
+    hint: 'Faites glisser pour pivoter et défilez pour zoomer. Survolez un pays pour illuminer ses sites ou cliquez sur un marqueur pour ouvrir sa fiche.',
+    featured: 'Sites Emblématiques',
+    country: 'Pays', descTitle: 'Notice', loading: 'Chargement de la notice et de l’image…',
+    descFallback: (name, country) => `${name} (${country}) est un site inscrit au patrimoine mondial de l’UNESCO pour sa valeur universelle exceptionnelle.`,
+    videos: 'Voir des visites sur YouTube ↗', wikiLink: 'Wikipédia ↗',
+    noimg: 'Image indisponible', ytKw: ' UNESCO patrimoine voyage',
+    listTitle: 'Répertoire', searchPh: 'Rechercher un site ou pays…',
+    total: n => `${n.toLocaleString()} sites`
+  },
+  es: {
+    htmlLang: 'es', wikiLang: 'es', countryProp: 'NAME_ES',
+    title: 'Patrimonio Cultural Mundial', sub: 'ARCHIVO MUNDIAL DE LA UNESCO',
+    welcome: 'Explora los Tesoros del Mundo',
+    hint: 'Arrastra para girar y desplaza para hacer zoom. Pasa el cursor sobre un país para iluminar sus sitios o haz clic en un marcador para ver su ficha.',
+    featured: 'Sitios Destacados',
+    country: 'País', descTitle: 'Descripción', loading: 'Cargando reseña e imagen…',
+    descFallback: (name, country) => `${name}, ubicado en ${country}, es un sitio declarado Patrimonio de la Humanidad por la UNESCO por su valor universal excepcional.`,
+    videos: 'Ver recorridos en YouTube ↗', wikiLink: 'Wikipedia ↗',
+    noimg: 'Sin imagen disponible', ytKw: ' UNESCO patrimonio viaje',
+    listTitle: 'Directorio', searchPh: 'Buscar sitios o países…',
+    total: n => `${n.toLocaleString()} sitios`
+  },
+  de: {
+    htmlLang: 'de', wikiLang: 'de', countryProp: 'NAME_DE',
+    title: 'Weltkulturerbe', sub: 'UNESCO-WELTERBE-ARCHIV',
+    welcome: 'Schätze der Menschheit entdecken',
+    hint: 'Ziehen zum Drehen, Scrollen zum Zoomen. Fahren Sie über ein Land, um dessen Welterbestätten hervorzuheben, oder klicken Sie auf eine Markierung.',
+    featured: 'Ausgewählte Highlights',
+    country: 'Land', descTitle: 'Kurzbeschreibung', loading: 'Archivdaten und Bilder werden geladen…',
+    descFallback: (name, country) => `${name} in ${country} ist eine UNESCO-Welterbestätte von außergewöhnlichem universellem Kultur- oder Naturwert.`,
+    videos: 'Auf YouTube ansehen ↗', wikiLink: 'Wikipedia ↗',
+    noimg: 'Kein Bild verfügbar', ytKw: ' UNESCO Welterbe Reise',
+    listTitle: 'Welterbe-Verzeichnis', searchPh: 'Stätten oder Länder suchen…',
+    total: n => `${n.toLocaleString()} Stätten`
+  },
+  it: {
+    htmlLang: 'it', wikiLang: 'it', countryProp: 'NAME_IT',
+    title: 'Patrimonio Culturale Mondiale', sub: 'ARCHIVIO PATRIMONIO UNESCO',
+    welcome: 'Esplora i Tesori del Mondo',
+    hint: 'Trascina per ruotare e scorri per ingrandire. Passa il mouse su un paese per illuminarne i siti o clicca su un segnaposto per aprire la scheda.',
+    featured: 'Capolavori in Evidenza',
+    country: 'Paese', descTitle: 'Descrizione', loading: 'Caricamento scheda e immagine…',
+    descFallback: (name, country) => `${name}, situato in ${country}, è un sito Patrimonio dell'Umanità UNESCO riconosciuto per il suo eccezionale valore universale.`,
+    videos: 'Guarda su YouTube ↗', wikiLink: 'Wikipedia ↗',
+    noimg: 'Nessuna immagine disponibile', ytKw: ' patrimonio UNESCO viaggio',
+    listTitle: 'Elenco dei Siti', searchPh: 'Cerca siti o paesi…',
+    total: n => `${n.toLocaleString()} siti`
+  },
+  pt: {
+    htmlLang: 'pt', wikiLang: 'pt', countryProp: 'NAME_PT',
+    title: 'Patrimônio Cultural Mundial', sub: 'ARQUIVO MUNDIAL DA UNESCO',
+    welcome: 'Explore os Tesouros do Mundo',
+    hint: 'Arraste para girar e role para ampliar. Passe o cursor sobre um país para iluminar seus sítios ou clique em um marcador para ver os detalhes.',
+    featured: 'Destaques Curados',
+    country: 'País', descTitle: 'Descrição', loading: 'Carregando resumo e imagem…',
+    descFallback: (name, country) => `${name}, em ${country}, é um Patrimônio Mundial da UNESCO reconhecido pelo seu valor universal excepcional.`,
+    videos: 'Ver visitas no YouTube ↗', wikiLink: 'Wikipédia ↗',
+    noimg: 'Sem imagem disponível', ytKw: ' Patrimônio Mundial UNESCO viagem',
+    listTitle: 'Diretório de Sítios', searchPh: 'Pesquisar sítios ou países…',
+    total: n => `${n.toLocaleString()} sítios`
+  },
+  ru: {
+    htmlLang: 'ru', wikiLang: 'ru', countryProp: 'NAME_RU',
+    title: 'Всемирное культурное наследие', sub: 'АРХИВ ВСЕМИРНОГО НАСЛЕДИЯ ЮНЕСКО',
+    welcome: 'Сокровища мировой цивилизации',
+    hint: 'Перетаскивайте глобус для вращения и прокручивайте для масштабирования. Наведите курсор на страну или нажмите на метку объекта.',
+    featured: 'Избранные шедевры',
+    country: 'Страна', descTitle: 'Описание', loading: 'Загрузка описания и изображения…',
+    descFallback: (name, country) => `${name} (${country}) — объект Всемирного наследия ЮНЕСКО, обладающий выдающейся универсальной культурной или природной ценностью.`,
+    videos: 'Смотреть на YouTube ↗', wikiLink: 'Википедия ↗',
+    noimg: 'Изображение отсутствует', ytKw: ' Всемирное наследие ЮНЕСКО путешествие',
+    listTitle: 'Каталог наследия', searchPh: 'Поиск объектов или стран…',
+    total: n => `Всего: ${n.toLocaleString()}`
+  },
+  ar: {
+    htmlLang: 'ar', wikiLang: 'ar', countryProp: 'NAME_AR', dir: 'rtl',
+    title: 'التراث الثقافي العالمي', sub: 'أرشيف التراث العالمي لليونسكو',
+    welcome: 'استكشف كنوز الحضارة الإنسانية',
+    hint: 'اسحب لتدوير الكرة الأرضية ومرر للتكبير. مرر المؤشر فوق أي دولة لإضاءة مواقعها التراثية، أو انقر على أي علامة لعرض التفاصيل.',
+    featured: 'معالم مختارة',
+    country: 'الدولة', descTitle: 'نبذة تعريفية', loading: 'جارٍ تحميل البيانات والصور…',
+    descFallback: (name, country) => `يقع موقع ${name} في ${country}، وهو مدرج ضمن قائمة التراث العالمي لليونسكو لقيمته العالمية الاستثنائية.`,
+    videos: 'شاهد جولات على YouTube ↗', wikiLink: 'ويكيبيديا ↗',
+    noimg: 'لا تتوفر صورة', ytKw: ' التراث العالمي سياحة',
+    listTitle: 'دليل التراث العالمي', searchPh: 'ابحث عن موقع أو دولة…',
+    total: n => `الإجمالي ${n.toLocaleString()} موقع`
+  },
+  hi: {
+    htmlLang: 'hi', wikiLang: 'hi', countryProp: 'NAME_HI',
+    title: 'विश्व सांस्कृतिक धरोहर', sub: 'यूनेस्को विश्व धरोहर संग्रह',
+    welcome: 'मानव सभ्यता की धरोहरें खोजें',
+    hint: 'पृथ्वी को घुमाने के लिए खींचें और ज़ूम करने के लिए स्क्रॉल करें। किसी देश पर माउस ले जाएँ या विवरण देखने के लिए पिन पर क्लिक करें।',
+    featured: 'प्रमुख धरोहर स्थल',
+    country: 'देश', descTitle: 'परिचय', loading: 'विवरण और चित्र लोड हो रहे हैं…',
+    descFallback: (name, country) => `${country} में स्थित ${name} एक यूनेस्को विश्व धरोहर स्थल है, जिसे इसके उत्कृष्ट सार्वभौमिक मूल्य के लिए मान्यता प्राप्त है।`,
+    videos: 'YouTube पर यात्रा वीडियो देखें ↗', wikiLink: 'विकिपीडिया ↗',
+    noimg: 'कोई चित्र उपलब्ध नहीं', ytKw: ' UNESCO World Heritage travel',
+    listTitle: 'विश्व धरोहर सूची', searchPh: 'धरोहर या देश खोजें…',
+    total: n => `कुल ${n.toLocaleString()} स्थल`
+  },
+  th: {
+    htmlLang: 'th', wikiLang: 'th', countryProp: 'NAME_EN',
+    title: 'มรดกทางวัฒนธรรมโลก', sub: 'คลังข้อมูลมรดกโลกยูเนสโก',
+    welcome: 'สำรวจสมบัติแห่งอารยธรรมมนุษย์',
+    hint: 'ลากเพื่อหมุนลูกโลก และเลื่อนลูกกลิ้งเพื่อซูม ชี้ที่ประเทศเพื่อส่องสว่างแหล่งมรดก หรือคลิกหมุดเพื่อดูรายละเอียด',
+    featured: 'มรดกโลกคัดสรร',
+    country: 'ประเทศ', descTitle: 'บทนำ', loading: 'กำลังโหลดข้อมูลและรูปภาพ…',
+    descFallback: (name, country) => `${name} ตั้งอยู่ใน${country} ได้รับการขึ้นทะเบียนเป็นแหล่งมรดกโลกโดยยูเนสโกจากคุณค่าอันโดดเด่นในระดับสากล`,
+    videos: 'ดูวิดีโอเยี่ยมชมบน YouTube ↗', wikiLink: 'วิกิพีเดีย ↗',
+    noimg: 'ไม่มีรูปภาพ', ytKw: ' มรดกโลก ท่องเที่ยว',
+    listTitle: 'รายชื่อมรดกโลก', searchPh: 'ค้นหาแหล่งมรดกหรือประเทศ…',
+    total: n => `ทั้งหมด ${n.toLocaleString()} แห่ง`
+  },
+  vi: {
+    htmlLang: 'vi', wikiLang: 'vi', countryProp: 'NAME_VI',
+    title: 'Di sản Văn hóa Thế giới', sub: 'LƯU TRỮ DI SẢN THẾ GIỚI UNESCO',
+    welcome: 'Khám phá Kho báu Nhân loại',
+    hint: 'Kéo để xoay địa cầu và cuộn để thu phóng. Di chuột qua quốc gia để làm sáng các di sản hoặc nhấp vào điểm đánh dấu để xem chi tiết.',
+    featured: 'Di sản Tiêu biểu',
+    country: 'Quốc gia', descTitle: 'Giới thiệu', loading: 'Đang tải thông tin và hình ảnh…',
+    descFallback: (name, country) => `${name} tại ${country} là Di sản Thế giới được UNESCO công nhận nhờ giá trị nổi bật toàn cầu về văn hóa hoặc thiên nhiên.`,
+    videos: 'Xem thực tế trên YouTube ↗', wikiLink: 'Wikipedia ↗',
+    noimg: 'Chưa có hình ảnh', ytKw: ' Di sản thế giới UNESCO du lịch',
+    listTitle: 'Danh mục Di sản', searchPh: 'Tìm kiếm di sản hoặc quốc gia…',
+    total: n => `Tổng cộng ${n.toLocaleString()} địa điểm`
+  }
+};
+
+const FEATURED_IDS = [252, 274, 404, 438, 394, 326]; // Taj Mahal, Machu Picchu, Acropolis, Great Wall, Venice, Petra
+const ZH_NAMES = {
+  252: '泰姬瑪哈陵',
+  274: '馬丘比丘',
+  404: '雅典衛城',
+  438: '萬里長城',
+  394: '威尼斯及其潟湖',
+  326: '佩特拉',
+  86: '吉薩金字塔群',
+  91: '羅馬歷史中心'
 };
 
 /* ═══════════════════ Helpers ═══════════════════ */
-const siteName    = d => lang === 'zh' ? (d.zh || d.en) : (d.en || d.zh);
-const siteCountry = d => lang === 'zh' ? (d.cZh || d.cEn) : (d.cEn || d.cZh);
+const isZh = () => lang === 'zh' || lang === 'zh-cn';
+const siteName = d => isZh() ? (d.zh || ZH_NAMES[d.id] || d.en || `#${d.id}`) : (d.en || d.zh || `#${d.id}`);
+const siteSubName = d => {
+  const primary = siteName(d);
+  const alt = isZh() ? d.en : d.zh;
+  return (alt && alt !== primary) ? alt : '';
+};
 const countryName = f => {
   const p = f.properties;
-  return (lang === 'zh' ? (p.NAME_ZHT || p.NAME_ZH) : p.NAME_EN) || p.NAME_EN;
+  const prop = UI[lang] && UI[lang].countryProp;
+  if (prop && p[prop]) return p[prop];
+  if (lang === 'zh') return p.NAME_ZHT || p.NAME_ZH || p.NAME_EN;
+  return p.NAME_EN || p.NAME;
+};
+const siteCountry = d => {
+  const k = keyOf(d);
+  const feat = keyToFeature.get(k);
+  if (feat) {
+    const localized = countryName(feat);
+    if (localized) return localized;
+  }
+  return isZh() ? (d.cZh || d.cEn) : (d.cEn || d.cZh);
 };
 const keyOf = d => d.cEn || d.cZh;
+const fmtCoord = (lat, lng) => {
+  const ns = lat >= 0 ? 'N' : 'S';
+  const ew = lng >= 0 ? 'E' : 'W';
+  return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lng).toFixed(2)}°${ew}`;
+};
+function hexToRgba(hex, alpha) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+/* ═══════════════════ Live Multi-Language Wikipedia Enrichment ═══════════════════ */
+const wikiCache = new Map();
+
+function getCachedWiki(id, targetLang) {
+  const k = `${id}:${targetLang}`;
+  if (wikiCache.has(k)) return wikiCache.get(k);
+  try {
+    const raw = localStorage.getItem('unesco_wiki_' + k);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      wikiCache.set(k, parsed);
+      return parsed;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function setCachedWiki(id, targetLang, data) {
+  const k = `${id}:${targetLang}`;
+  wikiCache.set(k, data);
+  try {
+    localStorage.setItem('unesco_wiki_' + k, JSON.stringify(data));
+  } catch (_) {}
+}
+
+async function queryWiki(wikiLang, searchTerm, variant) {
+  const params = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: searchTerm,
+    gsrlimit: '1',
+    prop: 'extracts|pageimages|info',
+    inprop: 'url',
+    exintro: '1',
+    explaintext: '1',
+    exsentences: '4',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    format: 'json',
+    origin: '*'
+  });
+  if (variant) params.set('variant', variant);
+  const res = await fetch(`https://${wikiLang}.wikipedia.org/w/api.php?${params.toString()}`);
+  if (!res.ok) return null;
+  const json = await res.json();
+  const pages = json && json.query && json.query.pages;
+  if (!pages) return null;
+  const page = Object.values(pages)[0];
+  if (!page || (!page.extract && !page.thumbnail)) return null;
+  return {
+    intro: (page.extract || '').trim(),
+    img: page.thumbnail ? page.thumbnail.source : '',
+    url: page.fullurl || ''
+  };
+}
+
+async function fetchSiteDetails(site, targetLang) {
+  const cached = getCachedWiki(site.id, targetLang);
+  if (cached) return cached;
+
+  const u = UI[targetLang];
+  const primaryQuery = (targetLang === 'zh' || targetLang === 'zh-cn')
+    ? (site.zh ? `${site.zh} ${site.cZh || ''}` : `${site.en} ${site.cEn || ''}`)
+    : `${site.en || site.zh} ${site.cEn || ''}`;
+
+  let result = null;
+  try {
+    result = await queryWiki(u.wikiLang, primaryQuery.trim(), u.wikiVariant);
+    if ((!result || !result.intro) && u.wikiLang !== 'en' && site.en) {
+      const enRes = await queryWiki('en', `${site.en} ${site.cEn || ''}`.trim());
+      if (enRes) {
+        result = {
+          intro: (result && result.intro) || enRes.intro,
+          img: (result && result.img) || enRes.img,
+          url: (result && result.url) || enRes.url
+        };
+      }
+    }
+    // If target language had text but no image, try en wiki for image
+    if (result && !result.img && u.wikiLang !== 'en' && site.en) {
+      const enRes = await queryWiki('en', site.en);
+      if (enRes && enRes.img) result.img = enRes.img;
+    }
+  } catch (_) {}
+
+  if (result) {
+    setCachedWiki(site.id, targetLang, result);
+  }
+  return result;
+}
 
 /* ═══════════════════ Country↔Site Mapping ═══════════════════ */
 let groupsByKey = new Map();
@@ -237,72 +865,139 @@ function isHot(d) {
   return activeKeys().has(keyOf(d));
 }
 function pointColorFor(d) {
-  if (selected && selected.id === d.id) return highlightColor;
+  if (selected && selected.id === d.id) return '#fff3c4';
   if (isHot(d)) return highlightColor;
-  return `rgba(170,180,200,${dimOpacity})`;
+  return hexToRgba(highlightColor, dimOpacity);
 }
 
 /* ═══════════════════ Globe refresh ═══════════════════ */
 function refreshGlobe() {
   if (!world) return;
   world.pointColor(d => pointColorFor(d));
-  world.pointRadius(d => isHot(d) ? 0.32 : 0.16);
-  world.pointAltitude(d => isHot(d) ? 0.03 : 0.012);
+  world.pointRadius(0.08);
+  world.pointAltitude(d => (selected && selected.id === d.id) ? 0.05 : isHot(d) ? 0.028 : 0.008);
   const active = activeKeys();
+  world.polygonStrokeColor(() => hexToRgba(highlightColor, 0.42));
   world.polygonCapColor(f => {
-    if (f === hoverFeature) return 'rgba(255,204,51,0.35)';
+    if (f === hoverFeature) return hexToRgba(highlightColor, 0.36);
     const keys = featureToKeys.get(f);
-    if (keys && keys.some(k => active.has(k))) return 'rgba(255,204,51,0.18)';
-    return 'rgba(200,200,200,0.04)';
+    if (keys && keys.some(k => active.has(k))) return hexToRgba(highlightColor, 0.18);
+    return 'rgba(212, 175, 55, 0.02)';
   });
 }
 
-/* ═══════════════════ Left panel render ═══════════════════ */
+/* ═══════════════════ Left Exhibition Panel Render ═══════════════════ */
 const panel = document.getElementById('panel');
-const countEl = document.getElementById('count');
+
+function getStaticIntro(info, targetLang) {
+  if (!info) return '';
+  if (info.i18n && info.i18n[targetLang]) return info.i18n[targetLang];
+  if ((targetLang === 'zh' || targetLang === 'zh-cn') && info.intro) return info.intro;
+  return '';
+}
 
 function renderPanel() {
   const u = UI[lang];
-  if (selected) {
-    const info = (window.DESC || {})[selected.id];
-    const body = info && info.intro ? info.intro : u.descTodo;
-    const img = info && info.img
-      ? `<img class="site-img" src="${info.img}" alt="">`
-      : `<div class="site-img noimg">${u.noimg}</div>`;
-    const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(siteName(selected) + u.ytKw);
-    const embed = info && info.yt
-      ? `<iframe class="yt" src="https://www.youtube.com/embed/${info.yt}" allowfullscreen loading="lazy"></iframe>` : '';
+  document.getElementById('masthead-title').textContent = u.title;
+  document.getElementById('masthead-sub').textContent = u.sub;
+  document.title = u.title;
+
+  if (!selected) {
+    const featuredSites = FEATURED_IDS
+      .map(id => (window.UNESCO || []).find(s => s.id === id))
+      .filter(Boolean);
+    const chipsHtml = featuredSites.map(s =>
+      `<button class="featured-chip" data-id="${s.id}">${siteName(s)}</button>`
+    ).join('');
+
     panel.innerHTML =
-      `<div class="name">${siteName(selected)}</div>` +
-      `<div>📍 ${u.country}: ${siteCountry(selected)}</div>` +
-      `<div class="coord">#${selected.id} · ${selected.lat}, ${selected.lng}</div>` +
-      img +
-      `<div class="desc"><div class="desc-t">${u.descTitle}</div><div class="desc-b">${body}</div></div>` +
-      embed +
-      `<a class="ytlink" href="${search}" target="_blank" rel="noopener">▶ ${u.videos}</a>`;
-  } else {
-    panel.innerHTML = `<h1>${u.title}</h1><div class="hint">${u.hint}</div>`;
+      `<div class="welcome-title">${u.welcome}</div>` +
+      `<div class="gold-rule"></div>` +
+      `<div class="hint">${u.hint}</div>` +
+      `<div class="featured-label">${u.featured}</div>` +
+      `<div class="featured-chips">${chipsHtml}</div>`;
+
+    panel.querySelectorAll('.featured-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = window.UNESCO.find(x => x.id === Number(btn.dataset.id));
+        if (s) selectSite(s);
+      });
+    });
+    return;
   }
-  countEl.textContent = u.total(UNESCO.length);
+
+  const currentSite = selected;
+  const currentLang = lang;
+  const info = (window.DESC || {})[currentSite.id] || {};
+  const cached = getCachedWiki(currentSite.id, currentLang);
+
+  const staticIntro = getStaticIntro(info, currentLang);
+  const introText = (cached && cached.intro) || staticIntro;
+  const imgUrl = info.img || (cached && cached.img) || '';
+  const wikiUrl = (cached && cached.url) || '';
+  const needsFetch = !cached;
+
+  const sub = siteSubName(currentSite);
+  const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(siteName(currentSite) + u.ytKw);
+  const embed = info.yt
+    ? `<iframe class="yt" src="https://www.youtube.com/embed/${info.yt}" allowfullscreen loading="lazy"></iframe>` : '';
+
+  const mediaContent = imgUrl
+    ? `<img class="site-img" src="${imgUrl}" alt="${siteName(currentSite)}" onerror="this.outerHTML='<div class=\\'noimg\\'>${u.noimg}</div>'">`
+    : needsFetch
+      ? `<div class="noimg shimmer">${u.loading}</div>`
+      : `<div class="noimg">${u.noimg}</div>`;
+
+  const descBodyHtml = introText
+    ? `<div class="desc-b">${introText}</div>`
+    : needsFetch
+      ? `<div class="desc-b desc-loading">${u.loading}</div>`
+      : `<div class="desc-b">${u.descFallback(siteName(currentSite), siteCountry(currentSite))}</div>`;
+
+  panel.innerHTML =
+    `<div class="site-header">` +
+      `<h2 class="name">${siteName(currentSite)}</h2>` +
+      (sub ? `<div class="subname">${sub}</div>` : '') +
+      `<div class="meta-pill">${siteCountry(currentSite)} · #${currentSite.id} · ${fmtCoord(currentSite.lat, currentSite.lng)}</div>` +
+    `</div>` +
+    `<div class="media-wrap">${mediaContent}</div>` +
+    `<div class="desc">` +
+      `<div class="desc-head">` +
+        `<div class="desc-t">${u.descTitle}</div>` +
+        (wikiUrl ? `<a class="wiki-src" href="${wikiUrl}" target="_blank" rel="noopener">${u.wikiLink}</a>` : '') +
+      `</div>` +
+      descBodyHtml +
+    `</div>` +
+    embed +
+    `<a class="ytlink" href="${search}" target="_blank" rel="noopener">▶ ${u.videos}</a>`;
+
+  if (needsFetch) {
+    fetchSiteDetails(currentSite, currentLang).then(res => {
+      if (selected !== currentSite || lang !== currentLang) return;
+      if (!res) {
+        setCachedWiki(currentSite.id, currentLang, { intro: '', img: '', url: '' });
+      }
+      renderPanel();
+    });
+  }
 }
 
-/* ═══════════════════ Right list render ═══════════════════ */
+/* ═══════════════════ Right Heritage Directory Render ═══════════════════ */
 function renderList() {
   const u = UI[lang];
   const data = window.UNESCO || [];
   const q = query.trim().toLowerCase();
 
-  // toolbar
   document.querySelector('#list-toolbar .list-title').textContent = u.listTitle;
   document.querySelector('#list-toolbar .list-total').textContent = u.total(data.length);
   document.getElementById('search-input').placeholder = u.searchPh;
 
-  // group by country
   const groupMap = new Map();
   for (const s of data) {
     const k = keyOf(s);
     if (q) {
-      const hay = `${s.en || ''} ${s.zh || ''} ${s.cEn || ''} ${s.cZh || ''}`.toLowerCase();
+      const localC = siteCountry(s);
+      const hay = `${s.en || ''} ${s.zh || ''} ${s.cEn || ''} ${s.cZh || ''} ${localC || ''}`.toLowerCase();
       if (!hay.includes(q)) continue;
     }
     if (!groupMap.has(k)) groupMap.set(k, []);
@@ -312,24 +1007,23 @@ function renderList() {
   const active = activeKeys();
   const entries = [...groupMap.entries()].map(([k, sites]) => ({
     key: k,
-    name: lang === 'zh' ? (sites[0].cZh || sites[0].cEn) : (sites[0].cEn || sites[0].cZh),
+    name: siteCountry(sites[0]),
     sites,
     expanded: q ? true : !!expanded[k],
     isActive: active.has(k),
   }));
-  entries.sort((a, b) => a.name.localeCompare(b.name, lang === 'zh' ? 'zh-Hant' : 'en'));
+  entries.sort((a, b) => a.name.localeCompare(b.name, u.htmlLang));
 
   const body = document.getElementById('list-body');
   body.innerHTML = '';
   for (const g of entries) {
     const wrap = document.createElement('div');
-    wrap.style.margin = '2px 0';
+    wrap.className = 'group-wrap';
 
-    // group header
     const head = document.createElement('div');
     head.className = 'group-head';
     if (g.isActive) {
-      head.style.background = 'rgba(255,255,255,.08)';
+      head.style.background = 'rgba(212, 175, 55, 0.1)';
       head.style.color = highlightColor;
     }
     head.innerHTML =
@@ -339,20 +1033,18 @@ function renderList() {
     head.addEventListener('click', () => {
       expanded[g.key] = !g.expanded;
       renderList();
+      refreshGlobe();
     });
     head.addEventListener('mouseenter', () => {
       listHoverKey = g.key;
       refreshGlobe();
-      renderList();
     });
     head.addEventListener('mouseleave', () => {
       listHoverKey = null;
       refreshGlobe();
-      renderList();
     });
     wrap.appendChild(head);
 
-    // site items
     if (g.expanded) {
       const sitesDiv = document.createElement('div');
       sitesDiv.className = 'group-sites';
@@ -360,12 +1052,8 @@ function renderList() {
         const item = document.createElement('div');
         item.className = 'site-item';
         const isSel = selected && selected.id === s.id;
-        if (isSel) {
-          item.classList.add('active');
-          item.style.color = '#1a1a1a';
-          item.style.background = highlightColor;
-        }
-        item.textContent = siteName(s) || `#${s.id}`;
+        if (isSel) item.classList.add('active');
+        item.innerHTML = `<span class="dot"></span><span>${siteName(s)}</span>`;
         item.addEventListener('click', () => selectSite(s));
         sitesDiv.appendChild(item);
       }
@@ -375,7 +1063,34 @@ function renderList() {
   }
 }
 
-/* ═══════════════════ Select site ═══════════════════ */
+/* ═══════════════════ Continuous Golden Beacon Animation ═══════════════════ */
+function createBeaconEl() {
+  const wrap = document.createElement('div');
+  wrap.className = 'beacon-wrap';
+  let sparks = '';
+  for (let i = 0; i < 8; i++) {
+    const x = (Math.random() - 0.5) * 22;
+    const dx = (Math.random() - 0.5) * 18;
+    const dy = (Math.random() - 0.5) * 18;
+    const delay = (Math.random() * 1.8).toFixed(2);
+    sparks += `<div class="beacon-spark" style="left:${x.toFixed(1)}px;--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;animation-delay:${delay}s;"></div>`;
+  }
+  wrap.innerHTML = `<div class="beacon-base"></div>` + sparks;
+  return wrap;
+}
+
+function triggerBeacon(d) {
+  if (!world) return;
+  world.ringsData([d]);
+  world.ringColor(() => t => `rgba(255, 46, 76, ${Math.max(0, 1 - t)})`);
+  world.pathsData([
+    { coords: [[d.lat, d.lng, 0.008], [d.lat, d.lng, 0.06]], color: ['rgba(255,255,255,0.95)', 'rgba(255,34,68,0.05)'], stroke: 1.6 },
+    { coords: [[d.lat, d.lng, 0.008], [d.lat, d.lng, 0.07]], color: ['rgba(255,46,76,0.55)', 'rgba(255,34,68,0.0)'], stroke: 5.0 }
+  ]);
+  world.htmlElementsData([d]);
+}
+
+/* ═══════════════════ Select Site ═══════════════════ */
 function selectSite(d) {
   selected = d;
   const k = keyOf(d);
@@ -383,9 +1098,10 @@ function selectSite(d) {
   renderPanel();
   renderList();
   refreshGlobe();
+  triggerBeacon(d);
   if (world) {
     world.controls().autoRotate = false;
-    world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.2 }, 1000);
+    world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.25 }, 1000);
   }
 }
 
@@ -398,26 +1114,23 @@ function renderSwatches() {
     el.className = 'swatch';
     el.style.background = c;
     el.style.boxShadow = highlightColor === c
-      ? '0 0 0 2px #0a0e1e, 0 0 0 4px #ffffff' : 'none';
+      ? '0 0 0 2px #12110f, 0 0 0 3.5px #f5f0e6' : 'none';
     el.addEventListener('click', () => {
       highlightColor = c;
       document.documentElement.style.setProperty('--hi-color', c);
       renderSwatches();
       renderList();
       refreshGlobe();
-      // update left panel desc-t color
-      const dt = panel.querySelector('.desc-t');
-      if (dt) dt.style.color = c;
     });
     container.appendChild(el);
   }
 }
 
-/* ═══════════════════ Language toggle ═══════════════════ */
-document.querySelectorAll('#list-header .lang-btn').forEach(btn => btn.onclick = () => {
-  lang = btn.dataset.lang;
-  document.querySelectorAll('#list-header .lang-btn').forEach(b => b.classList.toggle('active', b === btn));
-  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+/* ═══════════════════ Language Selector ═══════════════════ */
+document.getElementById('lang-select').addEventListener('change', e => {
+  lang = e.target.value;
+  document.documentElement.lang = UI[lang].htmlLang;
+  document.documentElement.dir = UI[lang].dir || 'ltr';
   renderPanel();
   renderList();
   refreshGlobe();
@@ -437,33 +1150,56 @@ function initGlobe() {
   }
   buildMapping();
 
+  const globeImg = location.protocol === 'file:'
+    ? 'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+    : 'textures/8k_earth_daymap.jpg';
+
   world = Globe()
-    .globeImageUrl('textures/8k_earth_daymap.jpg')
-    .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
-    .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
+    .globeImageUrl(globeImg)
+    .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+    .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
+    .atmosphereColor('#93c5fd')
+    .atmosphereAltitude(0.16)
     .polygonsData(COUNTRIES.features)
     .polygonAltitude(0.005)
     .polygonSideColor(() => 'rgba(0,0,0,0)')
-    .polygonStrokeColor(() => '#7fd1ff')
-    .polygonLabel(f => `<b style="color:#ffcc33">${countryName(f)}</b>`)
-    .polygonsTransitionDuration(200)
+    .polygonStrokeColor(() => hexToRgba(highlightColor, 0.42))
+    .polygonLabel(f => `<div style="background:rgba(16,15,13,0.9);border:1px solid rgba(212,175,55,0.5);padding:4px 10px;border-radius:6px;font-family:serif;color:#f5f0e6;">${countryName(f)}</div>`)
+    .polygonsTransitionDuration(220)
     .onPolygonHover(f => {
       hoverFeature = f || null;
       const keys = f ? (featureToKeys.get(f) || []) : null;
       hoverKeys = keys && keys.length ? keys : null;
       refreshGlobe();
-      renderList();
     })
     .pointsData(UNESCO)
     .pointLat('lat').pointLng('lng')
-    .pointLabel(d => siteName(d))
+    .pointLabel(d => `<div style="background:rgba(16,15,13,0.92);border:1px solid rgba(212,175,55,0.55);padding:5px 10px;border-radius:6px;color:#f5f0e6;font-size:12.5px;"><b>${siteName(d)}</b><div style="font-size:11px;color:#b5aa98;">${siteCountry(d)}</div></div>`)
     .onPointClick(d => selectSite(d))
+    .ringsData([])
+    .ringLat('lat').ringLng('lng')
+    .ringAltitude(0.008)
+    .ringMaxRadius(4.2)
+    .ringPropagationSpeed(2.0)
+    .ringRepeatPeriod(1700)
+    .pathsData([])
+    .pathPoints('coords')
+    .pathPointLat(p => p[0])
+    .pathPointLng(p => p[1])
+    .pathPointAlt(p => p[2])
+    .pathColor('color')
+    .pathStroke('stroke')
+    .pathTransitionDuration(350)
+    .htmlElementsData([])
+    .htmlLat('lat').htmlLng('lng')
+    .htmlAltitude(0.01)
+    .htmlElement(() => createBeaconEl())
     (document.getElementById('globe'));
 
   refreshGlobe();
 
   world.controls().autoRotate = true;
-  world.controls().autoRotateSpeed = 0.5;
+  world.controls().autoRotateSpeed = 0.4;
   document.getElementById('globe').addEventListener('pointerdown', () => {
     world.controls().autoRotate = false;
   }, { once: true });
@@ -475,6 +1211,9 @@ function initGlobe() {
   renderSwatches();
 }
 
+renderPanel();
+renderList();
+renderSwatches();
 initGlobe();
 </script>
 </body>
