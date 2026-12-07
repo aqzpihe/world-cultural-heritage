@@ -2,3 +2,8 @@
 .claude/
 .agents/
 .gemini/
+
+# Secrets & local video production assets
+.env
+promo-video/
+*.mp4

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>世界文化遺產 · World Cultural Heritage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,12 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.45); }
   ::-webkit-scrollbar-track { background: transparent; }
 
-  #globe { width: 100vw; height: 100vh; }
+  #globe { width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
+
+  /* Desktop default: hide mobile-only chrome */
+  #mobile-topbar, #mobile-backdrop, #mobile-drawer-close { display: none; }
+  .card-top-group { display: contents; }
+  .card-info-group { display: contents; }
 
   /* ── Top Centered Museum Masthead ── */
   #masthead {
@@ -474,19 +479,147 @@
   [dir="rtl"] .site-item.active { background: linear-gradient(270deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.06)); }
 
   /* ── Responsive tweak for tablets & mobile phones ── */
-  @media (max-width: 960px) {
+  @media (max-width: 960px) and (min-width: 769px) {
     #masthead { display: none; }
     #panel { width: 276px; left: 12px; top: 12px; max-height: calc(100vh - 24px); }
     #list-panel { width: 276px; right: 12px; top: 12px; bottom: 12px; }
   }
-  @media (max-width: 640px) {
-    #list-panel {
-      left: 10px; right: 10px; top: 10px; bottom: auto;
-      width: auto; max-height: 36vh;
+
+  /* ── Mobile Portrait Cinema Layout (modeled after 9:16 video UI) ── */
+  @media (max-width: 768px) {
+    #masthead { display: none; }
+
+    #mobile-topbar {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 12px; right: 12px;
+      z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px;
+      background: rgba(14, 13, 11, 0.84);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     }
+    #mobile-brand {
+      font-family: var(--font-serif); font-size: 15px; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding-inline-start: 4px;
+    }
+    #mobile-list-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      color: #f6e29c; border-radius: 999px;
+      padding: 6px 14px; font-size: 12.5px; font-weight: 600;
+      font-family: var(--font-sans); cursor: pointer;
+    }
+    #mobile-list-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; }
+
+    /* Mobile Directory Drawer (slides in only when requested) */
+    #mobile-backdrop {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(4, 4, 6, 0.65);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: block;
+    }
+    body.drawer-open #mobile-backdrop { opacity: 1; pointer-events: auto; }
+
+    #list-panel {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 12px; right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      width: auto; max-height: 78dvh;
+      z-index: 50; border-radius: 20px;
+      transform: translateY(-115%);
+      opacity: 0; pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    body.drawer-open #list-panel {
+      transform: translateY(0);
+      opacity: 1; pointer-events: auto;
+    }
+    #mobile-drawer-close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary); font-size: 18px; line-height: 1;
+      cursor: pointer; padding: 0;
+    }
+
+    /* Mobile Bottom Exhibition Card (matching video bottom card layout) */
     #panel {
-      left: 10px; right: 10px; top: auto; bottom: 10px;
-      width: auto; max-height: 46vh; padding: 16px;
+      position: fixed;
+      left: 12px; right: 12px; top: auto;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      width: auto; max-height: 44dvh;
+      padding: 14px 16px 16px;
+      border-radius: 20px;
+      z-index: 25;
+      background: rgba(14, 13, 11, 0.90);
+      border: 1px solid rgba(212, 175, 55, 0.44);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 225, 0.1);
+      -webkit-overflow-scrolling: touch;
+    }
+    #panel .welcome-title { font-size: 16px; margin-bottom: 4px; }
+    #panel .gold-rule { margin: 8px 0 10px; }
+    #panel .hint { font-size: 12px; line-height: 1.55; }
+    #panel .featured-label { margin-top: 10px; font-size: 10.5px; }
+    #panel .featured-chips {
+      flex-wrap: nowrap; overflow-x: auto; gap: 7px; margin-top: 8px;
+      padding-bottom: 2px; scrollbar-width: none;
+    }
+    #panel .featured-chips::-webkit-scrollbar { display: none; }
+    #panel .featured-chip { white-space: nowrap; flex-shrink: 0; padding: 5px 12px; font-size: 12px; }
+
+    /* Compact horizontal hero row on mobile (photo left, meta right — just like video!) */
+    #panel .card-top-group {
+      display: flex; align-items: flex-start; gap: 12px;
+      position: relative; padding-inline-end: 26px;
+    }
+    #panel .card-info-group {
+      display: flex; flex-direction: column; flex: 1; min-width: 0;
+    }
+    #panel .media-wrap {
+      width: 112px; height: 84px; aspect-ratio: auto; flex-shrink: 0;
+      margin-top: 0; border-radius: 12px; order: -1;
+    }
+    #panel .site-header {
+      text-align: start; margin-bottom: 0; padding: 0; position: static;
+    }
+    #panel .close-btn {
+      position: absolute; top: 0; right: 0;
+      width: 26px; height: 26px;
+    }
+    [dir="rtl"] #panel .close-btn { right: auto; left: 0; }
+    #panel .name { font-size: 18px; line-height: 1.25; }
+    #panel .subname { font-size: 11.5px; margin-top: 2px; }
+    #panel .meta-pill {
+      margin-top: 6px; padding: 3px 10px; font-size: 11px;
+      align-self: flex-start;
+    }
+    #panel .desc { margin-top: 10px; padding-top: 10px; }
+    #panel .desc-head { margin-bottom: 4px; }
+    #panel .desc-t { font-size: 12.5px; }
+    #panel .desc-b { font-size: 12.5px; line-height: 1.6; }
+    #panel .visit-info {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+    }
+    #panel .visit-row { font-size: 12px; }
+    #panel .ytlink {
+      margin-top: 12px; padding: 9px 14px; font-size: 12.5px;
+      background: rgba(255, 34, 68, 0.18);
+      border-color: rgba(255, 77, 102, 0.6);
+      color: #ffe0e6;
     }
   }
 </style>
@@ -498,6 +631,17 @@
   <h1 id="masthead-title">世界文化遺產</h1>
   <div class="sub" id="masthead-sub">WORLD CULTURAL HERITAGE</div>
 </header>
+
+<div id="mobile-topbar">
+  <div id="mobile-brand">世界文化遺產</div>
+  <button id="mobile-list-btn" type="button">
+    <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <span id="mobile-list-btn-text">世界遺產清單</span>
+  </button>
+</div>
+<div id="mobile-backdrop"></div>
 
 <aside id="panel" class="museum-panel"></aside>
 
@@ -523,6 +667,7 @@
       </select>
     </div>
     <div id="swatches"></div>
+    <button id="mobile-drawer-close" type="button" aria-label="Close">×</button>
   </div>
   <div id="list-toolbar">
     <div class="toolbar-row">
@@ -1667,6 +1812,10 @@ function renderPanel() {
   const u = UI[lang];
   document.getElementById('masthead-title').textContent = u.title;
   document.getElementById('masthead-sub').textContent = u.sub;
+  const mb = document.getElementById('mobile-brand');
+  if (mb) mb.textContent = u.title;
+  const mlb = document.getElementById('mobile-list-btn-text');
+  if (mlb) mlb.textContent = u.listTitle;
   document.title = u.title;
 
   if (!selected) {
@@ -1736,13 +1885,17 @@ function renderPanel() {
   const visitBlock = renderVisitInfo(currentSite, info, u);
 
   panel.innerHTML =
-    `<div class="site-header">` +
-      `<button class="close-btn" id="close-site-btn" type="button" aria-label="Close">×</button>` +
-      `<h2 class="name">${escHtml(headingName)}</h2>` +
-      (sub ? `<div class="subname">${escHtml(sub)}</div>` : '') +
-      `<div class="meta-pill">${escHtml(siteCountry(currentSite))} · #${currentSite.id} · ${fmtCoord(currentSite.lat, currentSite.lng)}</div>` +
+    `<div class="card-top-group">` +
+      `<div class="card-info-group">` +
+        `<div class="site-header">` +
+          `<button class="close-btn" id="close-site-btn" type="button" aria-label="Close">×</button>` +
+          `<h2 class="name">${escHtml(headingName)}</h2>` +
+          (sub ? `<div class="subname">${escHtml(sub)}</div>` : '') +
+          `<div class="meta-pill">${escHtml(siteCountry(currentSite))} · #${currentSite.id} · ${fmtCoord(currentSite.lat, currentSite.lng)}</div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="media-wrap">${mediaContent}</div>` +
     `</div>` +
-    `<div class="media-wrap">${mediaContent}</div>` +
     `<div class="desc">` +
       `<div class="desc-head">` +
         `<div class="desc-t">${escHtml(u.descTitle)}</div>` +
@@ -1900,17 +2053,61 @@ function clearBeacon() {
   world.htmlElementsData([]);
 }
 
+/* ═══════════════════ Mobile Responsive Controls & Drawer ═══════════════════ */
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+const MOBILE_ALTITUDE = 2.25;
+
+function setMobileDrawer(open) {
+  document.body.classList.toggle('drawer-open', !!open);
+}
+
+const mobileListBtn = document.getElementById('mobile-list-btn');
+const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+const mobileBackdrop = document.getElementById('mobile-backdrop');
+if (mobileListBtn) mobileListBtn.addEventListener('click', () => setMobileDrawer(!document.body.classList.contains('drawer-open')));
+if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', () => setMobileDrawer(false));
+if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => setMobileDrawer(false));
+
+function applyResponsiveGlobeControls(resetMobileView = false) {
+  if (!world) return;
+  const ctrl = world.controls();
+  if (isMobile()) {
+    ctrl.enableZoom = false;
+    ctrl.enablePan = false;
+    ctrl.enableRotate = true;
+    if (resetMobileView && !selected) {
+      const pov = world.pointOfView();
+      world.pointOfView({ lat: pov.lat || 20, lng: pov.lng || 30, altitude: MOBILE_ALTITUDE }, 0);
+    }
+  } else {
+    ctrl.enableZoom = true;
+    ctrl.enablePan = false;
+    ctrl.enableRotate = true;
+    setMobileDrawer(false);
+  }
+}
+
 /* ═══════════════════ Select Site ═══════════════════ */
 function selectSite(d) {
   selected = d;
   for (const k of keysOf(d)) expanded[k] = true;
+  setMobileDrawer(false);
   renderPanel();
   renderList();
   refreshGlobe();
   triggerBeacon(d);
   if (world) {
-    world.controls().autoRotate = false;
-    world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.25 }, 1000);
+    const ctrl = world.controls();
+    ctrl.autoRotate = false;
+    // On mobile, offset camera slightly south so the selected point lands visually centered above the bottom card
+    const targetLat = isMobile() ? Math.max(-78, d.lat - 11) : d.lat;
+    const targetAlt = isMobile() ? MOBILE_ALTITUDE : 1.25;
+    world.pointOfView({ lat: targetLat, lng: d.lng, altitude: targetAlt }, 950);
+    setTimeout(() => {
+      if (world && selected === d) {
+        world.controls().autoRotate = false;
+      }
+    }, 1000);
   }
 }
 
@@ -2009,11 +2206,16 @@ function initGlobe() {
 
   world.controls().autoRotate = true;
   world.controls().autoRotateSpeed = 0.4;
+  applyResponsiveGlobeControls(true);
+
   document.getElementById('globe').addEventListener('pointerdown', () => {
     world.controls().autoRotate = false;
   }, { once: true });
 
-  addEventListener('resize', () => world.width(innerWidth).height(innerHeight));
+  addEventListener('resize', () => {
+    world.width(innerWidth).height(innerHeight);
+    applyResponsiveGlobeControls(false);
+  });
 
   renderPanel();
   renderList();
