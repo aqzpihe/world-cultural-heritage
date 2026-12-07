@@ -102,7 +102,21 @@
   }
 
   /* Selected Site Card */
-  #panel .site-header { text-align: center; margin-bottom: 14px; }
+  #panel .site-header { position: relative; text-align: center; margin-bottom: 14px; padding: 0 22px; }
+  #panel .close-btn {
+    position: absolute; top: -2px; right: -4px;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary); font-size: 16px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.18s ease; padding: 0;
+  }
+  #panel .close-btn:hover {
+    background: rgba(212, 175, 55, 0.22);
+    border-color: var(--hi-color);
+    color: #fff;
+  }
   #panel .name {
     font-family: var(--font-serif); font-size: 23px; font-weight: 700;
     line-height: 1.3; letter-spacing: 0.04em; color: var(--text-primary);
@@ -166,6 +180,90 @@
   }
   #panel .desc-loading {
     color: var(--text-muted); font-style: italic; font-size: 13px;
+  }
+
+  /* ── Ticket, Official Website & UNESCO Info Box ── */
+  #panel .visit-info {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  #panel .visit-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  #panel .visit-label {
+    flex-shrink: 0;
+    color: var(--hi-color);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  #panel .visit-val {
+    color: var(--text-primary);
+    word-break: break-word;
+    flex: 1;
+    min-width: 0;
+  }
+  #panel .visit-price {
+    font-weight: 600;
+    color: #f5f0e6;
+  }
+  #panel .visit-src {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-inline-start: 4px;
+  }
+  #panel .visit-src a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.15s;
+  }
+  #panel .visit-src a:hover {
+    color: var(--hi-color);
+  }
+  #panel .visit-link {
+    color: #ecd48a;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    transition: color 0.15s ease;
+  }
+  #panel .visit-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  #panel .visit-pending {
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-style: italic;
+  }
+  #panel .visit-notes {
+    color: #d6cebf;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  #panel .visit-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  #panel .visit-disclaimer {
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
   }
 
   #panel .yt {
@@ -366,6 +464,7 @@
   /* RTL Support for Arabic */
   [dir="rtl"] #panel { text-align: right; }
   [dir="rtl"] #panel .site-header { text-align: center; }
+  [dir="rtl"] #panel .close-btn { right: auto; left: -4px; }
   [dir="rtl"] #panel .gold-rule { background: linear-gradient(270deg, var(--hi-color), transparent); }
   [dir="rtl"] .lang-select-wrap::after { right: auto; left: 11px; }
   [dir="rtl"] #lang-select { padding: 6px 12px 6px 28px; }
@@ -374,11 +473,21 @@
   [dir="rtl"] .group-sites { margin: 2px 16px 6px 0; padding-left: 0; padding-right: 12px; border-left: none; border-right: 1px solid rgba(212, 175, 55, 0.22); }
   [dir="rtl"] .site-item.active { background: linear-gradient(270deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.06)); }
 
-  /* ── Responsive tweak for smaller screens ── */
-  @media (max-width: 900px) {
+  /* ── Responsive tweak for tablets & mobile phones ── */
+  @media (max-width: 960px) {
     #masthead { display: none; }
-    #panel { width: 270px; left: 12px; top: 12px; }
-    #list-panel { width: 270px; right: 12px; top: 12px; bottom: 12px; }
+    #panel { width: 276px; left: 12px; top: 12px; max-height: calc(100vh - 24px); }
+    #list-panel { width: 276px; right: 12px; top: 12px; bottom: 12px; }
+  }
+  @media (max-width: 640px) {
+    #list-panel {
+      left: 10px; right: 10px; top: 10px; bottom: auto;
+      width: auto; max-height: 36vh;
+    }
+    #panel {
+      left: 10px; right: 10px; top: auto; bottom: 10px;
+      width: auto; max-height: 46vh; padding: 16px;
+    }
   }
 </style>
 </head>
@@ -433,6 +542,7 @@
 <script src="countries.js"></script>
 <script src="unesco.js"></script>
 <script src="descriptions.js"></script>
+<script src="tickets.js"></script>
 <script src="https://unpkg.com/globe.gl"></script>
 <script>
 /* ═══════════════════ State ═══════════════════ */
@@ -459,6 +569,9 @@ const UI = {
     country: '國家', descTitle: '典藏簡介', loading: '正在載入典藏資料與影像…',
     descFallback: (name, country) => `${name}位於${country}，為聯合國教科文組織（UNESCO）認定的世界遺產，具有傑出的普世文化或自然價值。`,
     videos: '在 YouTube 看實地探訪 ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: '票價資訊', notesLabel: '參觀資訊', sourceLabel: '資料來源', officialLabel: '官方網站', unescoLabel: 'UNESCO',
+    incompleteVal: '資料不完整（待查證）',
+    disclaimer: '免責聲明：本資料自 2026/12/7 建立，實際票價依現場為主',
     noimg: '暫無典藏影像', ytKw: ' 世界文化遺產 旅遊',
     listTitle: '世界遺產清單', searchPh: '搜尋遺產或國家…',
     total: n => `共 ${n.toLocaleString()} 處`
@@ -472,6 +585,9 @@ const UI = {
     country: '国家', descTitle: '典藏简介', loading: '正在加载典藏资料与影像…',
     descFallback: (name, country) => `${name}位于${country}，为联合国教科文组织（UNESCO）认定的世界遗产，具有杰出的普世文化或自然价值。`,
     videos: '在 YouTube 看实地探访 ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: '票价信息', notesLabel: '参观信息', sourceLabel: '资料来源', officialLabel: '官方网站', unescoLabel: 'UNESCO',
+    incompleteVal: '资料不完整（待查证）',
+    disclaimer: '免责声明：本资料自 2026/12/7 建立，实际票价依现场为主',
     noimg: '暂无典藏影像', ytKw: ' 世界文化遗产 旅游',
     listTitle: '世界遗产清单', searchPh: '搜索遗产或国家…',
     total: n => `共 ${n.toLocaleString()} 处`
@@ -485,6 +601,9 @@ const UI = {
     country: 'Country', descTitle: 'Curator’s Note', loading: 'Loading archival summary & imagery…',
     descFallback: (name, country) => `${name} in ${country} is a UNESCO World Heritage Site recognized for its outstanding universal cultural or natural value.`,
     videos: 'Watch Site Visits on YouTube ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: 'Ticket Info', notesLabel: 'Visitor Notes', sourceLabel: 'Source', officialLabel: 'Official Website', unescoLabel: 'UNESCO',
+    incompleteVal: 'Incomplete (Pending verification)',
+    disclaimer: 'Disclaimer: Data compiled on 2026/12/7; actual prices are subject to on-site announcements.',
     noimg: 'No archival image', ytKw: ' UNESCO World Heritage travel',
     listTitle: 'Heritage Directory', searchPh: 'Search sites or countries…',
     total: n => `${n.toLocaleString()} Sites`
@@ -498,6 +617,9 @@ const UI = {
     country: '国・地域', descTitle: '概要', loading: '解説と画像を読み込み中…',
     descFallback: (name, country) => `${country}に位置する「${name}」は、ユネスコ（UNESCO）に登録された顕著な普遍的価値を持つ世界遺産です。`,
     videos: 'YouTubeで現地映像を見る ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: '料金情報', notesLabel: '見学情報', sourceLabel: '出典', officialLabel: '公式サイト', unescoLabel: 'UNESCO',
+    incompleteVal: '情報不完全（確認中）',
+    disclaimer: '免責事項：本データは2026/12/7作成、実際の料金は現地案内が優先されます',
     noimg: '画像はありません', ytKw: ' 世界遺産 旅行',
     listTitle: '世界遺産リスト', searchPh: '遺産や国名を検索…',
     total: n => `全 ${n.toLocaleString()} 件`
@@ -511,6 +633,9 @@ const UI = {
     country: '국가', descTitle: '유산 소개', loading: '해설과 이미지를 불러오는 중…',
     descFallback: (name, country) => `${country}에 위치한 ${name}은(는) 탁월한 보편적 가치를 인정받아 유네스코(UNESCO) 세계유산으로 등재된 명소입니다.`,
     videos: 'YouTube에서 현장 영상 보기 ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: '입장료 정보', notesLabel: '방문 안내', sourceLabel: '출처', officialLabel: '공식 웹사이트', unescoLabel: 'UNESCO',
+    incompleteVal: '자료 불충분 (확인 중)',
+    disclaimer: '면책조항: 본 자료는 2026/12/7 기준이며, 실제 요금은 현장 안내를 따릅니다',
     noimg: '이미지 없음', ytKw: ' 유네스코 세계유산 여행',
     listTitle: '세계유산 목록', searchPh: '유산 또는 국가 검색…',
     total: n => `총 ${n.toLocaleString()}곳`
@@ -524,6 +649,9 @@ const UI = {
     country: 'Pays', descTitle: 'Notice', loading: 'Chargement de la notice et de l’image…',
     descFallback: (name, country) => `${name} (${country}) est un site inscrit au patrimoine mondial de l’UNESCO pour sa valeur universelle exceptionnelle.`,
     videos: 'Voir des visites sur YouTube ↗', wikiLink: 'Wikipédia ↗',
+    ticketLabel: 'Tarifs', notesLabel: 'Infos visite', sourceLabel: 'Source', officialLabel: 'Site officiel', unescoLabel: 'UNESCO',
+    incompleteVal: 'Données incomplètes (à vérifier)',
+    disclaimer: 'Avis : données établies le 2026/12/7, tarifs réels selon affichage sur place',
     noimg: 'Image indisponible', ytKw: ' UNESCO patrimoine voyage',
     listTitle: 'Répertoire', searchPh: 'Rechercher un site ou pays…',
     total: n => `${n.toLocaleString()} sites`
@@ -537,6 +665,9 @@ const UI = {
     country: 'País', descTitle: 'Descripción', loading: 'Cargando reseña e imagen…',
     descFallback: (name, country) => `${name}, ubicado en ${country}, es un sitio declarado Patrimonio de la Humanidad por la UNESCO por su valor universal excepcional.`,
     videos: 'Ver recorridos en YouTube ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: 'Entradas', notesLabel: 'Notas de visita', sourceLabel: 'Fuente', officialLabel: 'Sitio oficial', unescoLabel: 'UNESCO',
+    incompleteVal: 'Datos incompletos (por verificar)',
+    disclaimer: 'Aviso: datos creados el 2026/12/7; las tarifas reales dependen del sitio',
     noimg: 'Sin imagen disponible', ytKw: ' UNESCO patrimonio viaje',
     listTitle: 'Directorio', searchPh: 'Buscar sitios o países…',
     total: n => `${n.toLocaleString()} sitios`
@@ -550,6 +681,9 @@ const UI = {
     country: 'Land', descTitle: 'Kurzbeschreibung', loading: 'Archivdaten und Bilder werden geladen…',
     descFallback: (name, country) => `${name} in ${country} ist eine UNESCO-Welterbestätte von außergewöhnlichem universellem Kultur- oder Naturwert.`,
     videos: 'Auf YouTube ansehen ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: 'Eintrittspreise', notesLabel: 'Besuchshinweise', sourceLabel: 'Quelle', officialLabel: 'Offizielle Website', unescoLabel: 'UNESCO',
+    incompleteVal: 'Unvollständig (Prüfung ausstehend)',
+    disclaimer: 'Hinweis: Datenstand 2026/12/7; tatsächliche Preise vor Ort sind maßgeblich',
     noimg: 'Kein Bild verfügbar', ytKw: ' UNESCO Welterbe Reise',
     listTitle: 'Welterbe-Verzeichnis', searchPh: 'Stätten oder Länder suchen…',
     total: n => `${n.toLocaleString()} Stätten`
@@ -563,6 +697,9 @@ const UI = {
     country: 'Paese', descTitle: 'Descrizione', loading: 'Caricamento scheda e immagine…',
     descFallback: (name, country) => `${name}, situato in ${country}, è un sito Patrimonio dell'Umanità UNESCO riconosciuto per il suo eccezionale valore universale.`,
     videos: 'Guarda su YouTube ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: 'Biglietti', notesLabel: 'Info visita', sourceLabel: 'Fonte', officialLabel: 'Sito ufficiale', unescoLabel: 'UNESCO',
+    incompleteVal: 'Dati incompleti (in verifica)',
+    disclaimer: 'Avvertenza: dati creati il 2026/12/7; i prezzi effettivi sono quelli in loco',
     noimg: 'Nessuna immagine disponibile', ytKw: ' patrimonio UNESCO viaggio',
     listTitle: 'Elenco dei Siti', searchPh: 'Cerca siti o paesi…',
     total: n => `${n.toLocaleString()} siti`
@@ -576,6 +713,9 @@ const UI = {
     country: 'País', descTitle: 'Descrição', loading: 'Carregando resumo e imagem…',
     descFallback: (name, country) => `${name}, em ${country}, é um Patrimônio Mundial da UNESCO reconhecido pelo seu valor universal excepcional.`,
     videos: 'Ver visitas no YouTube ↗', wikiLink: 'Wikipédia ↗',
+    ticketLabel: 'Ingressos', notesLabel: 'Informações', sourceLabel: 'Fonte', officialLabel: 'Site oficial', unescoLabel: 'UNESCO',
+    incompleteVal: 'Dados incompletos (em verificação)',
+    disclaimer: 'Aviso: dados criados em 2026/12/7; preços reais sujeitos ao local',
     noimg: 'Sem imagem disponível', ytKw: ' Patrimônio Mundial UNESCO viagem',
     listTitle: 'Diretório de Sítios', searchPh: 'Pesquisar sítios ou países…',
     total: n => `${n.toLocaleString()} sítios`
@@ -589,6 +729,9 @@ const UI = {
     country: 'Страна', descTitle: 'Описание', loading: 'Загрузка описания и изображения…',
     descFallback: (name, country) => `${name} (${country}) — объект Всемирного наследия ЮНЕСКО, обладающий выдающейся универсальной культурной или природной ценностью.`,
     videos: 'Смотреть на YouTube ↗', wikiLink: 'Википедия ↗',
+    ticketLabel: 'Билеты', notesLabel: 'Информация', sourceLabel: 'Источник', officialLabel: 'Официальный сайт', unescoLabel: 'UNESCO',
+    incompleteVal: 'Данные неполные (на проверке)',
+    disclaimer: 'Примечание: данные от 2026/12/7, фактическая цена уточняется на месте',
     noimg: 'Изображение отсутствует', ytKw: ' Всемирное наследие ЮНЕСКО путешествие',
     listTitle: 'Каталог наследия', searchPh: 'Поиск объектов или стран…',
     total: n => `Всего: ${n.toLocaleString()}`
@@ -602,6 +745,9 @@ const UI = {
     country: 'الدولة', descTitle: 'نبذة تعريفية', loading: 'جارٍ تحميل البيانات والصور…',
     descFallback: (name, country) => `يقع موقع ${name} في ${country}، وهو مدرج ضمن قائمة التراث العالمي لليونسكو لقيمته العالمية الاستثنائية.`,
     videos: 'شاهد جولات على YouTube ↗', wikiLink: 'ويكيبيديا ↗',
+    ticketLabel: 'معلومات التذاكر', notesLabel: 'معلومات الزيارة', sourceLabel: 'المصدر', officialLabel: 'الموقع الرسمي', unescoLabel: 'UNESCO',
+    incompleteVal: 'بيانات غير مكتملة (قيد التحقق)',
+    disclaimer: 'إخلاء مسؤولية: أُعدت هذه البيانات في 2026/12/7، والأسعار الفعلية حسب الموقع',
     noimg: 'لا تتوفر صورة', ytKw: ' التراث العالمي سياحة',
     listTitle: 'دليل التراث العالمي', searchPh: 'ابحث عن موقع أو دولة…',
     total: n => `الإجمالي ${n.toLocaleString()} موقع`
@@ -615,12 +761,15 @@ const UI = {
     country: 'देश', descTitle: 'परिचय', loading: 'विवरण और चित्र लोड हो रहे हैं…',
     descFallback: (name, country) => `${country} में स्थित ${name} एक यूनेस्को विश्व धरोहर स्थल है, जिसे इसके उत्कृष्ट सार्वभौमिक मूल्य के लिए मान्यता प्राप्त है।`,
     videos: 'YouTube पर यात्रा वीडियो देखें ↗', wikiLink: 'विकिपीडिया ↗',
+    ticketLabel: 'टिकट जानकारी', notesLabel: 'भ्रमण जानकारी', sourceLabel: 'स्रोत', officialLabel: 'आधिकारिक वेबसाइट', unescoLabel: 'UNESCO',
+    incompleteVal: 'अधूरी जानकारी (सत्यापन शेष)',
+    disclaimer: 'अस्वीकरण: यह डेटा 2026/12/7 को बनाया गया; वास्तविक शुल्क स्थल पर निर्भर है',
     noimg: 'कोई चित्र उपलब्ध नहीं', ytKw: ' UNESCO World Heritage travel',
     listTitle: 'विश्व धरोहर सूची', searchPh: 'धरोहर या देश खोजें…',
     total: n => `कुल ${n.toLocaleString()} स्थल`
   },
   th: {
-    htmlLang: 'th', wikiLang: 'th', countryProp: 'NAME_EN',
+    htmlLang: 'th', wikiLang: 'th', countryProp: null,
     title: 'มรดกทางวัฒนธรรมโลก', sub: 'คลังข้อมูลมรดกโลกยูเนสโก',
     welcome: 'สำรวจสมบัติแห่งอารยธรรมมนุษย์',
     hint: 'ลากเพื่อหมุนลูกโลก และเลื่อนลูกกลิ้งเพื่อซูม ชี้ที่ประเทศเพื่อส่องสว่างแหล่งมรดก หรือคลิกหมุดเพื่อดูรายละเอียด',
@@ -628,6 +777,9 @@ const UI = {
     country: 'ประเทศ', descTitle: 'บทนำ', loading: 'กำลังโหลดข้อมูลและรูปภาพ…',
     descFallback: (name, country) => `${name} ตั้งอยู่ใน${country} ได้รับการขึ้นทะเบียนเป็นแหล่งมรดกโลกโดยยูเนสโกจากคุณค่าอันโดดเด่นในระดับสากล`,
     videos: 'ดูวิดีโอเยี่ยมชมบน YouTube ↗', wikiLink: 'วิกิพีเดีย ↗',
+    ticketLabel: 'ข้อมูลค่าเข้าชม', notesLabel: 'ข้อมูลการเข้าชม', sourceLabel: 'แหล่งที่มา', officialLabel: 'เว็บไซต์ทางการ', unescoLabel: 'UNESCO',
+    incompleteVal: 'ข้อมูลไม่สมบูรณ์ (รอตรวจสอบ)',
+    disclaimer: 'หมายเหตุ: ข้อมูลจัดทำเมื่อ 2026/12/7 ราคาบัตรจริงยึดตามหน้างานเป็นหลัก',
     noimg: 'ไม่มีรูปภาพ', ytKw: ' มรดกโลก ท่องเที่ยว',
     listTitle: 'รายชื่อมรดกโลก', searchPh: 'ค้นหาแหล่งมรดกหรือประเทศ…',
     total: n => `ทั้งหมด ${n.toLocaleString()} แห่ง`
@@ -641,6 +793,9 @@ const UI = {
     country: 'Quốc gia', descTitle: 'Giới thiệu', loading: 'Đang tải thông tin và hình ảnh…',
     descFallback: (name, country) => `${name} tại ${country} là Di sản Thế giới được UNESCO công nhận nhờ giá trị nổi bật toàn cầu về văn hóa hoặc thiên nhiên.`,
     videos: 'Xem thực tế trên YouTube ↗', wikiLink: 'Wikipedia ↗',
+    ticketLabel: 'Giá vé', notesLabel: 'Lưu ý tham quan', sourceLabel: 'Nguồn', officialLabel: 'Trang web chính thức', unescoLabel: 'UNESCO',
+    incompleteVal: 'Dữ liệu chưa đầy đủ (đang xác minh)',
+    disclaimer: 'Lưu ý: Dữ liệu lập ngày 2026/12/7, giá vé thực tế áp dụng tại điểm tham quan',
     noimg: 'Chưa có hình ảnh', ytKw: ' Di sản thế giới UNESCO du lịch',
     listTitle: 'Danh mục Di sản', searchPh: 'Tìm kiếm di sản hoặc quốc gia…',
     total: n => `Tổng cộng ${n.toLocaleString()} địa điểm`
@@ -658,32 +813,103 @@ const ZH_NAMES = {
   86: '吉薩金字塔群',
   91: '羅馬歷史中心'
 };
+const ZH_CN_NAMES = {
+  252: '泰姬陵',
+  274: '马丘比丘',
+  404: '雅典卫城',
+  438: '万里长城',
+  394: '威尼斯及其泻湖',
+  326: '佩特拉',
+  86: '吉萨金字塔群',
+  91: '罗马历史中心'
+};
+const MICROSTATE_ISO2 = {
+  'Andorra': 'AD',
+  'Antigua and Barbuda': 'AG',
+  'Bahrain': 'BH',
+  'Barbados': 'BB',
+  'Cape Verde': 'CV',
+  'Curaçao': 'CW',
+  'Dominica': 'DM',
+  'Federated States of Micronesia': 'FM',
+  'Kiribati': 'KI',
+  'Malta': 'MT',
+  'Marshall Islands': 'MH',
+  'Mauritius': 'MU',
+  'Palau': 'PW',
+  'Saint Kitts and Nevis': 'KN',
+  'Saint Lucia': 'LC',
+  'San Marino': 'SM',
+  'Seychelles': 'SC',
+  'Singapore': 'SG',
+  'Vatican City': 'VA'
+};
+const regionFormatters = {};
+function intlRegionName(iso2) {
+  if (!iso2 || !/^[A-Z]{2}$/.test(iso2) || typeof Intl === 'undefined' || !Intl.DisplayNames) return '';
+  const locale = (UI[lang] && UI[lang].htmlLang) || lang;
+  try {
+    if (!regionFormatters[locale]) {
+      regionFormatters[locale] = new Intl.DisplayNames([locale], { type: 'region' });
+    }
+    return regionFormatters[locale].of(iso2) || '';
+  } catch (_) {
+    return '';
+  }
+}
 
 /* ═══════════════════ Helpers ═══════════════════ */
 const isZh = () => lang === 'zh' || lang === 'zh-cn';
-const siteName = d => isZh() ? (d.zh || ZH_NAMES[d.id] || d.en || `#${d.id}`) : (d.en || d.zh || `#${d.id}`);
+const siteName = d => {
+  const cached = wikiCache.get(`${d.id}:${lang}`);
+  if (lang === 'zh-cn') return ZH_CN_NAMES[d.id] || (cached && cached.title) || d.zh || d.en || `#${d.id}`;
+  if (lang === 'zh') return d.zh || ZH_NAMES[d.id] || (cached && cached.title) || d.en || `#${d.id}`;
+  if (lang === 'en') return d.en || d.zh || `#${d.id}`;
+  return (cached && cached.title) || d.en || d.zh || `#${d.id}`;
+};
 const siteSubName = d => {
   const primary = siteName(d);
-  const alt = isZh() ? d.en : d.zh;
+  const alt = isZh() ? d.en : (d.en || d.zh);
   return (alt && alt !== primary) ? alt : '';
 };
 const countryName = f => {
   const p = f.properties;
   const prop = UI[lang] && UI[lang].countryProp;
   if (prop && p[prop]) return p[prop];
+  const iso = [p.ISO_A2, p.ISO_A2_EH].find(x => /^[A-Z]{2}$/.test(String(x || '')));
+  const viaIntl = intlRegionName(iso);
+  if (viaIntl) return viaIntl;
   if (lang === 'zh') return p.NAME_ZHT || p.NAME_ZH || p.NAME_EN;
   return p.NAME_EN || p.NAME;
 };
-const siteCountry = d => {
-  const k = keyOf(d);
+const splitSemi = s => String(s || '').split(';').map(x => x.trim()).filter(Boolean);
+const rawCountryParts = d => {
+  const ens = splitSemi(d.cEn);
+  const zhs = splitSemi(d.cZh);
+  const len = Math.max(ens.length, zhs.length, 1);
+  const parts = [];
+  for (let i = 0; i < len; i++) {
+    parts.push({ cEn: ens[i] || '', cZh: zhs[i] || '' });
+  }
+  return parts;
+};
+const keysOf = d => siteKeysMap.get(d.id) || rawCountryParts(d).map(p => p.cEn || p.cZh).filter(Boolean);
+const countryLabelForKey = k => {
   const feat = keyToFeature.get(k);
   if (feat) {
     const localized = countryName(feat);
     if (localized) return localized;
   }
-  return isZh() ? (d.cZh || d.cEn) : (d.cEn || d.cZh);
+  const iso = MICROSTATE_ISO2[k];
+  if (iso && lang !== 'en') {
+    const viaIntl = intlRegionName(iso);
+    if (viaIntl) return viaIntl;
+  }
+  const fb = keyFallbackLabels.get(k);
+  if (fb) return lang === 'zh' ? (fb.cZh || fb.cEn) : (fb.cEn || fb.cZh);
+  return k;
 };
-const keyOf = d => d.cEn || d.cZh;
+const siteCountry = d => keysOf(d).map(countryLabelForKey).join(' / ');
 const fmtCoord = (lat, lng) => {
   const ns = lat >= 0 ? 'N' : 'S';
   const ew = lng >= 0 ? 'E' : 'W';
@@ -697,14 +923,276 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-/* ═══════════════════ Live Multi-Language Wikipedia Enrichment ═══════════════════ */
+/* ═══════════════════ Live Multi-Language Translation & Wikipedia Enrichment ═══════════════════ */
+const TL_CODE = {
+  zh: 'zh-TW', 'zh-cn': 'zh-CN', en: 'en', ja: 'ja', ko: 'ko',
+  fr: 'fr', es: 'es', de: 'de', it: 'it', pt: 'pt',
+  ru: 'ru', ar: 'ar', hi: 'hi', th: 'th', vi: 'vi'
+};
+
+// High-frequency exact phrases pre-translated across all 15 languages (0ms offline lookup)
+const EXACT_PHRASE_I18N = {
+  '免費': {
+    zh: '免費', 'zh-cn': '免费', en: 'Free admission', ja: '無料', ko: '무료',
+    fr: 'Gratuit', es: 'Gratis', de: 'Kostenlos', it: 'Gratuito', pt: 'Gratuito',
+    ru: 'Бесплатно', ar: 'مجاني', hi: 'निःशुल्क', th: 'เข้าชมฟรี', vi: 'Miễn phí'
+  },
+  '免費；導覽另收費': {
+    zh: '免費；導覽另收費', 'zh-cn': '免费；导览另收费', en: 'Free admission; guided tours charged separately',
+    ja: '入場無料（ガイドツアーは別料金）', ko: '무료 입장 (가이드 투어 별도 요금)',
+    fr: 'Entrée gratuite ; visites guidées payantes', es: 'Entrada gratuita; visitas guiadas con costo adicional',
+    de: 'Eintritt frei; Führungen kostenpflichtig', it: 'Ingresso gratuito; visite guidate a pagamento',
+    pt: 'Entrada gratuita; visitas guiadas cobradas à parte', ru: 'Вход бесплатный; экскурсии оплачиваются отдельно',
+    ar: 'الدخول مجاني؛ الجولات الإرشادية برسوم إضافية', hi: 'निःशुल्क प्रवेश; गाइडेड टूर का अलग शुल्क',
+    th: 'เข้าชมฟรี (ทัวร์นำชมมีค่าใช้จ่ายเพิ่มเติม)', vi: 'Miễn phí vào cửa; tour có hướng dẫn tính phí riêng'
+  },
+  '分景點收費；金額待查': {
+    zh: '分景點收費；金額待查', 'zh-cn': '分景点收费；金额待查', en: 'Charged per attraction; fees vary',
+    ja: '施設ごとに個別料金（金額確認中）', ko: '명소별 개별 요금 부과 (금액 확인 중)',
+    fr: 'Tarification par monument ; montants à vérifier', es: 'Cobro por monumento; tarifas por confirmar',
+    de: 'Gebühren je Teilattraktion; Beträge in Prüfung', it: 'Tariffe per singolo monumento; importi da verificare',
+    pt: 'Cobrança por atração; valores a confirmar', ru: 'Оплата по отдельным объектам; суммы уточняются',
+    ar: 'تُفرض الرسوم حسب كل معلم؛ المبالغ قيد التحقق', hi: 'प्रत्येक आकर्षण के अनुसार शुल्क; राशि सत्यापनधीन',
+    th: 'เก็บค่าเข้าชมแยกตามจุด (ราคาอยู่ระหว่างตรวจสอบ)', vi: 'Thu vé riêng từng điểm; mức phí đang xác minh'
+  },
+  '網路上並無相關資料': {
+    zh: '網路上並無相關資料', 'zh-cn': '网络上并无相关资料', en: 'No official online fee data available',
+    ja: 'オンライン上に公式料金情報なし', ko: '온라인상 확인 가능한 요금 정보 없음',
+    fr: 'Aucune information tarifaire disponible en ligne', es: 'Sin información de tarifas disponible en línea',
+    de: 'Keine Online-Preisinformationen verfügbar', it: 'Nessuna informazione tariffaria disponibile online',
+    pt: 'Sem informações de tarifas disponíveis online', ru: 'В сети нет данных о стоимости входа',
+    ar: 'لا تتوفر بيانات أسعار عبر الإنترنت', hi: 'ऑनलाइन कोई शुल्क जानकारी उपलब्ध नहीं है',
+    th: 'ไม่พบข้อมูลค่าเข้าชมทางออนไลน์', vi: 'Không có thông tin giá vé trên mạng'
+  },
+  '票價僅適用所列景點或票種；優惠、預約及其他收費請以官方公告為準。': {
+    zh: '票價僅適用所列景點或票種；優惠、預約及其他收費請以官方公告為準。',
+    'zh-cn': '票价仅适用所列景点或票种；优惠、预约及其他收费请以官方公告为准。',
+    en: 'Fares apply only to the listed monuments or ticket types; check official announcements for discounts, reservations, and other fees.',
+    ja: '記載料金は対象施設・券種のみ適用されます。割引・予約・その他料金は公式案内をご確認ください。',
+    ko: '표시된 요금은 해당 명소 및 권종에만 적용되며, 할인·예약 및 추가 요금은 공식 공지를 확인하세요.',
+    fr: 'Les tarifs s’appliquent uniquement aux monuments ou billets indiqués ; consultez les annonces officielles pour les réductions et réservations.',
+    es: 'Las tarifas aplican solo a los monumentos o boletos indicados; consulte anuncios oficiales para descuentos y reservas.',
+    de: 'Preise gelten nur für die genannten Stätten bzw. Ticketarten; Ermäßigungen und Reservierungen laut offizieller Bekanntmachung.',
+    it: 'Le tariffe si applicano solo ai monumenti o biglietti indicati; verificare gli avvisi ufficiali per riduzioni e prenotazioni.',
+    pt: 'As tarifas aplicam-se apenas às atrações ou ingressos listados; consulte avisos oficiais para descontos e reservas.',
+    ru: 'Цены указаны только для перечисленных объектов или типов билетов; льготы и бронирование уточняйте на официальном сайте.',
+    ar: 'تسري الأسعار على المعالم أو فئات التذاكر المذكورة فقط؛ يُرجى مراجعة الإعلانات الرسمية للخصومات والحجوزات.',
+    hi: 'यह शुल्क केवल उल्लिखित स्मारकों या टिकट श्रेणियों पर लागू है; छूट और बुकिंग के लिए आधिकारिक सूचना देखें।',
+    th: 'ราคานี้ใช้เฉพาะจุดหรือประเภทตั๋วที่ระบุ โปรดตรวจสอบส่วนลดและการจองจากประกาศทางการ',
+    vi: 'Giá vé chỉ áp dụng cho điểm hoặc loại vé nêu trên; vui lòng xem thông báo chính thức về ưu đãi và đặt chỗ.'
+  },
+  '目前僅確認國家官方旅遊入口，專屬官網與票價待查。': {
+    zh: '目前僅確認國家官方旅遊入口，專屬官網與票價待查。',
+    'zh-cn': '目前仅确认国家官方旅游入口，专属官网与票价待查。',
+    en: 'Only the national tourism portal is currently verified; dedicated site website and admission fees are pending confirmation.',
+    ja: '現在は国の公式観光ポータルのみ確認済み。専用公式サイトおよび料金は確認中です。',
+    ko: '현재 국가 공식 관광 포털만 확인되었으며, 전용 웹사이트와 입장료는 확인 중입니다.',
+    fr: 'Seul le portail national du tourisme est confirmé ; site dédié et tarifs en cours de vérification.',
+    es: 'Por ahora solo se ha verificado el portal nacional de turismo; sitio web propio y tarifas pendientes.',
+    de: 'Derzeit ist nur das nationale Tourismusportal bestätigt; eigene Website und Eintrittspreise werden geprüft.',
+    it: 'Al momento è verificato solo il portale turistico nazionale; sito dedicato e tariffe in fase di verifica.',
+    pt: 'Apenas o portal nacional de turismo foi confirmado até o momento; site próprio e tarifas a verificar.',
+    ru: 'Пока подтверждён только национальный туристический портал; отдельный сайт и цены уточняются.',
+    ar: 'تم التحقق حالياً من بوابة السياحة الوطنية فقط؛ الموقع المخصص والأسعار قيد المراجعة.',
+    hi: 'वर्तमान में केवल राष्ट्रीय पर्यटन पोर्टल सत्यापित है; समर्पित वेबसाइट और शुल्क की पुष्टि शेष है।',
+    th: 'ปัจจุบันยืนยันได้เฉพาะพอร์ทัลท่องเที่ยวระดับชาติ เว็บไซต์เฉพาะและราคาบัตรอยู่ระหว่างตรวจสอบ',
+    vi: 'Hiện mới xác nhận cổng du lịch quốc gia; trang web riêng và giá vé đang được kiểm tra.'
+  }
+};
+
+// Offline token fallback for ticket price strings if network translation is unavailable
+const OFFLINE_TOKEN_MAP = {
+  '一般外籍成人': { 'zh-cn': '一般外籍成人', en: 'Foreign Adult', ja: '外国人大人', ko: '외국인 성인', fr: 'adulte étranger', es: 'adulto extranjero', de: 'ausl. Erwachsene', it: 'adulto straniero', pt: 'adulto estrangeiro', ru: 'иностр. взрослый', ar: 'بالغ أجنبي', hi: 'विदेशी वयस्क', th: 'ผู้ใหญ่ต่างชาติ', vi: 'người lớn nước ngoài' },
+  '外籍成人': { 'zh-cn': '外籍成人', en: 'Foreign Adult', ja: '外国人大人', ko: '외국인 성인', fr: 'adulte étranger', es: 'adulto extranjero', de: 'ausl. Erwachsene', it: 'adulto straniero', pt: 'adulto estrangeiro', ru: 'иностр. взрослый', ar: 'بالغ أجنبي', hi: 'विदेशी वयस्क', th: 'ผู้ใหญ่ต่างชาติ', vi: 'người lớn nước ngoài' },
+  '外籍旅客': { 'zh-cn': '外籍旅客', en: 'Foreign Visitor', ja: '外国人旅行者', ko: '외국인 관광객', fr: 'visiteur étranger', es: 'visitante extranjero', de: 'ausl. Besucher', it: 'visitatore straniero', pt: 'visitante estrangeiro', ru: 'иностр. турист', ar: 'زائر أجنبي', hi: 'विदेशी पर्यटक', th: 'นักท่องเที่ยวต่างชาติ', vi: 'khách nước ngoài' },
+  '第三方參考': { 'zh-cn': '第三方参考', en: 'third-party ref.', ja: '第三者情報', ko: '외부 참고', fr: 'réf. tierce', es: 'ref. externa', de: 'Drittquelle', it: 'rif. esterno', pt: 'ref. externa', ru: 'сторонний ист.', ar: 'مرجع خارجي', hi: 'तृतीय-पक्ष संदर्भ', th: 'ข้อมูลอ้างอิงภายนอก', vi: 'nguồn tham khảo' },
+  '第三方資料': { 'zh-cn': '第三方资料', en: 'third-party data', ja: '第三者資料', ko: '외부 자료', fr: 'source tierce', es: 'fuente externa', de: 'Drittquelle', it: 'fonte esterna', pt: 'fonte externa', ru: 'сторонние данные', ar: 'بيانات خارجية', hi: 'तृतीय-पक्ष डेटा', th: 'ข้อมูลภายนอก', vi: 'dữ liệu bên thứ ba' },
+  '普通票': { 'zh-cn': '普通票', en: 'Standard', ja: '一般券', ko: '일반권', fr: 'tarif normal', es: 'general', de: 'regulär', it: 'intero', pt: 'inteira', ru: 'обычный', ar: 'عادي', hi: 'सामान्य', th: 'บัตรปกติ', vi: 'vé thường' },
+  '優惠票': { 'zh-cn': '优惠票', en: 'Reduced', ja: '割引券', ko: '할인권', fr: 'tarif réduit', es: 'reducida', de: 'ermäßigt', it: 'ridotto', pt: 'reduzida', ru: 'льготный', ar: 'مخفض', hi: 'रियायती', th: 'บัตรลดราคา', vi: 'vé ưu đãi' },
+  '優惠': { 'zh-cn': '优惠', en: 'Reduced', ja: '割引', ko: '할인', fr: 'réduit', es: 'reducida', de: 'ermäßigt', it: 'ridotto', pt: 'reduzida', ru: 'льготный', ar: 'مخفض', hi: 'रियायती', th: 'ลดราคา', vi: 'ưu đãi' },
+  '全票': { 'zh-cn': '全票', en: 'Full fare', ja: '一般', ko: '일반', fr: 'plein tarif', es: 'general', de: 'Vollpreis', it: 'intero', pt: 'inteira', ru: 'полный', ar: 'كامل', hi: 'पूर्ण शुल्क', th: 'ราคาเต็ม', vi: 'vé người lớn' },
+  '成人': { 'zh-cn': '成人', en: 'Adult', ja: '大人', ko: '성인', fr: 'adulte', es: 'adulto', de: 'Erwachsene', it: 'adulto', pt: 'adulto', ru: 'взрослый', ar: 'بالغ', hi: 'वयस्क', th: 'ผู้ใหญ่', vi: 'người lớn' },
+  '兒童': { 'zh-cn': '儿童', en: 'Child', ja: '子供', ko: '어린이', fr: 'enfant', es: 'niño', de: 'Kind', it: 'bambino', pt: 'criança', ru: 'детский', ar: 'طفل', hi: 'बच्चा', th: 'เด็ก', vi: 'trẻ em' },
+  '學生': { 'zh-cn': '学生', en: 'Student', ja: '学生', ko: '학생', fr: 'étudiant', es: 'estudiante', de: 'Student', it: 'studente', pt: 'estudante', ru: 'студент', ar: 'طالب', hi: 'छात्र', th: 'นักเรียน', vi: 'sinh viên' },
+  '免費': { 'zh-cn': '免费', en: 'Free', ja: '無料', ko: '무료', fr: 'Gratuit', es: 'Gratis', de: 'Frei', it: 'Gratuito', pt: 'Grátis', ru: 'Бесплатно', ar: 'مجاني', hi: 'निःशुल्क', th: 'ฟรี', vi: 'Miễn phí' },
+  '非居民': { 'zh-cn': '非居民', en: 'non-resident', ja: '非居住者', ko: '비거주자', fr: 'non-résident', es: 'no residente', de: 'Nichtansässige', it: 'non residenti', pt: 'não residente', ru: 'нерезидент', ar: 'غير مقيم', hi: 'गैर-निवासी', th: 'ผู้ไม่ใช่พลเมือง', vi: 'không cư trú' },
+  '居民': { 'zh-cn': '居民', en: 'resident', ja: '居住者', ko: '거주자', fr: 'résident', es: 'residente', de: 'Einwohner', it: 'residente', pt: 'residente', ru: 'резидент', ar: 'مقيم', hi: 'निवासी', th: 'พลเมือง', vi: 'cư dân' },
+  '約 ': { 'zh-cn': '约 ', en: '~', ja: '約 ', ko: '약 ', fr: '~', es: '~', de: 'ca. ', it: 'ca. ', pt: '~', ru: '~', ar: 'حوالي ', hi: 'लगभग ', th: '~', vi: '~' },
+  '約': { 'zh-cn': '约', en: '~', ja: '約', ko: '약 ', fr: '~', es: '~', de: 'ca. ', it: 'ca. ', pt: '~', ru: '~', ar: 'حوالي ', hi: 'लगभग ', th: '~', vi: '~' }
+};
+
+function offlineLocalizeTicket(text, targetLang) {
+  if (!text || targetLang === 'zh') return text;
+  if (EXACT_PHRASE_I18N[text] && EXACT_PHRASE_I18N[text][targetLang]) {
+    return EXACT_PHRASE_I18N[text][targetLang];
+  }
+  let out = text;
+  for (const [zhTok, map] of Object.entries(OFFLINE_TOKEN_MAP)) {
+    if (map[targetLang] && out.includes(zhTok)) {
+      out = out.split(zhTok).join(map[targetLang]);
+    }
+  }
+  if (targetLang !== 'zh-cn' && targetLang !== 'ja') {
+    out = out.replace(/（/g, ' (').replace(/）/g, ')').replace(/；/g, '; ').replace(/／/g, '/').replace(/\s+/g, ' ').trim();
+  }
+  return out;
+}
+
+const textTransCache = new Map();
+const inflightTextTrans = new Map();
+
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
+async function translateText(text, sourceLang, targetLang) {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) return '';
+  if (EXACT_PHRASE_I18N[trimmed] && EXACT_PHRASE_I18N[trimmed][targetLang]) {
+    return EXACT_PHRASE_I18N[trimmed][targetLang];
+  }
+  const tl = TL_CODE[targetLang] || targetLang;
+  const sl = TL_CODE[sourceLang] || sourceLang || 'auto';
+  if (sl === tl) return trimmed;
+
+  const cacheKey = `${targetLang}:${hashStr(trimmed)}`;
+  if (textTransCache.has(cacheKey)) return textTransCache.get(cacheKey);
+  try {
+    const stored = localStorage.getItem('unesco_tr_v1_' + cacheKey);
+    if (stored) {
+      textTransCache.set(cacheKey, stored);
+      return stored;
+    }
+  } catch (_) {}
+
+  if (inflightTextTrans.has(cacheKey)) return inflightTextTrans.get(cacheKey);
+
+  const p = (async () => {
+    let translated = '';
+    try {
+      const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(trimmed)}`;
+      const res = await fetch(gUrl);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          translated = data[0].map(seg => (seg && seg[0]) || '').join('').trim();
+        }
+      }
+    } catch (_) {}
+
+    if (!translated) {
+      try {
+        const pairSl = sl === 'auto' ? 'zh-TW' : sl;
+        const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${encodeURIComponent(pairSl + '|' + tl)}`;
+        const res2 = await fetch(mUrl);
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2 && data2.responseStatus === 200 && data2.responseData && data2.responseData.translatedText) {
+            translated = String(data2.responseData.translatedText).trim();
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (translated) {
+      textTransCache.set(cacheKey, translated);
+      try { localStorage.setItem('unesco_tr_v1_' + cacheKey, translated); } catch (_) {}
+    }
+    return translated;
+  })().finally(() => {
+    inflightTextTrans.delete(cacheKey);
+  });
+
+  inflightTextTrans.set(cacheKey, p);
+  return p;
+}
+
+/* ── Ticket & Visitor Notes Per-Site Translation Cache ── */
+const ticketTransCache = new Map();
+const inflightTicket = new Map();
+
+function getCachedTicketTrans(id, targetLang) {
+  const k = `${id}:${targetLang}`;
+  if (ticketTransCache.has(k)) return ticketTransCache.get(k);
+  try {
+    const raw = localStorage.getItem('unesco_tk_v1_' + k);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      ticketTransCache.set(k, parsed);
+      return parsed;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function setCachedTicketTrans(id, targetLang, data) {
+  const k = `${id}:${targetLang}`;
+  ticketTransCache.set(k, data);
+  try { localStorage.setItem('unesco_tk_v1_' + k, JSON.stringify(data)); } catch (_) {}
+}
+
+function ensureTicketTranslated(site, info, targetLang) {
+  if (targetLang === 'zh') return Promise.resolve(null);
+  const k = `${site.id}:${targetLang}`;
+  if (ticketTransCache.has(k)) return Promise.resolve(ticketTransCache.get(k));
+  if (inflightTicket.has(k)) return inflightTicket.get(k);
+
+  const tk = Object.assign({}, info || {}, (window.TICKETS || {})[site.id] || {});
+  const preP = tk.i18nPrice && tk.i18nPrice[targetLang];
+  const preN = tk.i18nNotes && tk.i18nNotes[targetLang];
+
+  let rawP = String(tk.p || tk.price || tk.ticket || '').trim();
+  if (rawP === '資料不完整') rawP = '';
+  let rawN = String(tk.n || tk.notes || '').trim();
+  if (rawN === '資料不完整') rawN = '';
+  if (rawN) rawN = rawN.replace(/。?；資料不完整$/, '（部分資料待查證）。');
+
+  const exactP = preP || (rawP && EXACT_PHRASE_I18N[rawP] && EXACT_PHRASE_I18N[rawP][targetLang]) || '';
+  const exactN = preN || (rawN && EXACT_PHRASE_I18N[rawN] && EXACT_PHRASE_I18N[rawN][targetLang]) || '';
+
+  if ((!rawP || exactP) && (!rawN || exactN)) {
+    const done = { p: exactP, n: exactN };
+    setCachedTicketTrans(site.id, targetLang, done);
+    return Promise.resolve(done);
+  }
+
+  const job = (async () => {
+    const [transP, transN] = await Promise.all([
+      !rawP ? Promise.resolve('') : exactP ? Promise.resolve(exactP) : translateText(rawP, 'zh', targetLang),
+      !rawN ? Promise.resolve('') : exactN ? Promise.resolve(exactN) : translateText(rawN, 'zh', targetLang)
+    ]);
+    const data = {
+      p: transP || (rawP ? offlineLocalizeTicket(rawP, targetLang) : ''),
+      n: transN || (rawN ? offlineLocalizeTicket(rawN, targetLang) : '')
+    };
+    if (transP || transN || (!rawP && !rawN)) {
+      setCachedTicketTrans(site.id, targetLang, data);
+    } else {
+      ticketTransCache.set(k, data);
+    }
+    return data;
+  })().finally(() => {
+    inflightTicket.delete(k);
+  });
+
+  inflightTicket.set(k, job);
+  return job;
+}
+
+/* ── Cross-Language Wikipedia Resolution (via langlinks + translation fallback) ── */
 const wikiCache = new Map();
+const inflightWiki = new Map();
 
 function getCachedWiki(id, targetLang) {
   const k = `${id}:${targetLang}`;
   if (wikiCache.has(k)) return wikiCache.get(k);
   try {
-    const raw = localStorage.getItem('unesco_wiki_' + k);
+    const raw = localStorage.getItem('unesco_wiki_v2_' + k);
     if (raw) {
       const parsed = JSON.parse(raw);
       wikiCache.set(k, parsed);
@@ -718,16 +1206,56 @@ function setCachedWiki(id, targetLang, data) {
   const k = `${id}:${targetLang}`;
   wikiCache.set(k, data);
   try {
-    localStorage.setItem('unesco_wiki_' + k, JSON.stringify(data));
+    localStorage.setItem('unesco_wiki_v2_' + k, JSON.stringify(data));
   } catch (_) {}
 }
 
-async function queryWiki(wikiLang, searchTerm, variant) {
+async function queryEnWikiWithLanglink(searchTerm, targetWikiLang) {
+  if (!searchTerm) return null;
   const params = new URLSearchParams({
     action: 'query',
     generator: 'search',
     gsrsearch: searchTerm,
     gsrlimit: '1',
+    redirects: '1',
+    prop: 'extracts|pageimages|info|langlinks',
+    inprop: 'url',
+    exintro: '1',
+    explaintext: '1',
+    exsentences: '4',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    lllimit: '1',
+    format: 'json',
+    origin: '*'
+  });
+  if (targetWikiLang && targetWikiLang !== 'en') {
+    params.set('lllang', targetWikiLang);
+  }
+  const res = await fetch(`https://en.wikipedia.org/w/api.php?${params.toString()}`);
+  if (!res.ok) return null;
+  const json = await res.json();
+  const pages = json && json.query && json.query.pages;
+  if (!pages) return null;
+  const page = Object.values(pages)[0];
+  if (!page || page.missing !== undefined) return null;
+  const ll = Array.isArray(page.langlinks) && page.langlinks[0] ? (page.langlinks[0]['*'] || page.langlinks[0].title || '') : '';
+  return {
+    title: page.title || '',
+    intro: (page.extract || '').trim(),
+    img: page.thumbnail ? page.thumbnail.source : '',
+    url: page.fullurl || '',
+    langTitle: ll
+  };
+}
+
+async function queryWikiByExactTitle(wikiLang, exactTitle, variant) {
+  if (!exactTitle) return null;
+  const params = new URLSearchParams({
+    action: 'query',
+    titles: exactTitle,
+    redirects: '1',
+    converttitles: '1',
     prop: 'extracts|pageimages|info',
     inprop: 'url',
     exintro: '1',
@@ -738,7 +1266,47 @@ async function queryWiki(wikiLang, searchTerm, variant) {
     format: 'json',
     origin: '*'
   });
-  if (variant) params.set('variant', variant);
+  if (variant) {
+    params.set('variant', variant);
+    params.set('uselang', variant);
+  }
+  const res = await fetch(`https://${wikiLang}.wikipedia.org/w/api.php?${params.toString()}`);
+  if (!res.ok) return null;
+  const json = await res.json();
+  const pages = json && json.query && json.query.pages;
+  if (!pages) return null;
+  const page = Object.values(pages)[0];
+  if (!page || page.missing !== undefined) return null;
+  return {
+    title: page.title || exactTitle,
+    intro: (page.extract || '').trim(),
+    img: page.thumbnail ? page.thumbnail.source : '',
+    url: page.fullurl || ''
+  };
+}
+
+async function queryWikiSearch(wikiLang, searchTerm, variant) {
+  if (!searchTerm) return null;
+  const params = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: searchTerm,
+    gsrlimit: '1',
+    redirects: '1',
+    prop: 'extracts|pageimages|info',
+    inprop: 'url',
+    exintro: '1',
+    explaintext: '1',
+    exsentences: '4',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    format: 'json',
+    origin: '*'
+  });
+  if (variant) {
+    params.set('variant', variant);
+    params.set('uselang', variant);
+  }
   const res = await fetch(`https://${wikiLang}.wikipedia.org/w/api.php?${params.toString()}`);
   if (!res.ok) return null;
   const json = await res.json();
@@ -747,51 +1315,106 @@ async function queryWiki(wikiLang, searchTerm, variant) {
   const page = Object.values(pages)[0];
   if (!page || (!page.extract && !page.thumbnail)) return null;
   return {
+    title: page.title || '',
     intro: (page.extract || '').trim(),
     img: page.thumbnail ? page.thumbnail.source : '',
     url: page.fullurl || ''
   };
 }
 
-async function fetchSiteDetails(site, targetLang) {
+function fetchSiteDetails(site, targetLang) {
   const cached = getCachedWiki(site.id, targetLang);
-  if (cached) return cached;
+  if (cached) return Promise.resolve(cached);
+  const k = `${site.id}:${targetLang}`;
+  if (inflightWiki.has(k)) return inflightWiki.get(k);
 
-  const u = UI[targetLang];
-  const primaryQuery = (targetLang === 'zh' || targetLang === 'zh-cn')
-    ? (site.zh ? `${site.zh} ${site.cZh || ''}` : `${site.en} ${site.cEn || ''}`)
-    : `${site.en || site.zh} ${site.cEn || ''}`;
+  const job = (async () => {
+    const u = UI[targetLang];
+    const isMultiCountry = String(site.cEn || '').includes(';');
+    const cEnQuery = isMultiCountry ? '' : (site.cEn || '');
+    const cZhQuery = isMultiCountry ? '' : (site.cZh || '');
 
-  let result = null;
-  try {
-    result = await queryWiki(u.wikiLang, primaryQuery.trim(), u.wikiVariant);
-    if ((!result || !result.intro) && u.wikiLang !== 'en' && site.en) {
-      const enRes = await queryWiki('en', `${site.en} ${site.cEn || ''}`.trim());
-      if (enRes) {
-        result = {
-          intro: (result && result.intro) || enRes.intro,
-          img: (result && result.img) || enRes.img,
-          url: (result && result.url) || enRes.url
-        };
+    let enRes = null;
+    try {
+      if (site.en) {
+        enRes = await queryEnWikiWithLanglink(`${site.en} ${cEnQuery}`.trim(), u.wikiLang);
+        if (!enRes || (!enRes.intro && !enRes.img)) {
+          enRes = await queryEnWikiWithLanglink(site.en.trim(), u.wikiLang);
+        }
+        if ((!enRes || (!enRes.intro && !enRes.img)) && /[,–—:;]/.test(site.en)) {
+          const shortEn = site.en.split(/[,–—:;]/)[0].trim();
+          if (shortEn.length >= 4) enRes = await queryEnWikiWithLanglink(shortEn, u.wikiLang);
+        }
       }
-    }
-    // If target language had text but no image, try en wiki for image
-    if (result && !result.img && u.wikiLang !== 'en' && site.en) {
-      const enRes = await queryWiki('en', site.en);
-      if (enRes && enRes.img) result.img = enRes.img;
-    }
-  } catch (_) {}
 
-  if (result) {
-    setCachedWiki(site.id, targetLang, result);
-  }
-  return result;
+      if (targetLang === 'en') {
+        const out = enRes ? { title: enRes.title, intro: enRes.intro, img: enRes.img, url: enRes.url } : null;
+        if (out) setCachedWiki(site.id, targetLang, out);
+        return out;
+      }
+
+      let locRes = null;
+      if (enRes && enRes.langTitle) {
+        locRes = await queryWikiByExactTitle(u.wikiLang, enRes.langTitle, u.wikiVariant);
+      }
+      if ((!locRes || !locRes.intro) && (!enRes || ((targetLang === 'zh' || targetLang === 'zh-cn') && site.zh))) {
+        const directQuery = (targetLang === 'zh' || targetLang === 'zh-cn') && site.zh
+          ? `${site.zh} ${cZhQuery}`.trim()
+          : (site.en || site.zh || '').trim();
+        const searched = await queryWikiSearch(u.wikiLang, directQuery, u.wikiVariant);
+        if (searched && searched.intro) locRes = searched;
+      }
+
+      let finalIntro = (locRes && locRes.intro) || '';
+      let finalTitle = (locRes && locRes.title) || '';
+      const finalImg = (locRes && locRes.img) || (enRes && enRes.img) || '';
+      const finalUrl = (locRes && locRes.url) || (enRes && enRes.url) || '';
+
+      // Ensure Chinese variant consistency (zh-tw vs zh-cn) since MediaWiki TextExtracts may return mixed script
+      if (finalIntro && (targetLang === 'zh' || targetLang === 'zh-cn')) {
+        const converted = await translateText(finalIntro, 'auto', targetLang);
+        if (converted) finalIntro = converted;
+        if (finalTitle) {
+          const convTitle = await translateText(finalTitle, 'auto', targetLang);
+          if (convTitle) finalTitle = convTitle;
+        }
+      }
+
+      // If target language Wikipedia had no article extract, translate the English Wikipedia extract into targetLang
+      const info = (window.DESC || {})[site.id] || {};
+      const hasStatic = Boolean(getStaticIntro(info, targetLang));
+      if (!finalIntro && !hasStatic && enRes && enRes.intro) {
+        const translatedIntro = await translateText(enRes.intro, 'en', targetLang);
+        if (translatedIntro) finalIntro = translatedIntro;
+      }
+
+      const result = {
+        title: finalTitle,
+        intro: finalIntro,
+        img: finalImg,
+        url: finalUrl
+      };
+      if (result.intro || result.img || result.url) {
+        setCachedWiki(site.id, targetLang, result);
+      }
+      return result;
+    } catch (_) {
+      return null;
+    }
+  })().finally(() => {
+    inflightWiki.delete(k);
+  });
+
+  inflightWiki.set(k, job);
+  return job;
 }
 
-/* ═══════════════════ Country↔Site Mapping ═══════════════════ */
+/* ═══════════════════ Country↔Site Mapping (Multi-Country & Alias Aware) ═══════════════════ */
 let groupsByKey = new Map();
 let keyToFeature = new Map();
 let featureToKeys = new Map();
+let siteKeysMap = new Map();
+let keyFallbackLabels = new Map();
 
 function pip(lng, lat, ring) {
   let inside = false;
@@ -818,38 +1441,48 @@ function featureContains(f, lng, lat) {
 
 function buildMapping() {
   groupsByKey = new Map();
-  for (const s of window.UNESCO) {
-    const k = keyOf(s);
-    if (!groupsByKey.has(k)) groupsByKey.set(k, []);
-    groupsByKey.get(k).push(s);
-  }
-  const feats = window.COUNTRIES.features;
-  const nameSet = f => {
-    const p = f.properties;
-    return [p.NAME_EN, p.NAME, p.NAME_LONG, p.ADMIN, p.SUBUNIT, p.SOVEREIGNT, p.BRK_NAME, p.NAME_CIAWF, p.NAME_ZHT, p.NAME_ZH]
-      .filter(Boolean).map(x => String(x).toLowerCase());
-  };
-  const featNames = feats.map(nameSet);
   keyToFeature = new Map();
   featureToKeys = new Map();
-  for (const [k, sites] of groupsByKey) {
-    const cEn = (sites[0].cEn || '').toLowerCase();
-    const cZh = (sites[0].cZh || '').toLowerCase();
-    let feat = null;
-    for (let i = 0; i < feats.length; i++) {
-      if (featNames[i].includes(cEn) || (cZh && featNames[i].includes(cZh))) { feat = feats[i]; break; }
-    }
-    if (!feat) {
-      for (const s of sites.slice(0, 3)) {
-        feat = feats.find(f => featureContains(f, s.lng, s.lat)) || null;
-        if (feat) break;
+  siteKeysMap = new Map();
+  keyFallbackLabels = new Map();
+
+  const feats = window.COUNTRIES.features;
+  const primaryNames = feats.map(f => {
+    const p = f.properties;
+    return [p.NAME_EN, p.NAME, p.NAME_LONG, p.ADMIN, p.BRK_NAME, p.NAME_CIAWF, p.NAME_ZHT, p.NAME_ZH]
+      .filter(Boolean).map(x => String(x).toLowerCase());
+  });
+
+  for (const s of window.UNESCO) {
+    const parts = rawCountryParts(s);
+    const resolvedKeys = [];
+    for (const part of parts) {
+      const cEn = part.cEn.toLowerCase();
+      const cZh = part.cZh.toLowerCase();
+      let feat = null;
+      for (let i = 0; i < feats.length; i++) {
+        if ((cEn && primaryNames[i].includes(cEn)) || (cZh && primaryNames[i].includes(cZh))) {
+          feat = feats[i];
+          break;
+        }
       }
+      if (!feat && !cEn && !cZh) {
+        feat = feats.find(f => featureContains(f, s.lng, s.lat)) || null;
+      }
+      const canonicalKey = feat
+        ? (feat.properties.NAME_EN || feat.properties.NAME)
+        : (part.cEn || part.cZh || 'Unknown');
+      if (!resolvedKeys.includes(canonicalKey)) resolvedKeys.push(canonicalKey);
+      if (!keyFallbackLabels.has(canonicalKey)) keyFallbackLabels.set(canonicalKey, part);
+      if (feat) {
+        keyToFeature.set(canonicalKey, feat);
+        if (!featureToKeys.has(feat)) featureToKeys.set(feat, []);
+        if (!featureToKeys.get(feat).includes(canonicalKey)) featureToKeys.get(feat).push(canonicalKey);
+      }
+      if (!groupsByKey.has(canonicalKey)) groupsByKey.set(canonicalKey, []);
+      groupsByKey.get(canonicalKey).push(s);
     }
-    if (feat) {
-      keyToFeature.set(k, feat);
-      if (!featureToKeys.has(feat)) featureToKeys.set(feat, []);
-      featureToKeys.get(feat).push(k);
-    }
+    siteKeysMap.set(s.id, resolvedKeys);
   }
 }
 
@@ -862,7 +1495,8 @@ function activeKeys() {
 }
 function isHot(d) {
   if (selected && selected.id === d.id) return true;
-  return activeKeys().has(keyOf(d));
+  const act = activeKeys();
+  return keysOf(d).some(k => act.has(k));
 }
 function pointColorFor(d) {
   if (selected && selected.id === d.id) return '#fff3c4';
@@ -892,8 +1526,141 @@ const panel = document.getElementById('panel');
 function getStaticIntro(info, targetLang) {
   if (!info) return '';
   if (info.i18n && info.i18n[targetLang]) return info.i18n[targetLang];
-  if ((targetLang === 'zh' || targetLang === 'zh-cn') && info.intro) return info.intro;
+  if (targetLang === 'zh' && info.intro) return info.intro;
   return '';
+}
+
+const escHtml = s => String(s || '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+function formatPriceText(raw) {
+  const t = String(raw || '').trim();
+  if (!t) return '';
+  return /^\d+(\.\d+)?$/.test(t) ? `$${t}` : t;
+}
+
+function formatLinkDisplay(url, customLabel) {
+  if (customLabel) return `${escHtml(customLabel)} ↗`;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./i, '');
+    const path = parsed.pathname && parsed.pathname !== '/' ? parsed.pathname.replace(/\/$/, '') : '';
+    const shortText = (host + path).length > 34 ? host : (host + path);
+    return `${escHtml(shortText)} ↗`;
+  } catch (_) {
+    return `${escHtml(url)} ↗`;
+  }
+}
+
+function renderVisitInfo(site, info, u) {
+  const tk = Object.assign({}, info || {}, (window.TICKETS || {})[site.id] || {});
+  let rawP = String(tk.p || tk.price || tk.ticket || '').trim();
+  if (rawP === '資料不完整') rawP = '';
+  let rawN = String(tk.n || tk.notes || '').trim();
+  if (rawN === '資料不完整') rawN = '';
+  if (rawN) rawN = rawN.replace(/。?；資料不完整$/, '（部分資料待查證）。');
+
+  let displayP = '';
+  let displayN = '';
+  let needsTicketTrans = false;
+
+  if (lang === 'zh') {
+    displayP = (tk.i18nPrice && tk.i18nPrice.zh) || rawP;
+    displayN = (tk.i18nNotes && tk.i18nNotes.zh) || rawN;
+  } else {
+    const preP = (tk.i18nPrice && tk.i18nPrice[lang]) || (rawP && EXACT_PHRASE_I18N[rawP] && EXACT_PHRASE_I18N[rawP][lang]) || '';
+    const preN = (tk.i18nNotes && tk.i18nNotes[lang]) || (rawN && EXACT_PHRASE_I18N[rawN] && EXACT_PHRASE_I18N[rawN][lang]) || '';
+    const cachedTk = getCachedTicketTrans(site.id, lang);
+
+    if ((!rawP || preP) && (!rawN || preN)) {
+      displayP = preP;
+      displayN = preN;
+    } else if (cachedTk) {
+      displayP = preP || cachedTk.p || '';
+      displayN = preN || cachedTk.n || '';
+    } else {
+      displayP = preP || (rawP ? offlineLocalizeTicket(rawP, lang) : '');
+      displayN = preN || '';
+      if ((rawP && !preP) || (rawN && !preN)) needsTicketTrans = true;
+    }
+  }
+
+  const priceText = displayP ? formatPriceText(displayP) : '';
+
+  let srcUrls = Array.isArray(tk.s) ? tk.s.slice() : [];
+  const legacySrcUrl = tk.sourceUrl || tk.priceSourceUrl || '';
+  if (!srcUrls.length && legacySrcUrl) srcUrls.push(legacySrcUrl);
+  let rawSrcText = (tk.i18nSource && tk.i18nSource[lang]) || tk.source || tk.priceSource || '';
+  if (!srcUrls.length && /^https?:\/\//i.test(String(rawSrcText).trim())) {
+    srcUrls = String(rawSrcText).split(/\s*(?:;|；|\||\n)\s*/).filter(Boolean);
+    rawSrcText = '';
+  }
+
+  let srcPart = '';
+  if (srcUrls.length === 1) {
+    const label = (rawSrcText && rawSrcText !== '資料不完整') ? escHtml(rawSrcText) : `${escHtml(u.sourceLabel)} ↗`;
+    srcPart = `<span class="visit-src">(<a href="${escHtml(srcUrls[0])}" target="_blank" rel="noopener">${label}</a>)</span>`;
+  } else if (srcUrls.length > 1) {
+    const links = srcUrls.map((url, idx) =>
+      `<a href="${escHtml(url)}" target="_blank" rel="noopener">${idx === 0 ? escHtml(u.sourceLabel) + ' 1' : (idx + 1)} ↗</a>`
+    ).join(' · ');
+    srcPart = `<span class="visit-src">(${links})</span>`;
+  } else if (rawSrcText && rawSrcText !== '資料不完整') {
+    srcPart = `<span class="visit-src">(${escHtml(rawSrcText)})</span>`;
+  }
+
+  let mainPriceHtml;
+  if (rawP && !preOrCachedPriceReady(rawP, tk, site.id, lang) && needsTicketTrans) {
+    mainPriceHtml = `<span class="visit-pending">${escHtml(u.loading)}</span>${srcPart}`;
+  } else if (priceText) {
+    mainPriceHtml = `<span class="visit-price">${escHtml(priceText)}</span>${srcPart}`;
+  } else {
+    mainPriceHtml = `<span class="visit-pending">${escHtml(u.incompleteVal)}</span>${srcPart}`;
+  }
+  const ticketValHtml = `${mainPriceHtml}<div class="visit-disclaimer">${escHtml(u.disclaimer)}</div>`;
+
+  let notesValHtml;
+  if (rawN && !displayN && needsTicketTrans) {
+    notesValHtml = `<span class="visit-pending">${escHtml(u.loading)}</span>`;
+  } else if (displayN) {
+    notesValHtml = `<span class="visit-notes">${escHtml(displayN)}</span>`;
+  } else {
+    notesValHtml = `<span class="visit-pending">${escHtml(u.incompleteVal)}</span>`;
+  }
+
+  let officialUrls = Array.isArray(tk.o) ? tk.o.slice() : [];
+  const legacyOff = String(tk.officialUrl || tk.website || tk.official || '').trim();
+  if (!officialUrls.length && legacyOff && legacyOff !== '資料不完整') {
+    officialUrls = legacyOff.split(/\s*(?:;|；|\||\n)\s*/).filter(Boolean);
+  }
+  const officialValHtml = officialUrls.length
+    ? `<div class="visit-links">` + officialUrls.map(url =>
+        `<a class="visit-link" href="${escHtml(url)}" target="_blank" rel="noopener" title="${escHtml(url)}">${formatLinkDisplay(url, tk.officialLabel)}</a>`
+      ).join('') + `</div>`
+    : `<span class="visit-pending">${escHtml(u.incompleteVal)}</span>`;
+
+  const unescoUrl = String(tk.u || tk.unescoUrl || tk.unesco || `https://whc.unesco.org/en/list/${site.id}`).trim();
+  const unescoValHtml = `<a class="visit-link" href="${escHtml(unescoUrl)}" target="_blank" rel="noopener" title="${escHtml(unescoUrl)}">${formatLinkDisplay(unescoUrl)}</a>`;
+
+  const sep = (lang === 'zh' || lang === 'zh-cn' || lang === 'ja') ? '：' : ': ';
+  return {
+    needsTicketTrans,
+    html:
+      `<div class="visit-info">` +
+        `<div class="visit-row"><span class="visit-label">${escHtml(u.ticketLabel)}${sep}</span><span class="visit-val">${ticketValHtml}</span></div>` +
+        `<div class="visit-row"><span class="visit-label">${escHtml(u.notesLabel)}${sep}</span><span class="visit-val">${notesValHtml}</span></div>` +
+        `<div class="visit-row"><span class="visit-label">${escHtml(u.officialLabel)}${sep}</span><span class="visit-val">${officialValHtml}</span></div>` +
+        `<div class="visit-row"><span class="visit-label">${escHtml(u.unescoLabel)}${sep}</span><span class="visit-val">${unescoValHtml}</span></div>` +
+      `</div>`
+  };
+}
+
+function preOrCachedPriceReady(rawP, tk, siteId, targetLang) {
+  if (targetLang === 'zh') return true;
+  if (tk.i18nPrice && tk.i18nPrice[targetLang]) return true;
+  if (EXACT_PHRASE_I18N[rawP] && EXACT_PHRASE_I18N[rawP][targetLang]) return true;
+  return Boolean(getCachedTicketTrans(siteId, targetLang));
 }
 
 function renderPanel() {
@@ -907,7 +1674,7 @@ function renderPanel() {
       .map(id => (window.UNESCO || []).find(s => s.id === id))
       .filter(Boolean);
     const chipsHtml = featuredSites.map(s =>
-      `<button class="featured-chip" data-id="${s.id}">${siteName(s)}</button>`
+      `<button class="featured-chip" data-id="${s.id}">${escHtml(siteName(s))}</button>`
     ).join('');
 
     panel.innerHTML =
@@ -932,51 +1699,85 @@ function renderPanel() {
   const cached = getCachedWiki(currentSite.id, currentLang);
 
   const staticIntro = getStaticIntro(info, currentLang);
-  const introText = (cached && cached.intro) || staticIntro;
+  const introText = staticIntro || (cached && cached.intro) || '';
   const imgUrl = info.img || (cached && cached.img) || '';
   const wikiUrl = (cached && cached.url) || '';
   const needsFetch = !cached;
 
-  const sub = siteSubName(currentSite);
-  const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(siteName(currentSite) + u.ytKw);
+  const localizedWikiTitle = (cached && cached.title) || '';
+  let headingName = siteName(currentSite);
+  if (currentLang !== 'en') {
+    if (isZh()) {
+      if (currentLang === 'zh-cn' && localizedWikiTitle) headingName = localizedWikiTitle;
+      else if (!currentSite.zh && !ZH_NAMES[currentSite.id] && localizedWikiTitle) headingName = localizedWikiTitle;
+    } else if (localizedWikiTitle) {
+      headingName = localizedWikiTitle;
+    }
+  }
+  const altCandidate = isZh() ? currentSite.en : (currentSite.en || currentSite.zh);
+  const sub = (altCandidate && altCandidate !== headingName) ? altCandidate : '';
+
+  const search = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(headingName + u.ytKw);
   const embed = info.yt
     ? `<iframe class="yt" src="https://www.youtube.com/embed/${info.yt}" allowfullscreen loading="lazy"></iframe>` : '';
 
   const mediaContent = imgUrl
-    ? `<img class="site-img" src="${imgUrl}" alt="${siteName(currentSite)}" onerror="this.outerHTML='<div class=\\'noimg\\'>${u.noimg}</div>'">`
+    ? `<img class="site-img" src="${escHtml(imgUrl)}" alt="${escHtml(headingName)}" data-noimg="${escHtml(u.noimg)}" onerror="const d=document.createElement('div');d.className='noimg';d.textContent=this.dataset.noimg;this.replaceWith(d);">`
     : needsFetch
-      ? `<div class="noimg shimmer">${u.loading}</div>`
-      : `<div class="noimg">${u.noimg}</div>`;
+      ? `<div class="noimg shimmer">${escHtml(u.loading)}</div>`
+      : `<div class="noimg">${escHtml(u.noimg)}</div>`;
 
   const descBodyHtml = introText
-    ? `<div class="desc-b">${introText}</div>`
+    ? `<div class="desc-b">${escHtml(introText)}</div>`
     : needsFetch
-      ? `<div class="desc-b desc-loading">${u.loading}</div>`
-      : `<div class="desc-b">${u.descFallback(siteName(currentSite), siteCountry(currentSite))}</div>`;
+      ? `<div class="desc-b desc-loading">${escHtml(u.loading)}</div>`
+      : `<div class="desc-b">${escHtml(u.descFallback(headingName, siteCountry(currentSite)))}</div>`;
+
+  const visitBlock = renderVisitInfo(currentSite, info, u);
 
   panel.innerHTML =
     `<div class="site-header">` +
-      `<h2 class="name">${siteName(currentSite)}</h2>` +
-      (sub ? `<div class="subname">${sub}</div>` : '') +
-      `<div class="meta-pill">${siteCountry(currentSite)} · #${currentSite.id} · ${fmtCoord(currentSite.lat, currentSite.lng)}</div>` +
+      `<button class="close-btn" id="close-site-btn" type="button" aria-label="Close">×</button>` +
+      `<h2 class="name">${escHtml(headingName)}</h2>` +
+      (sub ? `<div class="subname">${escHtml(sub)}</div>` : '') +
+      `<div class="meta-pill">${escHtml(siteCountry(currentSite))} · #${currentSite.id} · ${fmtCoord(currentSite.lat, currentSite.lng)}</div>` +
     `</div>` +
     `<div class="media-wrap">${mediaContent}</div>` +
     `<div class="desc">` +
       `<div class="desc-head">` +
-        `<div class="desc-t">${u.descTitle}</div>` +
-        (wikiUrl ? `<a class="wiki-src" href="${wikiUrl}" target="_blank" rel="noopener">${u.wikiLink}</a>` : '') +
+        `<div class="desc-t">${escHtml(u.descTitle)}</div>` +
+        (wikiUrl ? `<a class="wiki-src" href="${escHtml(wikiUrl)}" target="_blank" rel="noopener">${escHtml(u.wikiLink)}</a>` : '') +
       `</div>` +
       descBodyHtml +
     `</div>` +
+    visitBlock.html +
     embed +
-    `<a class="ytlink" href="${search}" target="_blank" rel="noopener">▶ ${u.videos}</a>`;
+    `<a class="ytlink" href="${search}" target="_blank" rel="noopener">▶ ${escHtml(u.videos)}</a>`;
+
+  const closeBtn = document.getElementById('close-site-btn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      selected = null;
+      clearBeacon();
+      renderPanel();
+      renderList();
+      refreshGlobe();
+    });
+  }
 
   if (needsFetch) {
     fetchSiteDetails(currentSite, currentLang).then(res => {
       if (selected !== currentSite || lang !== currentLang) return;
       if (!res) {
-        setCachedWiki(currentSite.id, currentLang, { intro: '', img: '', url: '' });
+        setCachedWiki(currentSite.id, currentLang, { title: '', intro: '', img: '', url: '' });
       }
+      renderPanel();
+    });
+  }
+
+  if (visitBlock.needsTicketTrans) {
+    ensureTicketTranslated(currentSite, info, currentLang).then(() => {
+      if (selected !== currentSite || lang !== currentLang) return;
       renderPanel();
     });
   }
@@ -994,20 +1795,22 @@ function renderList() {
 
   const groupMap = new Map();
   for (const s of data) {
-    const k = keyOf(s);
+    const ks = keysOf(s);
     if (q) {
       const localC = siteCountry(s);
       const hay = `${s.en || ''} ${s.zh || ''} ${s.cEn || ''} ${s.cZh || ''} ${localC || ''}`.toLowerCase();
       if (!hay.includes(q)) continue;
     }
-    if (!groupMap.has(k)) groupMap.set(k, []);
-    groupMap.get(k).push(s);
+    for (const k of ks) {
+      if (!groupMap.has(k)) groupMap.set(k, []);
+      groupMap.get(k).push(s);
+    }
   }
 
   const active = activeKeys();
   const entries = [...groupMap.entries()].map(([k, sites]) => ({
     key: k,
-    name: siteCountry(sites[0]),
+    name: countryLabelForKey(k),
     sites,
     expanded: q ? true : !!expanded[k],
     isActive: active.has(k),
@@ -1028,7 +1831,7 @@ function renderList() {
     }
     head.innerHTML =
       `<span class="chevron">${g.expanded ? '▾' : '▸'}</span>` +
-      `<span class="g-name">${g.name}</span>` +
+      `<span class="g-name">${escHtml(g.name)}</span>` +
       `<span class="g-count">${g.sites.length}</span>`;
     head.addEventListener('click', () => {
       expanded[g.key] = !g.expanded;
@@ -1053,7 +1856,7 @@ function renderList() {
         item.className = 'site-item';
         const isSel = selected && selected.id === s.id;
         if (isSel) item.classList.add('active');
-        item.innerHTML = `<span class="dot"></span><span>${siteName(s)}</span>`;
+        item.innerHTML = `<span class="dot"></span><span>${escHtml(siteName(s))}</span>`;
         item.addEventListener('click', () => selectSite(s));
         sitesDiv.appendChild(item);
       }
@@ -1090,11 +1893,17 @@ function triggerBeacon(d) {
   world.htmlElementsData([d]);
 }
 
+function clearBeacon() {
+  if (!world) return;
+  world.ringsData([]);
+  world.pathsData([]);
+  world.htmlElementsData([]);
+}
+
 /* ═══════════════════ Select Site ═══════════════════ */
 function selectSite(d) {
   selected = d;
-  const k = keyOf(d);
-  expanded[k] = true;
+  for (const k of keysOf(d)) expanded[k] = true;
   renderPanel();
   renderList();
   refreshGlobe();
@@ -1164,7 +1973,7 @@ function initGlobe() {
     .polygonAltitude(0.005)
     .polygonSideColor(() => 'rgba(0,0,0,0)')
     .polygonStrokeColor(() => hexToRgba(highlightColor, 0.42))
-    .polygonLabel(f => `<div style="background:rgba(16,15,13,0.9);border:1px solid rgba(212,175,55,0.5);padding:4px 10px;border-radius:6px;font-family:serif;color:#f5f0e6;">${countryName(f)}</div>`)
+    .polygonLabel(f => `<div style="background:rgba(16,15,13,0.9);border:1px solid rgba(212,175,55,0.5);padding:4px 10px;border-radius:6px;font-family:serif;color:#f5f0e6;">${escHtml(countryName(f))}</div>`)
     .polygonsTransitionDuration(220)
     .onPolygonHover(f => {
       hoverFeature = f || null;
@@ -1174,7 +1983,7 @@ function initGlobe() {
     })
     .pointsData(UNESCO)
     .pointLat('lat').pointLng('lng')
-    .pointLabel(d => `<div style="background:rgba(16,15,13,0.92);border:1px solid rgba(212,175,55,0.55);padding:5px 10px;border-radius:6px;color:#f5f0e6;font-size:12.5px;"><b>${siteName(d)}</b><div style="font-size:11px;color:#b5aa98;">${siteCountry(d)}</div></div>`)
+    .pointLabel(d => `<div style="background:rgba(16,15,13,0.92);border:1px solid rgba(212,175,55,0.55);padding:5px 10px;border-radius:6px;color:#f5f0e6;font-size:12.5px;"><b>${escHtml(siteName(d))}</b><div style="font-size:11px;color:#b5aa98;">${escHtml(siteCountry(d))}</div></div>`)
     .onPointClick(d => selectSite(d))
     .ringsData([])
     .ringLat('lat').ringLng('lng')

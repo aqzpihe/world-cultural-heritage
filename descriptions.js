@@ -1,6 +1,6 @@
 window.DESC = {
   "252": {
-    "intro": "泰姬瑪哈陵位於印度阿格拉，是蒙兀兒皇帝沙賈汗為紀念愛妃慕塔芝·瑪哈於 17 世紀所建的白色大理石陵墓，融合波斯、伊斯蘭與印度建築藝術，以完美對稱與精緻寶石鑲嵌聞名於世，1983 年列入世界文化遺產。",
+    "intro": "泰姬瑪哈陵是蒙兀兒皇帝沙賈汗為愛妃所建的白色大理石陵墓，1983 年列入世界遺產。",
     "i18n": {
       "zh": "泰姬瑪哈陵位於印度阿格拉，是蒙兀兒皇帝沙賈汗為紀念愛妃慕塔芝·瑪哈於 17 世紀所建的白色大理石陵墓，融合波斯、伊斯蘭與印度建築藝術，以完美對稱與精緻寶石鑲嵌聞名於世，1983 年列入世界文化遺產。",
       "zh-cn": "泰姬陵位于印度阿格拉，是莫卧儿皇帝沙贾汗为纪念爱妃慕塔芝·玛哈于 17 世纪所建的白色大理石陵墓，融合波斯、伊斯兰与印度建筑艺术，以完美对称与精致宝石镶嵌闻名于世，1983 年列入世界文化遗产。",
@@ -17,6 +17,40 @@ window.DESC = {
       "hi": "आगरा में स्थित ताजमहल 17वीं शताब्दी में मुग़ल सम्राट शाहजहाँ द्वारा अपनी प्रिय बेगम मुमताज़ महल की स्मृति में बनवाया गया श्वेत संगमरमर का मकबरा है, जो अपनी अद्भुत सममिति और स्थापत्य कला के लिए विश्व प्रसिद्ध है।",
       "th": "ทัชมาฮาล ตั้งอยู่ในเมืองอัครา ประเทศอินเดีย เป็นสุสานหินอ่อนสีขาวที่จักรพรรดิชาห์ชะฮันแห่งจักรวรรดิโมกุลสร้างขึ้นในศตวรรษที่ 17 เพื่อรำลึกถึงพระมเหสีมุมตัซ มาฮาล โดดเด่นด้วยความสมมาตรและศิลปะอินโด-อิสลามอันวิจิตร",
       "vi": "Taj Mahal tại Agra, Ấn Độ là lăng mộ bằng đá cẩm thạch trắng do Hoàng đế Mughal Shah Jahan xây dựng vào thế kỷ 17 để tưởng nhớ hoàng hậu Mumtaz Mahal, nổi tiếng toàn cầu nhờ sự đối xứng hoàn mỹ."
+    },
+    "i18nPrice": {
+      "zh": "INR 1,100（一般外籍成人）",
+      "zh-cn": "INR 1,100（一般外籍成人）",
+      "en": "INR 1,100 (Foreign Adult)",
+      "ja": "INR 1,100（外国人大人）",
+      "ko": "INR 1,100 (외국인 성인)",
+      "fr": "1 100 INR (adulte étranger)",
+      "es": "INR 1.100 (adulto extranjero)",
+      "de": "1.100 INR (ausländische Erwachsene)",
+      "it": "INR 1.100 (adulti stranieri)",
+      "pt": "INR 1.100 (adulto estrangeiro)",
+      "ru": "1 100 INR (иностранный взрослый)",
+      "ar": "1,100 روبية هندية (للبالغين الأجانب)",
+      "hi": "INR 1,100 (विदेशी वयस्क)",
+      "th": "INR 1,100 (ผู้ใหญ่ชาวต่างชาติ)",
+      "vi": "INR 1.100 (người lớn nước ngoài)"
+    },
+    "i18nNotes": {
+      "zh": "主陵墓另加 INR 200；週五休館，未滿15歲免費，須攜帶身分證明。",
+      "zh-cn": "主陵墓另加 INR 200；周五闭馆，未满15岁免费，须携带身份证明。",
+      "en": "Additional INR 200 for main mausoleum; closed on Fridays, free under age 15, ID required.",
+      "ja": "主霊廟は別途 INR 200。金曜休館、15歳未満無料（身分証の携帯が必要）。",
+      "ko": "주 영묘 입장 시 INR 200 추가. 금요일 휴관, 15세 미만 무료, 신분증 지참 필수.",
+      "fr": "Supplément de 200 INR pour le mausolée principal ; fermé le vendredi, gratuit pour les moins de 15 ans, pièce d'identité requise.",
+      "es": "Suplemento de INR 200 para el mausoleo principal; cerrado los viernes, gratis menores de 15 años, se requiere identificación.",
+      "de": "200 INR Aufpreis für das Hauptmausoleum; freitags geschlossen, unter 15 Jahren frei, Ausweis erforderlich.",
+      "it": "Supplemento di INR 200 per il mausoleo principale; chiuso il venerdì, gratuito sotto i 15 anni, documento richiesto.",
+      "pt": "Adicional de INR 200 para o mausoléu principal; fechado às sextas-feiras, gratuito para menores de 15 anos, documento obrigatório.",
+      "ru": "Доплата 200 INR за главный мавзолей; закрыт по пятницам, до 15 лет бесплатно, требуется удостоверение личности.",
+      "ar": "يُضاف 200 روبية للضريح الرئيسي؛ مغلق يوم الجمعة، مجاني لمن هم دون 15 عاماً، يلزم إحضار إثبات الهوية.",
+      "hi": "मुख्य मकबरे के लिए INR 200 अतिरिक्त; शुक्रवार को बंद, 15 वर्ष से कम आयु के लिए निःशुल्क, पहचान पत्र आवश्यक।",
+      "th": "เข้าชมสุสานหลักเพิ่ม INR 200 ปิดวันศุกร์ อายุต่ำกว่า 15 ปีเข้าฟรี ต้องแสดงบัตรประจำตัว",
+      "vi": "Phụ thu INR 200 vào lăng chính; đóng cửa thứ Sáu, miễn phí dưới 15 tuổi, cần mang giấy tờ tùy thân."
     }
   },
   "274": {
@@ -37,6 +71,40 @@ window.DESC = {
       "hi": "पेरू के एंडीज़ पर्वतों में 2,430 मीटर की ऊँचाई पर स्थित माचू पिच्चू 15वीं शताब्दी के इंका साम्राज्य का सबसे प्रसिद्ध गढ़ है, जो अपनी बिना गारे की पत्थर की चिनाई और सीढ़ीदार खेतों के लिए प्रसिद्ध है।",
       "th": "มาชูปิกชู ตั้งอยู่บนสันเขาแอนดีสที่ความสูง 2,430 เมตรในประเทศเปรู เป็นเมืองป้อมปราการแห่งจักรวรรดิอินคาในศตวรรษที่ 15 ที่โดดเด่นด้วยการก่อหินโดยไม่ใช้ปูนและนาขั้นบันไดท่ามกลางป่าเมฆ",
       "vi": "Nằm ở độ cao 2.430 mét trên dãy Andes của Peru, Machu Picchu là thành cổ tiêu biểu nhất thế kỷ 15 của Đế chế Inca, nổi tiếng với kỹ thuật ghép đá không vữa và ruộng bậc thang hùng vĩ."
+    },
+    "i18nPrice": {
+      "zh": "依路線及日期；金額待查",
+      "zh-cn": "依路线及日期；金额待查",
+      "en": "Varies by circuit & date (check official portal)",
+      "ja": "ルート・日程により異なる（要公式確認）",
+      "ko": "코스 및 날짜별 상이 (공식 예매처 확인)",
+      "fr": "Variable selon le circuit et la date (voir portail officiel)",
+      "es": "Varía según circuito y fecha (consultar portal oficial)",
+      "de": "Je nach Route und Datum unterschiedlich (siehe offizielles Portal)",
+      "it": "Varia in base al circuito e alla data (vedi portale ufficiale)",
+      "pt": "Varia conforme circuito e data (consultar portal oficial)",
+      "ru": "Зависит от маршрута и даты (уточняйте на официальном портале)",
+      "ar": "تختلف حسب المسار والتاريخ (يُرجى مراجعة المنصة الرسمية)",
+      "hi": "मार्ग और तिथि के अनुसार भिन्न (आधिकारिक पोर्टल देखें)",
+      "th": "ขึ้นอยู่กับเส้นทางและวันที่เข้าชม (ตรวจสอบบนเว็บไซต์ทางการ)",
+      "vi": "Tùy theo tuyến tham quan và ngày (xem cổng bán vé chính thức)"
+    },
+    "i18nNotes": {
+      "zh": "須選定參觀路線及日期，名額以文化部官方售票平台為準（部分資料待查證）。",
+      "zh-cn": "须选定参观路线及日期，名额以文化部官方售票平台为准（部分资料待查证）。",
+      "en": "Visitors must book a specific circuit and date in advance; daily quotas follow the Ministry of Culture ticketing platform.",
+      "ja": "事前に見学ルートと日時の指定予約が必要。定員は文化省公式チケットサイトに準じます。",
+      "ko": "방문 코스와 날짜를 사전 지정해야 하며, 일일 정원은 문화부 공식 예매 플랫폼 기준입니다.",
+      "fr": "Réservation préalable obligatoire d'un circuit et d'un créneau sur la billetterie officielle du ministère de la Culture.",
+      "es": "Se debe seleccionar circuito y fecha con antelación; cupos sujetos a la plataforma oficial del Ministerio de Cultura.",
+      "de": "Route und Datum müssen vorab gewählt werden; Kontingente richten sich nach der offiziellen Plattform des Kulturministeriums.",
+      "it": "È necessario prenotare circuito e data in anticipo; disponibilità secondo la piattaforma ufficiale del Ministero della Cultura.",
+      "pt": "É necessário selecionar circuito e data com antecedência; vagas conforme a plataforma oficial do Ministério da Cultura.",
+      "ru": "Необходимо заранее выбрать маршрут и дату; квоты определяются официальной платформой Министерства культуры.",
+      "ar": "يجب تحديد مسار وتاريخ الزيارة مسبقاً؛ تخضع الحصص لمنصة التذاكر الرسمية التابعة لوزارة الثقافة.",
+      "hi": "भ्रमण मार्ग और तिथि का पूर्व चयन आवश्यक है; कोटा संस्कृति मंत्रालय के आधिकारिक टिकट पोर्टल के अनुसार।",
+      "th": "ต้องเลือกเส้นทางและวันที่ล่วงหน้า โควตาเป็นไปตามแพลตฟอร์มจำหน่ายตั๋วของกระทรวงวัฒนธรรม",
+      "vi": "Phải chọn trước tuyến và ngày tham quan; số lượng vé theo cổng bán vé chính thức của Bộ Văn hóa."
     }
   },
   "404": {
@@ -57,6 +125,40 @@ window.DESC = {
       "hi": "एथेंस की चट्टानी पहाड़ी पर स्थित एक्रोपोलिस और उसका पार्थेनन मंदिर ईसा पूर्व 5वीं शताब्दी में निर्मित प्राचीन यूनानी वास्तुकला, कला और लोकतंत्र का सर्वोच्च प्रतीक है।",
       "th": "อะโครโพลิสแห่งเอเธนส์ ตั้งตระหง่านเหนือเนินหินใจกลางกรุงเอเธนส์ โดยมีวิหารพาร์เธนอนเป็นศูนย์กลาง สร้างขึ้นในศตวรรษที่ 5 ก่อนคริสตกาล อันเป็นสัญลักษณ์สูงสุดของสถาปัตยกรรมกรีกคลาสสิก",
       "vi": "Tọa lạc trên ngọn đồi đá giữa lòng Athens, thành cổ Acropolis với đền Parthenon được xây dựng vào thế kỷ 5 TCN là biểu tượng tối cao của kiến trúc và nền văn minh Hy Lạp cổ đại."
+    },
+    "i18nPrice": {
+      "zh": "EUR 30（全票）；15（優惠票）",
+      "zh-cn": "EUR 30（全票）；15（优惠票）",
+      "en": "EUR 30 (Standard); EUR 15 (Reduced)",
+      "ja": "EUR 30（一般）；EUR 15（割引）",
+      "ko": "EUR 30 (일반); EUR 15 (할인)",
+      "fr": "30 EUR (plein tarif) ; 15 EUR (tarif réduit)",
+      "es": "EUR 30 (general); EUR 15 (reducida)",
+      "de": "30 EUR (regulär); 15 EUR (ermäßigt)",
+      "it": "EUR 30 (intero); EUR 15 (ridotto)",
+      "pt": "EUR 30 (inteira); EUR 15 (meia/reduzida)",
+      "ru": "30 EUR (полный); 15 EUR (льготный)",
+      "ar": "30 يورو (تذكرة كاملة)؛ 15 يورو (مخفضة)",
+      "hi": "EUR 30 (सामान्य); EUR 15 (रियायती)",
+      "th": "EUR 30 (บัตรปกติ); EUR 15 (บัตรลดราคา)",
+      "vi": "EUR 30 (vé thường); EUR 15 (vé ưu đãi)"
+    },
+    "i18nNotes": {
+      "zh": "可透過官方平台購票；部分指定日期免費，留意季節開放時間。",
+      "zh-cn": "可通过官方平台购票；部分指定日期免费，留意季节开放时间。",
+      "en": "Tickets available via the official booking portal; free entry on designated dates, check seasonal opening hours.",
+      "ja": "公式プラットフォームで予約可能。特定日は入場無料。季節ごとの開館時間にご注意ください。",
+      "ko": "공식 플랫폼에서 예매 가능. 일부 지정일 무료 입장, 계절별 운영 시간을 확인하세요.",
+      "fr": "Billets disponibles sur la plateforme officielle ; entrée gratuite certains jours désignés, horaires variables selon la saison.",
+      "es": "Entradas disponibles en la plataforma oficial; acceso gratuito en fechas seleccionadas, consulte horarios de temporada.",
+      "de": "Tickets über das offizielle Portal erhältlich; an bestimmten Tagen freier Eintritt, saisonale Öffnungszeiten beachten.",
+      "it": "Biglietti acquistabili sul portale ufficiale; ingresso gratuito in date selezionate, verificare gli orari stagionali.",
+      "pt": "Ingressos disponíveis na plataforma oficial; entrada gratuita em datas específicas, verifique os horários sazonais.",
+      "ru": "Билеты доступны на официальном портале; в отдельные дни вход бесплатный, учитывайте сезонные часы работы.",
+      "ar": "تتوفر التذاكر عبر المنصة الرسمية؛ الدخول مجاني في أيام محددة، يُرجى مراعاة مواعيد العمل الموسمية.",
+      "hi": "आधिकारिक पोर्टल से टिकट उपलब्ध; कुछ निर्धारित दिनों में निःशुल्क प्रवेश, मौसमी समय की जाँच करें।",
+      "th": "ซื้อตั๋วผ่านแพลตฟอร์มทางการได้ เข้าฟรีในบางวันที่กำหนด โปรดตรวจสอบเวลาเปิดทำการตามฤดูกาล",
+      "vi": "Có thể mua vé qua cổng chính thức; miễn phí vào một số ngày quy định, lưu ý giờ mở cửa theo mùa."
     }
   },
   "438": {
@@ -77,6 +179,40 @@ window.DESC = {
       "hi": "उत्तरी चीन के पर्वतों और मैदानों में हज़ारों किलोमीटर तक फैली चीन की विशाल दीवार मानव इतिहास की सबसे भव्य सैन्य रक्षा प्रणाली और स्थापत्य चमत्कार है।",
       "th": "กำแพงเมืองจีน ทอดยาวหลายพันกิโลเมตรผ่านเทือกเขาและทุ่งหญ้าทางตอนเหนือของจีน สร้างต่อเนื่องหลายราชวงศ์จนเป็นสิ่งก่อสร้างเพื่อการป้องกันทางทหารที่ยิ่งใหญ่ที่สุดในประวัติศาสตร์มนุษยชาติ",
       "vi": "Trải dài hàng nghìn cây số qua núi đồi và thảo nguyên miền Bắc Trung Quốc, Vạn Lý Trường Thành là công trình phòng thủ quân sự vĩ đại nhất trong lịch sử nhân loại."
+    },
+    "i18nPrice": {
+      "zh": "分景點收費；金額待查",
+      "zh-cn": "分景点收费；金额待查",
+      "en": "Charged per section (fees vary by scenic area)",
+      "ja": "区間ごとに個別料金（各景区により異なる）",
+      "ko": "구간별 개별 요금 부과 (구간별 상이)",
+      "fr": "Tarification par section (montant selon le secteur visité)",
+      "es": "Tarifa por tramo o sector (según la sección visitada)",
+      "de": "Gebühren je nach Mauerabschnitt unterschiedlich",
+      "it": "Tariffe separate per ciascun tratto o settore",
+      "pt": "Cobrança por trecho/setor (valores variam por seção)",
+      "ru": "Оплата по отдельным участкам (зависит от сектора)",
+      "ar": "تُحدد الرسوم حسب كل قطاع أو موقع على حدة",
+      "hi": "प्रत्येक खंड के अनुसार अलग शुल्क",
+      "th": "เก็บค่าเข้าชมแยกตามแต่ละด่าน/ช่วงกำแพง",
+      "vi": "Thu vé riêng theo từng đoạn tường thành"
+    },
+    "i18nNotes": {
+      "zh": "長城各段獨立管理，須依實際參觀區段查詢票價與預約。官網為北京官方售票資訊（部分資料待查證）。",
+      "zh-cn": "长城各段独立管理，须依实际参观区段查询票价与预约。官网为北京官方售票信息（部分资料待查证）。",
+      "en": "Sections of the Great Wall are managed independently; check admission fees and reservations for your specific section (link points to Beijing official ticketing info).",
+      "ja": "万里の長城は区間ごとに個別管理されているため、訪問区間の料金・予約情報を事前にご確認ください。",
+      "ko": "만리장성은 구간별로 독립 운영되므로 방문할 구간의 요금 및 예약 규정을 개별 확인해야 합니다.",
+      "fr": "Chaque section de la Grande Muraille est gérée indépendamment ; vérifiez les tarifs et réservations selon le tronçon choisi.",
+      "es": "Cada tramo de la Gran Muralla se gestiona de forma independiente; consulte tarifas y reservas según el sector a visitar.",
+      "de": "Die Abschnitte der Großen Mauer werden separat verwaltet; bitte Preise und Reservierungen für den jeweiligen Abschnitt prüfen.",
+      "it": "I diversi tratti della Grande Muraglia sono gestiti separatamente; verificare tariffe e prenotazioni per la sezione scelta.",
+      "pt": "Os trechos da Grande Muralha são administrados separadamente; consulte tarifas e reservas para a seção desejada.",
+      "ru": "Участки Великой стены управляются отдельно; уточняйте цены и бронирование для выбранного сектора.",
+      "ar": "تُدار قطاعات سور الصين العظيم بشكل مستقل؛ يُرجى مراجعة الأسعار والحجز للقطاع المراد زيارته.",
+      "hi": "विशाल दीवार के विभिन्न खंड अलग-अलग प्रबंधित होते हैं; अपनी यात्रा के खंड के अनुसार टिकट और बुकिंग देखें।",
+      "th": "กำแพงเมืองจีนแต่ละด่านบริหารแยกกัน โปรดตรวจสอบราคาและการจองตามด่านที่จะเดินทางไป",
+      "vi": "Mỗi đoạn Vạn Lý Trường Thành được quản lý riêng; vui lòng tra cứu giá vé và đặt chỗ theo đoạn dự định tham quan."
     }
   },
   "394": {
@@ -97,6 +233,40 @@ window.DESC = {
       "hi": "उत्तर-पूर्वी इटली के लैगून में 118 छोटे द्वीपों पर नहरों और पुलों से जुड़ा वेनिस मध्ययुगीन समुद्री शक्ति और पुनर्जागरण कला का अद्वितीय स्थापत्य रत्न है।",
       "th": "เวนิสและลากูน สร้างขึ้นบนเกาะเล็กๆ 118 เกาะที่เชื่อมต่อกันด้วยลำคลองและสะพานทางตะวันออกเฉียงเหนือของอิตาลี อดีตมหาอำนาจทางทะเลและศูนย์กลางศิลปะเรอเนซองส์อันงดงาม",
       "vi": "Được xây dựng trên 118 hòn đảo nhỏ nối liền bằng kênh đào và những cây cầu, Venice cùng đầm phá của mình là kiệt tác kiến trúc và nghệ thuật thời Phục hưng độc nhất vô nhị."
+    },
+    "i18nPrice": {
+      "zh": "EUR 35（聖馬可廣場博物館成人聯票）；提前至少30天官網購票 EUR 30",
+      "zh-cn": "EUR 35（圣马可广场博物馆成人联票）；提前至少30天官网购票 EUR 30",
+      "en": "EUR 35 (St. Mark's Square Museums Pass); EUR 30 if booked 30+ days ahead",
+      "ja": "EUR 35（サン・マルコ広場博物館共通券）；30日前までのオンライン予約で EUR 30",
+      "ko": "EUR 35 (산마르코 광장 박물관 통합권); 30일 전 온라인 예매 시 EUR 30",
+      "fr": "35 EUR (Pass Musées Place Saint-Marc) ; 30 EUR en réservant 30 jours à l'avance",
+      "es": "EUR 35 (Pase Museos Plaza de San Marcos); EUR 30 comprando con 30+ días de antelación",
+      "de": "35 EUR (Museums-Pass Markusplatz); 30 EUR bei Online-Buchung mind. 30 Tage im Voraus",
+      "it": "EUR 35 (Musei di Piazza San Marco intero); EUR 30 con acquisto online almeno 30 giorni prima",
+      "pt": "EUR 35 (Passe Museus da Praça de São Marcos); EUR 30 comprando 30+ dias antes",
+      "ru": "35 EUR (единый билет музеев площади Сан-Марко); 30 EUR при покупке за 30+ дней",
+      "ar": "35 يورو (تذكرة متاحف ساحة سان ماركو)؛ 30 يورو عند الحجز قبل 30 يوماً",
+      "hi": "EUR 35 (सेंट मार्क स्क्वायर संग्रहालय पास); 30+ दिन पहले ऑनलाइन बुकिंग पर EUR 30",
+      "th": "EUR 35 (บัตรรวมพิพิธภัณฑ์จัตุรัสซานมาร์โก); จองล่วงหน้า 30 วันขึ้นไป EUR 30",
+      "vi": "EUR 35 (vé liên tuyến Bảo tàng Quảng trường San Marco); đặt trước 30 ngày còn EUR 30"
+    },
+    "i18nNotes": {
+      "zh": "僅總督宮及指定廣場博物館，不含威尼斯城市整體訪問費。",
+      "zh-cn": "仅总督宫及指定广场博物馆，不含威尼斯城市整体访问费。",
+      "en": "Covers Doge's Palace and designated St. Mark's Square museums only; excludes the Venice city access fee.",
+      "ja": "ドゥカーレ宮殿および指定広場博物館のみ対象。ヴェネツィア都市入場料は含まれません。",
+      "ko": "두칼레 궁전 및 지정 광장 박물관 전용이며, 베네치아 도시 입장료는 별도입니다.",
+      "fr": "Valable uniquement pour le Palais des Doges et les musées désignés de la place ; hors taxe d'accès à la ville de Venise.",
+      "es": "Incluye solo el Palacio Ducal y museos designados de la plaza; no incluye la tasa de acceso a Venecia.",
+      "de": "Gilt nur für den Dogenpalast und ausgewählte Museen am Markusplatz; ohne Eintrittsgebühr der Stadt Venedig.",
+      "it": "Valido solo per Palazzo Ducale e i musei civici di Piazza San Marco; escluso il contributo d'accesso alla città.",
+      "pt": "Inclui apenas o Palácio Ducal e museus designados da praça; não inclui a taxa de acesso à cidade de Veneza.",
+      "ru": "Только Дворец дожей и музеи площади Сан-Марко; туристический сбор за въезд в Венецию не включён.",
+      "ar": "يشمل قصر دوجي ومتاحف محددة في الساحة فقط، ولا يشمل رسوم دخول مدينة البندقية.",
+      "hi": "केवल डोज पैलेस और निर्धारित स्क्वायर संग्रहालयों के लिए; वेनिस शहर प्रवेश शुल्क शामिल नहीं है।",
+      "th": "เฉพาะพระราชวังดอจและพิพิธภัณฑ์ที่กำหนดในจัตุรัส ไม่รวมค่าธรรมเนียมเข้าเมืองเวนิส",
+      "vi": "Chỉ bao gồm Dinh Tổng trấn và các bảo tàng chỉ định tại quảng trường; chưa gồm phí vào thành phố Venice."
     }
   },
   "326": {
@@ -117,6 +287,40 @@ window.DESC = {
       "hi": "दक्षिणी जॉर्डन की घाटियों में बसा पेत्रा प्राचीन नबातियन साम्राज्य की राजधानी था, जो गुलाबी बलुआ पत्थर की चट्टानों में तराशे गए भव्य मंदिरों और जल प्रणाली के लिए प्रसिद्ध है।",
       "th": "เปตรา ตั้งอยู่ในหุบเขาทางตอนใต้ของจอร์แดน อดีตเมืองหลวงของอาณาจักรแนบาเทียที่มีชื่อเสียงจากสถาปัตยกรรมสกัดหน้าผาหินทรายสีชมพูอย่างมหาวิหารอัลคาซเนห์และระบบชลประทานโบราณ",
       "vi": "Ẩn mình giữa những hẻm núi đá phía nam Jordan, Petra từng là kinh đô rực rỡ của Vương quốc Nabataea, nổi tiếng với các mặt tiền đền đài chạm khắc trực tiếp vào vách đá sa thạch hồng."
+    },
+    "i18nPrice": {
+      "zh": "JOD 50／55／60（1／2／3日）；90（未住宿）",
+      "zh-cn": "JOD 50／55／60（1／2／3日）；90（未住宿）",
+      "en": "JOD 50 / 55 / 60 (1 / 2 / 3-day stay); JOD 90 (non-overnight visitor)",
+      "ja": "JOD 50 / 55 / 60（1 / 2 / 3日券・宿泊者）；JOD 90（日帰り訪問者）",
+      "ko": "JOD 50 / 55 / 60 (1 / 2 / 3일권, 숙박객); JOD 90 (무숙박 당일 방문)",
+      "fr": "50 / 55 / 60 JOD (1 / 2 / 3 jours avec nuitée) ; 90 JOD (sans nuitée en Jordanie)",
+      "es": "JOD 50 / 55 / 60 (1 / 2 / 3 días con pernocta); JOD 90 (sin pernocta)",
+      "de": "50 / 55 / 60 JOD (1 / 2 / 3 Tage mit Übernachtung); 90 JOD (Tagesgäste ohne Übernachtung)",
+      "it": "JOD 50 / 55 / 60 (1 / 2 / 3 giorni con pernottamento); JOD 90 (senza pernottamento)",
+      "pt": "JOD 50 / 55 / 60 (1 / 2 / 3 dias com pernoite); JOD 90 (sem pernoite)",
+      "ru": "50 / 55 / 60 JOD (1 / 2 / 3 дня при проживании); 90 JOD (без ночёвки в Иордании)",
+      "ar": "50 / 55 / 60 ديناراً أردنياً (1 / 2 / 3 أيام للمقيمين)؛ 90 ديناراً (لغير المقيمين)",
+      "hi": "JOD 50 / 55 / 60 (1 / 2 / 3 दिन ठहरने पर); JOD 90 (बिना रात्रि प्रवास)",
+      "th": "JOD 50 / 55 / 60 (ตั๋ว 1 / 2 / 3 วันสำหรับผู้พักค้างคืน); JOD 90 (ไม่พักค้างคืน)",
+      "vi": "JOD 50 / 55 / 60 (vé 1 / 2 / 3 ngày có lưu trú); JOD 90 (khách đi trong ngày)"
+    },
+    "i18nNotes": {
+      "zh": "住宿於約旦的遊客適用較低票價；12歲以下日間免費。",
+      "zh-cn": "住宿于约旦的游客适用较低票价；12岁以下日间免费。",
+      "en": "Visitors staying at least one night in Jordan qualify for lower rates; children under 12 enter free during daytime.",
+      "ja": "ヨルダン国内に宿泊する旅行者は割引料金が適用されます。12歳未満は日中無料。",
+      "ko": "요르단 내 숙박 여행객에게 할인 요금이 적용되며, 12세 미만은 주간 무료입니다.",
+      "fr": "Tarif réduit pour les visiteurs séjournant en Jordanie ; gratuit en journée pour les moins de 12 ans.",
+      "es": "Tarifa reducida para visitantes que pernoctan en Jordania; menores de 12 años gratis durante el día.",
+      "de": "Ermäßigter Tarif für Gäste mit Übernachtung in Jordanien; Kinder unter 12 Jahren tagsüber frei.",
+      "it": "Tariffa agevolata per chi soggiorna in Giordania; gratuito di giorno per i minori di 12 anni.",
+      "pt": "Visitantes hospedados na Jordânia pagam tarifa reduzida; menores de 12 anos não pagam durante o dia.",
+      "ru": "Для туристов, ночующих в Иордании, действует сниженный тариф; детям до 12 лет днём вход бесплатный.",
+      "ar": "تُطبق أسعار مخفضة للزوار المقيمين في الأردن؛ الدخول النهاري مجاني للأطفال دون 12 عاماً.",
+      "hi": "जॉर्डन में ठहरने वाले पर्यटकों के लिए कम शुल्क लागू; 12 वर्ष से कम आयु के बच्चों के लिए दिन में निःशुल्क।",
+      "th": "นักท่องเที่ยวที่พักค้างคืนในจอร์แดนได้รับอัตราค่าเข้าชมพิเศษ เด็กอายุต่ำกว่า 12 ปีเข้าฟรีในเวลากลางวัน",
+      "vi": "Du khách lưu trú tại Jordan được hưởng giá vé thấp hơn; miễn phí ban ngày cho trẻ dưới 12 tuổi."
     }
   },
   "86": {
@@ -137,6 +341,40 @@ window.DESC = {
       "hi": "गीज़ा के महान पिरामिड, स्फिंक्स और सक्कारा को समेटे मेम्फिस और उसका कब्रिस्तान प्राचीन मिस्र के साम्राज्य के शिखर तथा प्राचीन विश्व के एकमात्र जीवित आश्चर्य का प्रतिनिधित्व करते हैं।",
       "th": "เมมฟิสและสุสานหลวง รวมถึงมหาพีระมิดแห่งกิซา สฟิงซ์ และซัคคารา แสดงถึงความรุ่งโรจน์สูงสุดของอียิปต์โบราณและเป็นที่ตั้งของสิ่งมหัศจรรย์ของโลกยุคโบราณเพียงแห่งเดียวที่ยังคงอยู่",
       "vi": "Bao gồm Đại Kim tự tháp Giza, tượng Nhân sư và Saqqara, cố đô Memphis cùng quần thể lăng mộ là đỉnh cao của Ai Cập cổ đại và kỳ quan thế giới cổ đại duy nhất còn tồn tại."
+    },
+    "i18nPrice": {
+      "zh": "EGP 700（吉薩園區外籍成人）",
+      "zh-cn": "EGP 700（吉萨园区外籍成人）",
+      "en": "EGP 700 (Giza Plateau Foreign Adult)",
+      "ja": "EGP 700（ギザ台地・外国人大人）",
+      "ko": "EGP 700 (기자 지구 외국인 성인)",
+      "fr": "700 EGP (plateau de Gizeh, adulte étranger)",
+      "es": "EGP 700 (meseta de Guiza, adulto extranjero)",
+      "de": "700 EGP (Gizeh-Plateau, ausländische Erwachsene)",
+      "it": "EGP 700 (Piana di Giza, adulti stranieri)",
+      "pt": "EGP 700 (Planalto de Gizé, adulto estrangeiro)",
+      "ru": "700 EGP (плато Гиза, иностранный взрослый)",
+      "ar": "700 جنيه مصري (منطقة أهرامات الجيزة للبالغين الأجانب)",
+      "hi": "EGP 700 (गीज़ा परिसर विदेशी वयस्क)",
+      "th": "EGP 700 (พื้นที่กิซา ผู้ใหญ่ชาวต่างชาติ)",
+      "vi": "EGP 700 (khu Giza, người lớn nước ngoài)"
+    },
+    "i18nNotes": {
+      "zh": "外籍學生 EGP 350；金字塔內部另收費，其他遺址票價不同。",
+      "zh-cn": "外籍学生 EGP 350；金字塔内部另收费，其他遗址票价不同。",
+      "en": "Foreign students EGP 350; pyramid interiors require separate tickets, and other necropolis sites have separate fees.",
+      "ja": "外国人学生 EGP 350。ピラミッド内部への入場は別料金、他地区の遺跡も料金が異なります。",
+      "ko": "외국인 학생 EGP 350. 피라미드 내부 입장은 별도 요금이며, 기타 유적지는 요금이 상이합니다.",
+      "fr": "Étudiants étrangers : 350 EGP ; accès à l'intérieur des pyramides en supplément, tarifs distincts pour les autres sites.",
+      "es": "Estudiantes extranjeros EGP 350; el interior de las pirámides se cobra aparte y otros sitios tienen tarifas propias.",
+      "de": "Ausländische Studierende 350 EGP; Pyramiden-Innenräume kosten extra, andere Stätten haben eigene Tarife.",
+      "it": "Studenti stranieri EGP 350; l'ingresso all'interno delle piramidi è a parte, tariffe diverse per gli altri siti.",
+      "pt": "Estudantes estrangeiros EGP 350; interior das pirâmides cobrado à parte, outros sítios possuem tarifas distintas.",
+      "ru": "Иностранные студенты — 350 EGP; вход внутрь пирамид оплачивается отдельно, на других объектах свои тарифы.",
+      "ar": "الطلاب الأجانب 350 جنيهاً؛ الدخول إلى داخل الأهرامات برسوم إضافية، وتختلف أسعار المواقع الأخرى.",
+      "hi": "विदेशी छात्र EGP 350; पिरामिड के आंतरिक भाग के लिए अलग शुल्क है तथा अन्य स्थलों के टिकट भिन्न हैं।",
+      "th": "นักเรียนต่างชาติ EGP 350 เข้าด้านในพีระมิดมีค่าใช้จ่ายเพิ่มเติม และโบราณสถานอื่นมีอัตราต่างหาก",
+      "vi": "Sinh viên nước ngoài EGP 350; vào bên trong kim tự tháp tính phí riêng, các di tích khác có mức vé khác nhau."
     }
   },
   "91": {
@@ -157,6 +395,23 @@ window.DESC = {
       "hi": "लगभग तीन हज़ार वर्षों के इतिहास को समेटे रोम का ऐतिहासिक केंद्र कोलोसियम, रोमन फ़ोरम, पैंथियन और पुनर्जागरण काल की अमूल्य धरोहरों को संजोए हुए है।",
       "th": "ศูนย์กลางประวัติศาสตร์แห่งโรม ครอบคลุมประวัติศาสตร์ยาวนานเกือบสามพันปี รวบรวมอนุสรณ์สถานสำคัญตั้งแต่โคลอสเซียม โรมันฟอรัม วิหารแพนธีออน ไปจนถึงศิลปะยุคเรอเนซองส์",
       "vi": "Trải dài gần ba thiên niên kỷ lịch sử, Trung tâm Lịch sử Rome lưu giữ những công trình biểu tượng như Đấu trường La Mã, Quảng trường La Mã, đền Pantheon và các kiệt tác Phục hưng."
+    },
+    "i18nPrice": {
+      "zh": "EUR 18（羅馬競技場）；EUR 10（Caracalla 浴場）；EUR 7（萬神殿）",
+      "zh-cn": "EUR 18（罗马斗兽场）；EUR 10（卡拉卡拉浴场）；EUR 7（万神殿）",
+      "en": "EUR 18 (Colosseum); EUR 10 (Baths of Caracalla); EUR 7 (Pantheon)",
+      "ja": "EUR 18（コロッセオ）；EUR 10（カラカラ浴場）；EUR 7（パンテオン）",
+      "ko": "EUR 18 (콜로세움); EUR 10 (카라칼라 목욕탕); EUR 7 (판테온)",
+      "fr": "18 EUR (Colisée) ; 10 EUR (Thermes de Caracalla) ; 7 EUR (Panthéon)",
+      "es": "EUR 18 (Coliseo); EUR 10 (Termas de Caracalla); EUR 7 (Panteón)",
+      "de": "18 EUR (Kolosseum); 10 EUR (Caracalla-Thermen); 7 EUR (Pantheon)",
+      "it": "EUR 18 (Colosseo); EUR 10 (Terme di Caracalla); EUR 7 (Pantheon)",
+      "pt": "EUR 18 (Coliseu); EUR 10 (Termas de Caracala); EUR 7 (Panteão)",
+      "ru": "18 EUR (Колизей); 10 EUR (Термы Каракаллы); 7 EUR (Пантеон)",
+      "ar": "18 يورو (الكولوسيوم)؛ 10 يورو (حمامات كركلا)؛ 7 يورو (البانثيون)",
+      "hi": "EUR 18 (कोलोसियम); EUR 10 (काराकाला स्नानागार); EUR 7 (पैंथियन)",
+      "th": "EUR 18 (โคลอสเซียม); EUR 10 (โรงอาบน้ำคาราคัลลา); EUR 7 (แพนธีออน)",
+      "vi": "EUR 18 (Đấu trường La Mã); EUR 10 (Nhà tắm Caracalla); EUR 7 (Đền Pantheon)"
     }
   }
 };

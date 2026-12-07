@@ -12,8 +12,8 @@
 ### ✨ Key Features
 
 - **Interactive 3D Globe**: Drag to rotate, scroll to zoom, and hover over any country to illuminate its heritage landmarks with animated beacons.
-- **Curated Heritage Dossiers**: Select any golden pin or directory entry to inspect site coordinates, country metadata, archival imagery, Wikipedia summaries, and YouTube site-visit links.
-- **15-Language Support**: Full UI localization, localized country names, and live Wikipedia enrichment across **15 languages**:
+- **Curated Heritage Dossiers**: Select any golden pin or directory entry to inspect site coordinates, country metadata, archival imagery, Wikipedia summaries, admission ticket prices & visitor notes (with verified sources, official websites, and UNESCO archive links), and YouTube site-visit links.
+- **15-Language Support**: Full UI localization, localized country names, translated ticket & visitor information, and live cross-language Wikipedia enrichment across **15 languages**:
   - Traditional Chinese (`繁體中文`), Simplified Chinese (`简体中文`), English, Japanese (`日本語`), Korean (`한국어`), French (`Français`), Spanish (`Español`), German (`Deutsch`), Italian (`Italiano`), Portuguese (`Português`), Russian (`Русский`), Arabic (`العربية`, with RTL layout), Hindi (`हिन्दी`), Thai (`ไทย`), and Vietnamese (`Tiếng Việt`).
 - **Searchable Country Directory & Theme Swatches**: Filter over 1,100 sites by name or country and customize accent colors on the fly.
 
@@ -38,8 +38,8 @@
 ### ✨ 功能特點
 
 - **互動式 3D 地球儀**：支援滑鼠拖曳旋轉、滾輪縮放視角；將游標移至國家即可點亮該國遺產分佈，選取地標時更會觸發動態光柱特效。
-- **典藏詳細資訊卡**：點擊地球上的金色座標或右側目錄，左側面板會即時呈現遺產名稱、所屬國家、經緯度、典藏照片、維基百科簡介，並提供 YouTube 實地探訪影片連結。
-- **15 種語言介面切換**：全面支援 **15 種語言** 的介面在地化、多語國名顯示與即時維基百科條目載入：
+- **典藏詳細資訊卡**：點擊地球上的金色座標或右側目錄，左側面板會即時呈現遺產名稱、所屬國家、經緯度、典藏照片、維基百科簡介、票價與參觀資訊（附資料來源、官方網站與 UNESCO 官方頁面連結），並提供 YouTube 實地探訪影片連結。
+- **15 種語言介面切換**：全面支援 **15 種語言** 的介面在地化、多語國名顯示、票價與參觀資訊多語翻譯及即時維基百科跨語系條目載入：
   - 繁體中文、简体中文、英文（English）、日文（日本語）、韓文（한국어）、法文（Français）、西班牙文（Español）、德文（Deutsch）、義大利文（Italiano）、葡萄牙文（Português）、俄文（Русский）、阿拉伯文（العربية，支援 RTL 右至左排版）、印地文（हिन्दी）、泰文（ไทย）、越南文（Tiếng Việt）。
 - **國家分類清單與主題配色**：支援依遺產或國家名稱即時搜尋全球逾千處世界遺產，並可自由切換多種典藏主題色調。
 
